@@ -13,6 +13,18 @@ const initSoundCards = () => {
     // \$$$$$$  | $$$$$$  |\$$$$$$  |$$ | \$$ |$$$$$$$  |
     //  \______/  \______/  \______/ \__|  \__|\_______/
 
+    const FEBERDROM_LONGLINE = "";
+    const FEBERDROM_SHORTLINE = `${STRINGS.VINYL_LONGLINE}`;
+    LootArr.push(new DNELootCard("album-feberdrom", `Feberdröm`, FEBERDROM_LONGLINE, "img/sound/album-feberdrom.jpg", 4, 0, "40m of Progressive Stoner Folk", FEBERDROM_SHORTLINE, "", true, true, "sound", "https://youtu.be/u2FdDMhb198?si=IU4A0e18ao64bJor"));
+
+    const GAUPA_LONGLINE = "";
+    const GAUPA_SHORTLINE = `${STRINGS.VINYL_LONGLINE}`;
+    LootArr.push(new DNELootCard("album-gaupa", `GAUPA`, GAUPA_LONGLINE, "img/sound/album-gaupa.jpg", 6, 0, "28m of Progressive Stoner Doom", GAUPA_SHORTLINE, "", true, true, "sound", "https://youtu.be/lcb1pN29n-w?si=CfIGxJY4gL5aYAxo"));
+
+    const MYRIAD_LONGLINE = "";
+    const MYRIAD_SHORTLINE = `${STRINGS.VINYL_LONGLINE}`;
+    LootArr.push(new DNELootCard("album-myriad", `Myriad`, MYRIAD_LONGLINE, "img/sound/album-myriad.jpg", 6, 0, "37m of Progressive Doom Folk", MYRIAD_SHORTLINE, "", true, true, "sound", "https://youtu.be/eYWyXSRKoVo?si=AqH7nfCBhkav_bNy"));
+
     const ONLY_LOVERS_LEFT_ALIVE_LONGLINE = "";
     const ONLY_LOVERS_LEFT_ALIVE_SHORTLINE = `${STRINGS.VINYL_LONGLINE}`;
     LootArr.push(new DNELootCard("album-only-lovers-left-alive", `Only Lovers Left Alive`, ONLY_LOVERS_LEFT_ALIVE_LONGLINE, "img/sound/album-only-lovers-left-alive.jpg", 9, 2200, "49m of Dark Ambient Gothic Rock", ONLY_LOVERS_LEFT_ALIVE_SHORTLINE, "", true, true, "sound", "https://youtube.com/playlist?list=PLZdeW68SfgIAz0ShSN6B_LRpp_aAGkCy3&si=9KnvB_nAhr1AMHKu"));
@@ -39,7 +51,7 @@ const initSoundCards = () => {
 
     const AS_THE_LOVE_CONTINUES_LONGLINE = "";
     const AS_THE_LOVE_CONTINUES_ALBUM_SHORTLINE = `${STRINGS.VINYL_LONGLINE}`;
-    LootArr.push(new DNELootCard("album-as-the-love-continues", "Delirious Rites", AS_THE_LOVE_CONTINUES_LONGLINE, "img/sound/album-as-the-love-continues.jpg", 9, 0, "62m of Alternative Rock", AS_THE_LOVE_CONTINUES_ALBUM_SHORTLINE, "", true, true, "sound", "https://mogwai.bandcamp.com/album/as-the-love-continues"));
+    LootArr.push(new DNELootCard("album-as-the-love-continues", "As The Love Continues", AS_THE_LOVE_CONTINUES_LONGLINE, "img/sound/album-as-the-love-continues.jpg", 9, 0, "62m of Alternative Rock", AS_THE_LOVE_CONTINUES_ALBUM_SHORTLINE, "", true, true, "sound", "https://mogwai.bandcamp.com/album/as-the-love-continues"));
 
     const DELIRIOUS_RITES_LONGLINE = "";
     const DELIRIOUS_RITES_ALBUM_SHORTLINE = `${STRINGS.VINYL_LONGLINE}`;
@@ -684,7 +696,7 @@ const initSoundCards = () => {
     const SPIRITUAL_PARALYSIS_VINYL_SHORTLINE = `${STRINGS.VINYL_LONGLINE}`;
     const SPIRITUAL_PARALYSIS_VINYL_IMG = `img/sound/vinyl-spiritual-paralysis.jpg`;
 
-    LootArr.push(new DNELootCard("vinyl-spiritual-paralysis", "Spiritual Paralysis", SPIRITUAL_PARALYSIS_VINYL_LONGLINE, SPIRITUAL_PARALYSIS_VINYL_IMG, 7, 1100, "40m Electronic<br>Dark Ambient", SPIRITUAL_PARALYSIS_VINYL_SHORTLINE, "", true, true, "sound", "https://youtu.be/7vTraPeiEtw"));
+    LootArr.push(new DNELootCard("vinyl-spiritual-paralysis", "Spiritual Paralysis", SPIRITUAL_PARALYSIS_VINYL_LONGLINE, SPIRITUAL_PARALYSIS_VINYL_IMG, 7, 1100, "40m of Electronic<br>Dark Ambient", SPIRITUAL_PARALYSIS_VINYL_SHORTLINE, "", true, true, "sound", "https://youtu.be/7vTraPeiEtw"));
 
     // Supersonic Megafauna Collision
     //
@@ -693,7 +705,7 @@ const initSoundCards = () => {
     const EXCURSION_SHORTLINE = `${STRINGS.ALBUM_LONGLINE}`;
     const EXCURSION_IMG = `img/sound/album-excursion.jpg`;
 
-    LootArr.push(new DNELootCard("album-excursion", "Excursion", EXCURSION_LONGLINE, EXCURSION_IMG, 4, 300, "43m Stoner Metal", EXCURSION_SHORTLINE, "", true, true, "sound", "https://youtu.be/JVBB_9pigT4"));
+    LootArr.push(new DNELootCard("album-excursion", "Excursion", EXCURSION_LONGLINE, EXCURSION_IMG, 4, 300, "43m of Stoner Metal", EXCURSION_SHORTLINE, "", true, true, "sound", "https://youtu.be/JVBB_9pigT4"));
 
     // Supersonic Megafauna Collision
     //
@@ -702,7 +714,7 @@ const initSoundCards = () => {
     const SUPERSONIC_MEGAFAUNA_COLLISION_SHORTLINE = `${STRINGS.ALBUM_LONGLINE}`;
     const SUPERSONIC_MEGAFAUNA_COLLISION_IMG = `img/sound/album-supersonic-megafauna-collision.jpg`;
 
-    LootArr.push(new DNELootCard("album-supersonic-megafauna-collision", "Supersonic Megafauna Collision", SUPERSONIC_MEGAFAUNA_COLLISION_LONGLINE, SUPERSONIC_MEGAFAUNA_COLLISION_IMG, 4, 300, "42m Doom Metal", SUPERSONIC_MEGAFAUNA_COLLISION_SHORTLINE, "", true, true, "sound", "https://youtu.be/M2jadsUGZKA"));
+    LootArr.push(new DNELootCard("album-supersonic-megafauna-collision", "Supersonic Megafauna Collision", SUPERSONIC_MEGAFAUNA_COLLISION_LONGLINE, SUPERSONIC_MEGAFAUNA_COLLISION_IMG, 4, 300, "42m of Doom Metal", SUPERSONIC_MEGAFAUNA_COLLISION_SHORTLINE, "", true, true, "sound", "https://youtu.be/M2jadsUGZKA"));
 
     // Caravan
     //
@@ -720,7 +732,7 @@ const initSoundCards = () => {
     const DOOM_SESSION_VOL2_ALBUM_SHORTLINE = ``;
     const DOOM_SESSION_VOL2_ALBUM_IMG = `img/sound/album-doom-session-2.jpg`;
 
-    LootArr.push(new DNELootCard("album-doom-session-2", "DOOM SESSION VOL2", DOOM_SESSION_VOL2_ALBUM_LONGLINE, DOOM_SESSION_VOL2_ALBUM_IMG, 6, 1200, "36m Psychodelic<br>Stoner Metal", DOOM_SESSION_VOL2_ALBUM_SHORTLINE, "", true, true, "sound", "https://youtu.be/XO2K4FEVQaA"));
+    LootArr.push(new DNELootCard("album-doom-session-2", "DOOM SESSION VOL2", DOOM_SESSION_VOL2_ALBUM_LONGLINE, DOOM_SESSION_VOL2_ALBUM_IMG, 6, 1200, "36m of Psychodelic<br>Stoner Metal", DOOM_SESSION_VOL2_ALBUM_SHORTLINE, "", true, true, "sound", "https://youtu.be/XO2K4FEVQaA"));
 
     // Holy Mountain
     //
@@ -1109,7 +1121,7 @@ const initSoundCards = () => {
     //
     const PLASTIC_BEACH_ALBUM_LONGLINE = "";
     const PLASTIC_BEACH_ALBUM_SHORTLINE = `${STRINGS.ALBUM_LONGLINE}`;
-    LootArr.push(new DNELootCard("album-plastic-beach", "Plastic Beach", PLASTIC_BEACH_ALBUM_LONGLINE, "img/sound/album-plastic-beach.jpg", 4, 500, "55m Electronic Funk Hip-Hop", PLASTIC_BEACH_ALBUM_SHORTLINE, "", true, true, "sound", "https://youtu.be/8hfkE62WUJk"));
+    LootArr.push(new DNELootCard("album-plastic-beach", "Plastic Beach", PLASTIC_BEACH_ALBUM_LONGLINE, "img/sound/album-plastic-beach.jpg", 4, 500, "55m of Electronic Funk Hip-Hop", PLASTIC_BEACH_ALBUM_SHORTLINE, "", true, true, "sound", "https://youtu.be/8hfkE62WUJk"));
 
     LootArr.push(new DNELootCard("album-internet-of-ears", "INTERNET OF EARS", "Альбом дає можливість поставити музику просто зараз. Це може бути цей самий або будь-який інший. Спробуй заробити гроші, використавши його під час вечірки, запису трансляції, сету або мікстейпу.<br> Комбінуй альбоми в одному жанрі, щоб дати кожній наступній 50% бонус до виправданих очікувань аудиторії. Та будь впевнений, що твій звук всім сподобається.", "img/sound/album-internet-of-ears.jpg", 7, 400, "49m of Dark Industrial", STRINGS.ALBUM_LONGLINE, "", true, true, "sound", "https://youtu.be/xrT3DcRqR6E"));
 
@@ -1141,14 +1153,14 @@ const initSoundCards = () => {
     //
     const PHANTOM_LIBERTY_ALBUM_LONGLINE = "";
     const PHANTOM_LIBERTY_ALBUM_SHORTLINE = `${STRINGS.ALBUM_LONGLINE_2}`;
-    LootArr.push(new DNELootCard("album-phantom-liberty", "CYBERPUNK 2077: PHANTOM LIBERTY", PHANTOM_LIBERTY_ALBUM_LONGLINE, "img/sound/album-phantom-liberty.png", 6, 0, "54m Trip-Hop<br>Electronic Synthpunk", PHANTOM_LIBERTY_ALBUM_SHORTLINE, "", true, true, "sound", "https://youtu.be/kHfhACP7ekY"));
+    LootArr.push(new DNELootCard("album-phantom-liberty", "CYBERPUNK 2077: PHANTOM LIBERTY", PHANTOM_LIBERTY_ALBUM_LONGLINE, "img/sound/album-phantom-liberty.png", 6, 0, "54m of Trip-Hop<br>Electronic Synthpunk", PHANTOM_LIBERTY_ALBUM_SHORTLINE, "", true, true, "sound", "https://youtu.be/kHfhACP7ekY"));
 
     // VESSEL
     //
     //
     const VESSEL_ALBUM_LONGLINE = "";
     const VESSEL_ALBUM_SHORTLINE = `${STRINGS.ALBUM_LONGLINE}`;
-    LootArr.push(new DNELootCard("album-vessel", "VESSEL", VESSEL_ALBUM_LONGLINE, "img/sound/album-vessel.jpg", 8, 400, "31m Electronic Ambient IDM", VESSEL_ALBUM_SHORTLINE, "", true, true, "sound", "https://youtube.com/playlist?list=OLAK5uy_nfqbc26YAtKKa4IpRLrWcTyhcaS6ws6_Q&si=q5mMofmeYJGrYOrf"));
+    LootArr.push(new DNELootCard("album-vessel", "VESSEL", VESSEL_ALBUM_LONGLINE, "img/sound/album-vessel.jpg", 8, 400, "31m of Electronic Ambient IDM", VESSEL_ALBUM_SHORTLINE, "", true, true, "sound", "https://youtube.com/playlist?list=OLAK5uy_nfqbc26YAtKKa4IpRLrWcTyhcaS6ws6_Q&si=q5mMofmeYJGrYOrf"));
 
     // Демо Jing
     LootArr.push(new DNELootCard("demo-jing", "Jing", "Демо дає можливість показати лейблам що ти хочеш записати. Лейб HOR має високу репутацію, його демо значно збільшує шанси знайти простір з якісною аппаратурою, зробити якісний реліз та домовлятись про промо, стріми та лайви. Спробуй досягти цих можливостей домовившись про продюсування цього демо, використавши його під час вечірки, запису трансляції, сету або мікстейпу.<br> Комбінуй демо та платівки в одному жанрі, щоб дати кожній наступній 50% бонус до виправданих очікувань аудиторії. Та будь впевнений, що твій звук всім сподобається.", "img/sound/demo-jing.jpg", 3, 500, "54m of Experimental Techno", STRINGS.DEMO_LONGLINE_SHORT, "", true, true, "sound", "https://www.youtube.com/live/z0iYJX-zTeg"));
