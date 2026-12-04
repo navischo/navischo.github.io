@@ -1,6 +1,111 @@
 import { STRINGS } from "./const.cards.js";
 import { DNELootCard } from "./interface.cards.js";
 
+const SOUND_DECKS = {
+    D: [
+        "album-bloodbound",
+        "album-virtual-presence",
+        "album-discordian-disco",
+        "album-chemical-love-story",
+        "vinyl-eternal-present",
+        "album-rejoice-in-the-pain",
+        "album-motion-regime",
+        "album-dying-the-dream",
+        "vinyl-geogaddi",
+        "vinyl-i-care-be-cause-you-do",
+        "album-maniac",
+        "album-neotokyo-gsdf",
+        "album-sprawl-zero",
+        "album-screening-plexus",
+        "vinyl-somber-realm",
+        "vinyl-drainvoid",
+        "demo-ikra-says-yes",
+        "album-kill-your-enemy",
+        "album-exulansis",
+        "album-raves-mecaniques",
+        "album-for-a-brave",
+        "demo-madness",
+        "album-modern",
+        "album-voice-in-my-head",
+        "vinyl-lost-but-found",
+        "album-promeni",
+        "album-neon-skydeath",
+        "album-requiem-for-romance",
+        "vinyl-passover",
+        "album-relax",
+        "album-tysha",
+        "album-heat"
+    ],
+    N: [
+        "album-mystere",
+        "vinyl-weval",
+        "vinyl-green-house",
+        "album-all-descend",
+        "album-luno",
+        "demo-hypothese-grise",
+        "album-rock-machine",
+        "album-psycho-tropical-berlin",
+        "vinyl-half-age",
+        "album-only-lovers-left-alive",
+        "album-neveroddoreven",
+        "album-koi-no-yokan",
+        "album-terror-forms",
+        "album-tender-new-signs",
+        "album-body-map",
+        "album-locket",
+        "album-happiness",
+        "album-mesopotamian-death-cult",
+        "album-slammer-weapons",
+        "vinyl-october-rust",
+        "album-so-tonight-that-i-might-see",
+        "album-dead-mans-bones",
+        "album-white-pony",
+        "album-around-the-fur",
+        "album-drought",
+        "album-diffractions",
+        "album-deathconsciousness",
+        "vinyl-sleep-party-people",
+        "album-spiral",
+        "demo-mauve-zone",
+        "album-a-new-wave-of-entropy",
+        "album-bestial-burden"
+    ],
+    E: [
+        "album-i-feel-like-i-purple",
+        "album-legalize-drugs-and-murder",
+        "vinyl-funkadelic",
+        "album-as-the-love-continues",
+        "album-delirious-rites",
+        "album-colourmeinkindness",
+        "album-myriad",
+        "demo-yousuke-yukimatsu",
+        "album-lost-summer",
+        "album-midriasis",
+        "vinyl-meddle",
+        "vinyl-holy-mountain",
+        "album-gaupa",
+        "album-feberdrom",
+        "album-oracular-spectacular",
+        "vinyl-dopethrone",
+        "album-witchcult-today",
+        "album-silent-hill-2",
+        "vinyl-spiritual-paralysis",
+        "album-kurs-valut",
+        "album-st-lp",
+        "album-kyiv-eternal",
+        "album-die-nag",
+        "album-rainalice",
+        "album-vampire-the-masquerade-bloodlines",
+        "album-electric-vampire",
+        "album-lost-my-meth",
+        "album-contact",
+        "vinyl-keygenerator",
+        "album-salz",
+        "album-abandon",
+        "album-moon"
+    ]
+};
+
 const initSoundCards = () => {
     const LootArr = [];
     // $$$$$$\   $$$$$$\  $$\   $$\ $$\   $$\ $$$$$$$\
@@ -1580,6 +1685,11 @@ const initSoundCards = () => {
     // $$\   $$ |$$ |  $$ |$$ |  $$ |$$ |\$$$ |$$ |  $$ |      $$ |      $$ |\$$$ |$$ |  $$ |
     // \$$$$$$  | $$$$$$  |\$$$$$$  |$$ | \$$ |$$$$$$$  |      $$$$$$$$\ $$ | \$$ |$$$$$$$  |
     //  \______/  \______/  \______/ \__|  \__|\_______/       \________|\__|  \__|\_______/
+
+    const deckById = new Map(Object.entries(SOUND_DECKS).flatMap(([deck, ids]) => ids.map(id => [id, deck])));
+    LootArr.forEach(card => {
+        card.deck = deckById.get(card.id) ?? "";
+    });
 
     return LootArr;
 }

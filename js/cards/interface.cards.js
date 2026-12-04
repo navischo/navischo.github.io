@@ -9,7 +9,7 @@ class DNECard {
 }
 
 class DNELootCard extends DNECard {
-    constructor(id, name, description, img, bonus, cost, limits, longline, qr, isBuild, isHide, type = "loot", credits = null) {
+    constructor(id, name, description, img, bonus, cost, limits, longline, qr, isBuild, isHide, type = "loot", credits = null, deck = "") {
         super(id, name, description, img);
         this.bonus = bonus;
         this.cost = cost;
@@ -20,6 +20,7 @@ class DNELootCard extends DNECard {
         this.isHide = isHide;
         this.type = type;
         this.credits = credits;
+        this.deck = deck;
     }
 }
 

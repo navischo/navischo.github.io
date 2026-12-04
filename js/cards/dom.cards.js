@@ -228,6 +228,9 @@ const drawLootCards = (cardData, parentSelector = "#dne-page") => {
 
     const drawIt = (DNELootCard) => {
         drawCard(cardContainer, getCardElement, DNELootCard);
+        if (DNELootCard.type === CARD_TYPES.sound) {
+            return;
+        }
         const drawnedCard = document.querySelector(`#dne-card-${DNELootCard.id} .card.--sound`);
         const drawnedCardHeaderHeight = drawnedCard.querySelector(`.card__header`).offsetHeight;
         drawnedCard.style.paddingBottom = `${drawnedCardHeaderHeight + 10}px`;

@@ -1,9 +1,69 @@
 import {CARD_TYPES} from "./const.cards.js";
 
+const getSoundInfo = (cardData, duration, genres, title, deck, flipped = false) => {
+    const bonus = Number(cardData.bonus);
+    const bonusOne = bonus + Math.round(bonus / 2);
+    const bonusTwo = bonus * 2;
+    const numericBonus = Number.isFinite(bonus);
+    const mainBonus = numericBonus && bonus <= 0 ? bonus : `+${cardData.bonus}`;
+    const genreSize = genres.length > 4 ? 9 : genres.length > 3 ? 11 : 15;
+    // Allow enough room for a genre even when an upgraded bonus has more digits.
+    const bonusWidth = 34 * Math.max(String(mainBonus).length, numericBonus ? String(bonusTwo).length + 1 : 0, 2);
+    const genreWidth = 259 - bonusWidth;
+    const compactRecord = title.length + duration.length > 28;
+
+    return `
+    <header class="card__sound-info${flipped ? " card__sound-info--flipped" : ""}"${flipped ? ' aria-hidden="true"' : ""}>
+        <div class="card__sound-genres">
+            ${genres.map(genre => `<span class="card__sound-genre" style="font-size: ${Math.min(genreSize, genreWidth / genre.length)}px">${genre}</span>`).join("")}
+        </div>
+        <div class="card__sound-values">
+            <b class="card__bonus" data-bonus-one="${numericBonus ? bonusOne : ""}" data-bonus-two="${numericBonus ? bonusTwo : ""}">${mainBonus}</b>
+            ${numericBonus ? `<span>${bonusOne}</span><span>${bonusTwo}</span>` : ""}
+        </div>
+        <div class="card__sound-record${compactRecord ? " card__sound-record--compact" : ""}">${duration ? `${duration} of ` : ""}<span>${title}</span></div>
+        <span class="card__sound-deck"><span>${deck || "$"}</span></span>
+        <div hidden>
+            <small class="js card__id">#${cardData.id}</small>
+            <h2 class="card__title">${cardData.name}</h2>
+            <small class="card__limits">${cardData.limits ?? ""}</small>
+        </div>
+    </header>`;
+};
+
+const getSoundCardMarkup = (cardData) => {
+    const limits = String(cardData.limits ?? "").replace(/<br\b[^>]*>|&nbsp;/gi, " ").replace(/<[^>]*>/g, "").trim();
+    const [, duration = "", genreText = limits] = limits.match(/^(?:[^\s]+,\s*)?(\d+(?:[.,]\d+)?\s*m)(?:\s+of\b\s*|\s+|$)(.*)$/i) ?? [];
+    const genres = genreText.toUpperCase().split(/[\s,;/]+/).filter(Boolean);
+    // Some legacy titles used line breaks inside a word to fit the old layout.
+    const title = String(cardData.name ?? "")
+        .replace(/(Colourmein|Sleepwalk|Trop)<br\s*\/?>/gi, "$1")
+        .replace(/<br\b[^>]*>/gi, " ")
+        .replace(/<[^>]*>/g, "");
+    const deck = ["D", "N", "E"].includes(cardData.deck) ? cardData.deck : "";
+
+    return `
+<article class="card --sound card--sound" data-deck="${deck}"><!--${cardData.isHide ? "--hide" : ""}-->
+    <div class="js-card-controls card__controls">
+        <button>+</button>
+    </div>
+    ${getSoundInfo(cardData, duration, genres, title, deck)}
+    <a class="card__preview" ${cardData.credits ? `href="${cardData.credits}" target="_blank"` : ""}>
+        <img class="card__preview-img" ${cardData.img ? `src="${cardData.img}"` : "hidden"} alt="">
+    </a>
+    ${getSoundInfo(cardData, duration, genres, title, deck, true)}
+</article>`;
+};
+
 const getCardElement = (cardData) => {
     const newCard = document.createElement("div");
     newCard.style.display = "block";
     newCard.id = `dne-card-${cardData.id}`;
+
+    if (cardData.type === CARD_TYPES.sound) {
+        newCard.innerHTML = getSoundCardMarkup(cardData);
+        return newCard;
+    }
 
     newCard.innerHTML = `
 <article class="card --sound"><!--${cardData.isHide ? "--hide": ""}-->

@@ -102,6 +102,153 @@
     width: 270px;
 }
 
+.card.card--sound {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr);
+    height: auto;
+    aspect-ratio: 56 / 86;
+    border: 8px solid #000;
+    border-radius: 0;
+    background: #fff;
+    box-shadow: none;
+    color: #000;
+    break-inside: avoid;
+    print-color-adjust: exact;
+}
+
+/* Replace the per-release offsets and crops from cards-customization.css. */
+.card.card--sound > .card__preview {
+    position: relative !important;
+    inset: auto !important;
+    align-self: center;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    aspect-ratio: 1;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden;
+    transform: none !important;
+    background: #000;
+}
+
+.card.card--sound .card__preview-img:not([hidden]) {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    transform: none !important;
+    object-fit: cover;
+}
+
+.card.card--sound .card__sound-info {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(68px, auto);
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 2px 6px;
+    padding: 4px 12px 4px 7px;
+    background: #fff;
+    font-family: "Press Start 2P", monospace;
+}
+
+.card.card--sound .card__sound-info--flipped {
+    transform: rotate(180deg);
+}
+
+.card.card--sound .card__sound-genres,
+.card.card--sound .card__sound-values {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.1;
+}
+
+.card.card--sound .card__sound-genres {
+    align-items: flex-start;
+    overflow: hidden;
+}
+
+.card.card--sound .card__sound-genre {
+    max-width: 100%;
+    white-space: nowrap;
+    font-size: inherit!important;
+}
+
+.card.card--sound .card__sound-values {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-items: flex-end;
+    padding-top: 3px;
+    font-size: 17px;
+}
+
+.card.card--sound .card__bonus {
+    font-size: 34px;
+    font-weight: normal;
+    line-height: 1;
+    color: inherit;
+    text-shadow: none;
+}
+
+.card.card--sound .card__bonus::before,
+.card.card--sound .card__bonus::after {
+    content: none;
+}
+
+.genre-matched .card.card--sound .card__bonus,
+.genre-matched .card.card--sound .card__sound-values > :last-child,
+.genre-half-matched .card.card--sound .card__bonus,
+.genre-half-matched .card.card--sound .card__sound-values > :nth-child(2) {
+    color: #006752;
+}
+
+.card.card--sound .card__sound-record {
+    grid-column: 1;
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow-wrap: anywhere;
+    font: 12px/1 "JetBrains Mono", monospace;
+}
+
+.card.card--sound .card__sound-record span {
+    text-transform: uppercase;
+}
+
+.card.card--sound .card__sound-record--compact {
+    font-size: 10px;
+}
+
+.card.card--sound .card__sound-deck {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 20px;
+    height: 20px;
+    clip-path: polygon(0 0, 100% 0, 100% 100%);
+    background: #000;
+    color: #fff;
+    font-size: 9px;
+    line-height: 1;
+}
+
+.card.card--sound .card__sound-deck > span {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    transform: rotate(45deg);
+}
+
+@media print {
+    .card.card--sound .card__controls {
+        display: none;
+    }
+}
+
 span.genre-tag {
     border: 2px solid #000000;
     padding: 2px;
@@ -466,6 +613,11 @@ span.genre-tag::before {
 
 .card__bonus {
     white-space: nowrap;
+}
+
+.card__bonus ~ span {
+    position: relative;
+    right: 2px;
 }
 
 .card__bonus,

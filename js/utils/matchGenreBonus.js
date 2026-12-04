@@ -94,19 +94,19 @@ const getGenreBonus = (cardArr) => {
 
         matchedGenreObj.cards.forEach((matchedCardObj) => {
             const matchedCard = document.querySelector(`#dne-card-${matchedCardObj.id}`);
-            const bonusNode = matchedCard.querySelector(".card__bonus");
-            if (!!matchedCard) {
-                console.log("matchedCard, bonusNode.dataset", matchedCard, bonusNode.dataset);
-                if (matchedGenreObj.increment === 1) {
-                    matchedCard.classList.add("genre-half-matched");
-                    console.log("bonusNode.dataset.bonusOne", bonusNode.dataset.bonusOne);
-                    bonusNode.textContent = `+${+bonusNode.dataset.bonusOne}`;
-                } else if (matchedGenreObj.increment === 2) {
-                    matchedCard.classList.remove("genre-half-matched");
-                    matchedCard.classList.add("genre-matched");
-                    bonusNode.textContent = `+${+bonusNode.dataset.bonusTwo}`;
-                }
+            if (!matchedCard) {
+                return;
             }
+            const fullMatch = matchedGenreObj.increment === 2;
+            matchedCard.classList.toggle("genre-half-matched", !fullMatch);
+            matchedCard.classList.toggle("genre-matched", fullMatch);
+            const bonusKey = fullMatch ? "bonusTwo" : "bonusOne";
+            matchedCard.querySelectorAll(".card__bonus").forEach(node => {
+                if (node.dataset[bonusKey]) {
+                    const bonus = Number(node.dataset[bonusKey]);
+                    node.textContent = bonus > 0 ? `+${bonus}` : bonus;
+                }
+            });
         });
 
         totalBonus = totalBonus + matchedGenreObj.sum;
