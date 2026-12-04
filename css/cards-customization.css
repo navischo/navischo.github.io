@@ -274,6 +274,14 @@
     color: white!important;
 }
 
+#dne-card-album-exulansis .card__preview {
+    transform: scale(1.15);
+}
+
+#dne-card-album-so-tonight-that-i-might-see .card__header.--flip {
+    display: none;
+}
+
 #dne-card-album-maybe-we-will-hug-each-other-in-a-past-life .card {
     padding-bottom: 0!important;
 }

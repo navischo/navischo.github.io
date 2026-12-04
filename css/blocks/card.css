@@ -493,7 +493,7 @@ span.genre-tag::before {
     content: attr(data-bonus-one);
 
     position: absolute;
-    bottom: -2px;
+    bottom: 0px;
     right: 1.5px;
     transform: translateY(100%);
 
@@ -506,7 +506,7 @@ span.genre-tag::before {
     content: attr(data-bonus-two);
 
     position: absolute;
-    bottom: -2px;
+    bottom: 2px;
     right: 1.5px;
     transform: translateY(200%);
 

@@ -252,7 +252,7 @@ body {
 }
 
 .background-single[data-lvl="0"] {
-    background-image: url("../../libs/screen/screen-nohud--new-place.jpg")!important;
+    background-image: url("../../img/bg-0.png")!important;
 }
 
 .background-single[data-lvl="1"],

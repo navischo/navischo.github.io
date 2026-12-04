@@ -150,7 +150,7 @@ const initApp = () => {
     initTerminal();
     enterCity();
     // startSequence("intro");
-    win77.startCutscene("cyberdoomer");
+    // win77.startCutscene("cyberdoomer");
     // document.querySelector(".game-menu").classList.toggle("--open");
 }
 
