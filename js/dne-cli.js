@@ -168,21 +168,32 @@ class DNECli {
     }
 
     getSocialPointsFromPlayer(count = 1) {
-        this.game.event.settings.socialPoints = +win77.game.event.settings.socialPoints - +count;
+        const {rave, settings} = this.game.event;
+        if (rave?.status !== "active" || !Number.isSafeInteger(count) || count < 1) {
+            return;
+        }
+        const spent = Math.min(settings.socialPoints, count);
+        settings.socialPoints -= spent;
 
-        for (let i = 0; i < count; i++) {
+        for (let i = 0; i < spent; i++) {
             const bar = document.querySelector(".js-player-social-points > *:last-child");
             bar?.remove();
         }
+        rave.updateAvailability?.();
     }
 
     giveSocialPointToPlayer() {
-        this.game.event.settings.socialPoints++;
+        const {rave, settings} = this.game.event;
+        if (rave?.status !== "active") {
+            return;
+        }
+        settings.socialPoints++;
 
         const parent = document.querySelector(".js-player-social-points");
         const bar = document.createElement("div");
         bar.classList.add("squad-unit__bars-item");
         parent?.appendChild(bar);
+        rave.updateAvailability?.();
     }
 
     getAchievement(id) {

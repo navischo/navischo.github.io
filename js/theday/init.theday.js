@@ -67,6 +67,7 @@ const thedayMarkup = `
 
 
 const initTheday = () => {
+    const rave = win77.game.event.rave;
     console.log(`${win77.game.player.id} starts an Event in dunge by name..`, win77);
 
     const dungeASCII = getDungeNameInASCII(win77.game.event.settings.dungeObj.name);
@@ -87,13 +88,14 @@ const initTheday = () => {
     playerTitleTextElement.innerHTML = `${win77.game.player.id}`;
     playerTitleTextElement.dataset.playerId = `${win77.game.player.id}`;
     playerTitleElement.classList.add("--visible");
-    setTimeout(() => {
+    let fadeOut;
+    const showRound = setTimeout(() => {
         playerTitleElement.classList.remove("--visible");
 
         roundTitleTextElement.innerHTML = `${win77.game.track}`;
         roundTitleElement.classList.add("--visible");
 
-        setTimeout(() => {
+        fadeOut = setTimeout(() => {
             roundTitleElement.classList.add("--fade-out");
             roundTitleElement.classList.remove("--visible");
         }, 7000);
@@ -101,7 +103,12 @@ const initTheday = () => {
 
 
 
-    initGradient();
+    const stopGradient = initGradient();
+    rave.stopAnimation = () => {
+        clearTimeout(showRound);
+        clearTimeout(fadeOut);
+        stopGradient();
+    };
 
     document.querySelector(".js-rick-portal").style.display = "block";
     win77.pokeButton.dia.useSmithsCards();

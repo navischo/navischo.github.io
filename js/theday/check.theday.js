@@ -79,7 +79,7 @@ const drawCheck = (checkData, parent = "body") => {
         // isFinalRound ? initCredits() : "";
         checkElement.remove();
         drawCardsReward();
-    });
+    }, {once: true});
 }
 
 const getSkyAndOceanMarkup = () =>

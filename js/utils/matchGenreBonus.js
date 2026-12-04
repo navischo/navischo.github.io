@@ -1,145 +1,108 @@
 import { win77 } from "../dne-cli.js";
+import { normalizeGenre, parseSoundLabels } from "./setSoundStat.js";
 
-const matchGenreBonus = (cardArr) => {
-    let totalBonus = 0;
-    // let matchesCount = 0;
-    const tagsArr = [];
-    // console.log("cardArr", cardArr);
-    cardArr.forEach((card) => {
-        card.soundStat.tags.forEach(tag => tagsArr.push(tag));
-    });
+const rolledSoundBonuses = new WeakMap();
+const recordSoundRoll = (card, bonus) => rolledSoundBonuses.set(card, bonus);
 
-    const matchesArr = tagsArr.filter((e, index, arr) => {
-        return arr.indexOf(e) !== index;
-    });
+const calculateLineup = (lineup) => {
+    const cards = new Map();
+    const cardsByGenre = new Map();
 
-    matchesArr.filter((item, pos) => matchesArr.indexOf(item) === pos)
-        .forEach((match) => {
-            cardArr.forEach((card) => {
-                card.soundStat.tags.forEach(tag => {
-                    if (tag === match) {
-                        const cardBonus = card.bonus;
-                        const matchesCount = matchesArr.length > 2 ? 2 : matchesArr.length;
-                        totalBonus += (cardBonus / 2 * matchesCount);
-                        // console.log("formula", cardBonus, tag, match, tag === match, totalBonus, card);
-                    }
-                });
-        });
-    });
-
-    // console.log("matchGenreBonus", tagsArr, matchesArr, totalBonus);
-    console.log(`+${totalBonus}% for combining these genres`, matchesArr, "from", tagsArr);
-
-    return Math.ceil(totalBonus);
-}
-
-const visualizeGenreMatch = () => {
-
-}
-
-const resetGenreBonus = () => {
-    win77.game.player.genreBonus = 0;
-    win77.game.player.genreBonusObj = {
-        cards: [],
-        increment: 0,
-        sum: 0
-    };
-
-    //todo если мм, то же самое для него
-}
-
-const getGenreBonus = (cardArr) => {
-    let totalBonus = 0;
-    const genreBonusObj = {};
-    const tagsArr = [];
-    cardArr.forEach((card) => {
-        card.soundStat.tags.forEach(tag => tagsArr.push(tag));
-    });
-
-    const matchesArr = tagsArr.filter((e, index, arr) => {
-        console.log("e, index, arr in matchesArr", e, index, arr);
-        return arr.indexOf(e) !== index;
-    });
-    console.log("matchesArr", matchesArr);
-    console.log(matchesArr.filter((item, pos) => matchesArr.indexOf(item) === pos));
-    const matchesArrDuplicateFree = matchesArr.filter((item, pos) => matchesArr.indexOf(item) === pos);
-    matchesArrDuplicateFree.forEach((match) => {
-        genreBonusObj[match] = {
-            cards: [],
-            increment: 0,
-            sum: 0
+    for (const card of lineup) {
+        const bonus = card.bonus === "d6" ? rolledSoundBonuses.get(card) : Number(card.bonus);
+        const baseBonus = Number.isFinite(bonus) ? bonus : 0;
+        const result = {
+            cardId: card.id,
+            baseBonus,
+            effectiveBonus: baseBonus,
+            multiplier: 1,
+            matchedGenres: new Set()
         };
-        cardArr.forEach((card) => {
-            card.soundStat.tags.forEach(tag => {
-                if (tag === match) {
-                    const cardBonus = card.bonus;
-                    let matchesCount = 0;
-                    matchesArr.forEach((genre) => {
-                        if (genre === match && matchesCount < 2) {
-                            matchesCount = matchesCount + 1;
-                        }
-                    });
-                    const localBonus = Math.round(cardBonus / 2 * matchesCount);
-                    console.log("formula", cardBonus, tag, match, tag === match, card);
-                    genreBonusObj[match].cards.push(card);
-                    genreBonusObj[match].increment = matchesCount;
-                    genreBonusObj[match].sum = genreBonusObj[match].sum + localBonus;
-                }
-            });
-        });
-    });
-    console.log("genreBonusObj", genreBonusObj);
-    Object.keys(genreBonusObj).forEach((matchedGenre) => {
-        const matchedGenreObj = genreBonusObj[matchedGenre];
-
-        matchedGenreObj.cards.forEach((matchedCardObj) => {
-            const matchedCard = document.querySelector(`#dne-card-${matchedCardObj.id}`);
-            if (!matchedCard) {
-                return;
-            }
-            const fullMatch = matchedGenreObj.increment === 2;
-            matchedCard.classList.toggle("genre-half-matched", !fullMatch);
-            matchedCard.classList.toggle("genre-matched", fullMatch);
-            const bonusKey = fullMatch ? "bonusTwo" : "bonusOne";
-            matchedCard.querySelectorAll(".card__bonus").forEach(node => {
-                if (node.dataset[bonusKey]) {
-                    const bonus = Number(node.dataset[bonusKey]);
-                    node.textContent = bonus > 0 ? `+${bonus}` : bonus;
-                }
-            });
-        });
-
-        totalBonus = totalBonus + matchedGenreObj.sum;
-    });
-
-    win77.game.player.genreBonusObj = genreBonusObj;
-    win77.game.player.genreBonus = totalBonus;
-
-    console.log("win77.game.player.genreBonus", win77.game.player.genreBonus);
-
-    if (!win77.game.alliance && !win77.game.invasion) {
-
-
-    } else if (win77.game.alliance && !win77.game.invasion) {
-        // const host = win77.findPlayerObj(win77.game.alliance.host);
-        // const savior = win77.findPlayerObj(win77.game.alliance.savior);
-        //
-        // host.genreBonusObj = genreBonusObj;
-        // savior.genreBonusObj = genreBonusObj;
-
-    } else if (!win77.game.alliance && win77.game.invasion) {
-
-    } else if (win77.game.alliance && win77.game.invasion) {
-
+        cards.set(card.id, result);
+        const tags = card.soundStat?.tags ?? parseSoundLabels(card.limits).genres;
+        for (const tag of tags) {
+            const genre = normalizeGenre(tag);
+            if (!genre) continue;
+            if (!cardsByGenre.has(genre)) cardsByGenre.set(genre, []);
+            cardsByGenre.get(genre).push({card, result});
+        }
     }
 
+    const genres = Object.create(null);
+    let totalBonus = 0;
+    let incomeBonus = 0;
+    const repeatedTags = [...cardsByGenre.values()].reduce((sum, group) => sum + group.length - 1, 0);
+    for (const [genre, group] of cardsByGenre) {
+        if (group.length < 2) continue;
+        const increment = Math.min(group.length - 1, 2);
+        const match = {cards: [], increment, sum: 0};
+        for (const {card, result} of group) {
+            // The live score rounds each genre contribution separately.
+            const bonus = Math.round(result.baseBonus / 2 * increment);
+            result.effectiveBonus += bonus;
+            // The card has two visual tiers. Effective strength can exceed the printed x2 value.
+            result.multiplier = Math.min(2, result.multiplier + increment / 2);
+            result.matchedGenres.add(genre);
+            match.cards.push(card);
+            match.sum += bonus;
+            // The existing payout uses the global repeat count and rounds only the total.
+            incomeBonus += result.baseBonus / 2 * Math.min(repeatedTags, 2);
+        }
+        genres[genre] = match;
+        totalBonus += match.sum;
+    }
 
-}
-// взять масив карт
-// найти все жанры по которым есть метч, сохранить айди их карт
-// вычислить кол-во карт с одним жанром и повысить бонус на нужный процент
-// найти ноды нужных карт и дать им особый клас и переписать бонус на повышенный
+    const totalStrength = [...cards.values()].reduce((sum, card) => sum + card.effectiveBonus, 0);
+    return {cards, genres, totalBonus, totalStrength, incomeBonus: Math.ceil(incomeBonus)};
+};
 
-win77.resetGenreBonus = resetGenreBonus;
+const updateGenreHighlights = (container, lineup) => {
+    if (!container) return;
+    container.querySelectorAll(".card.card--sound").forEach(card => {
+        const wrapper = card.closest("[id^='dne-card-']");
+        const result = lineup.cards.get(wrapper.id.slice("dne-card-".length));
+        const multiplier = result?.multiplier ?? 1;
+        wrapper.classList.toggle("genre-half-matched", multiplier === 1.5);
+        wrapper.classList.toggle("genre-matched", multiplier === 2);
+        card.dataset.multiplier = multiplier;
+        card.querySelectorAll(".card__sound-genre").forEach(label => {
+            label.classList.toggle("card__sound-genre--matched", result?.matchedGenres.has(label.dataset.genre) ?? false);
+        });
 
-export { matchGenreBonus, getGenreBonus };
+        card.querySelectorAll(".card__bonus").forEach(bonusNode => {
+            const base = result?.baseBonus ?? Number(bonusNode.dataset.baseBonus);
+            const effective = result?.effectiveBonus ?? base;
+            const half = base + Math.round(base / 2);
+            const double = base * 2;
+            bonusNode.textContent = Number.isFinite(effective)
+                ? (effective > 0 ? `+${effective}` : effective)
+                : bonusNode.dataset.baseBonus;
+            if (result) bonusNode.dataset.baseBonus = base;
+            bonusNode.dataset.bonusOne = Number.isFinite(half) ? half : "";
+            bonusNode.dataset.bonusTwo = Number.isFinite(double) ? double : "";
+            const values = bonusNode.parentElement;
+            const halfNode = values.querySelector(".card__sound-bonus--half");
+            const doubleNode = values.querySelector(".card__sound-bonus--double");
+            if (halfNode) halfNode.textContent = multiplier === 1.5 ? effective : half;
+            if (doubleNode) doubleNode.textContent = multiplier === 2 ? effective : double;
+        });
+    });
+};
+
+const matchGenreBonus = lineup => calculateLineup(lineup).incomeBonus;
+
+const getGenreBonus = (lineup, player = win77.game.player) => {
+    const result = calculateLineup(lineup);
+    player.genreBonusObj = result.genres;
+    player.genreBonus = result.totalBonus;
+    const tableSelector = lineup === win77.game.invasion?.table ? "#table-invader" : "#table";
+    updateGenreHighlights(document.querySelector(tableSelector), result);
+    return result;
+};
+
+win77.resetGenreBonus = () => {
+    win77.game.player.genreBonus = 0;
+    win77.game.player.genreBonusObj = {};
+};
+
+export { calculateLineup, getGenreBonus, matchGenreBonus, recordSoundRoll, updateGenreHighlights };

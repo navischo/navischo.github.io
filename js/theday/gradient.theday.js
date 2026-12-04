@@ -1,4 +1,5 @@
 const initGradient = () => {
+    const parent = document.querySelector("#gradient");
     const colors = [
         [62,35,255],
         [60,255,60],
@@ -21,8 +22,7 @@ const initGradient = () => {
 
     function updateGradient()
     {
-        const parent = document.querySelector("#gradient");
-        if (parent) {
+        if (parent?.isConnected) {
             // console.log("Gradient generates");
             let c0_0 = colors[colorIndices[0]];
             let c0_1 = colors[colorIndices[1]];
@@ -61,6 +61,7 @@ const initGradient = () => {
     }
 
     const interval = setInterval(updateGradient,10);
+    return () => clearInterval(interval);
 }
 
 export { initGradient };

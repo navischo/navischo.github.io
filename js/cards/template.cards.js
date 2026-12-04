@@ -1,4 +1,7 @@
 import {CARD_TYPES} from "./const.cards.js";
+import {parseSoundLabels} from "../utils/setSoundStat.js";
+
+const escapeGenre = genre => genre.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
 const getSoundInfo = (cardData, duration, genres, title, deck, flipped = false) => {
     const bonus = Number(cardData.bonus);
@@ -15,11 +18,11 @@ const getSoundInfo = (cardData, duration, genres, title, deck, flipped = false) 
     return `
     <header class="card__sound-info${flipped ? " card__sound-info--flipped" : ""}"${flipped ? ' aria-hidden="true"' : ""}>
         <div class="card__sound-genres">
-            ${genres.map(genre => `<span class="card__sound-genre" style="font-size: ${Math.min(genreSize, genreWidth / genre.length)}px">${genre}</span>`).join("")}
+            ${genres.map(genre => `<span class="card__sound-genre" data-genre="${escapeGenre(genre)}" style="font-size: ${Math.min(genreSize, genreWidth / genre.length)}px">${escapeGenre(genre.toUpperCase())}</span>`).join("")}
         </div>
         <div class="card__sound-values">
-            <b class="card__bonus" data-bonus-one="${numericBonus ? bonusOne : ""}" data-bonus-two="${numericBonus ? bonusTwo : ""}">${mainBonus}</b>
-            ${numericBonus ? `<span>${bonusOne}</span><span>${bonusTwo}</span>` : ""}
+            <b class="card__bonus" data-base-bonus="${numericBonus ? bonus : mainBonus}" data-bonus-one="${numericBonus ? bonusOne : ""}" data-bonus-two="${numericBonus ? bonusTwo : ""}">${mainBonus}</b>
+            ${numericBonus ? `<span class="card__sound-bonus--half">${bonusOne}</span><span class="card__sound-bonus--double">${bonusTwo}</span>` : ""}
         </div>
         <div class="card__sound-record${compactRecord ? " card__sound-record--compact" : ""}">${duration ? `${duration} of ` : ""}<span>${title}</span></div>
         <span class="card__sound-deck"><span>${deck || "$"}</span></span>
@@ -32,9 +35,7 @@ const getSoundInfo = (cardData, duration, genres, title, deck, flipped = false) 
 };
 
 const getSoundCardMarkup = (cardData) => {
-    const limits = String(cardData.limits ?? "").replace(/<br\b[^>]*>|&nbsp;/gi, " ").replace(/<[^>]*>/g, "").trim();
-    const [, duration = "", genreText = limits] = limits.match(/^(?:[^\s]+,\s*)?(\d+(?:[.,]\d+)?\s*m)(?:\s+of\b\s*|\s+|$)(.*)$/i) ?? [];
-    const genres = genreText.toUpperCase().split(/[\s,;/]+/).filter(Boolean);
+    const {duration, genres} = parseSoundLabels(cardData.limits);
     // Some legacy titles used line breaks inside a word to fit the old layout.
     const title = String(cardData.name ?? "")
         .replace(/(Colourmein|Sleepwalk|Trop)<br\s*\/?>/gi, "$1")
@@ -43,7 +44,7 @@ const getSoundCardMarkup = (cardData) => {
     const deck = ["D", "N", "E"].includes(cardData.deck) ? cardData.deck : "";
 
     return `
-<article class="card --sound card--sound" data-deck="${deck}"><!--${cardData.isHide ? "--hide" : ""}-->
+<article class="card --sound card--sound" data-deck="${deck}" data-multiplier="1"><!--${cardData.isHide ? "--hide" : ""}-->
     <div class="js-card-controls card__controls">
         <button>+</button>
     </div>

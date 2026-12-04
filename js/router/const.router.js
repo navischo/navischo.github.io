@@ -45,7 +45,7 @@ const PIPELINES = Object.freeze({
         line: "Meet guests",
         sec: 120,
         disableNext: true,
-        conditionNext: () => true
+        conditionNext: () => win77.game.event.rave?.status === "complete"
     },
     {
         stepId: "easy-admin",

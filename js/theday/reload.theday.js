@@ -11,9 +11,22 @@ import { matchGenreBonus } from "../utils/matchGenreBonus.js";
 import { giveIncomeTo } from "../utils/giveIncomeTo.js";
 import { updExecutive } from "../hud/table.hud.js";
 import { selectCardToSave } from "../utils/selectCardToSave.js";
+import { canFinishRave } from "./rave.theday.js";
 
-const reloadTheday = () => {
-    win77.VFX.brake[0].play();
+const reloadTheday = (rave = win77.game.event.rave) => {
+    if (!canFinishRave(win77.game.event, rave)) {
+        return false;
+    }
+    rave.status = "settling";
+    clearInterval(rave.interval);
+    rave.interval = null;
+    rave.stopAnimation?.();
+    win77.router.stopEventTiming?.();
+    win77.VFX.brake[0].play()?.catch(error => {
+        if (error.name !== "NotAllowedError" && error.name !== "AbortError") {
+            console.warn("Could not play the end-of-rave sound", error);
+        }
+    });
     console.log("win77.game.event.result", win77.game.event.result);
     Array.from(win77.game.event.settings.guests.set).forEach((smithsCard) => {
         matchEventIncome(smithsCard);
@@ -129,8 +142,10 @@ const reloadTheday = () => {
 
     win77.finishDay(win77.game.event.result.income);
     win77.setCurrentDay();
-    win77.resetSetting();
+    win77.resetSetting?.();
     win77.getAchievement("fortune");
+    rave.status = "reward";
+    return true;
 }
 
 win77.reloadTheday = reloadTheday;

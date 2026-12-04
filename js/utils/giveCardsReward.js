@@ -21,6 +21,7 @@ const drawCardsReward = () => {
 
 const giveCardsReward = (count = 2) => {
     const rewardCardsSet = new Set();
+    const rave = win77.game.event.rave;
 
     const getRandomCard = () => {
         const randomCardId = getRandomId(win77.game.catalog.loot);
@@ -38,16 +39,20 @@ const giveCardsReward = (count = 2) => {
 
     const cardParent = document.querySelector("#cards-reward");
     const cardElements = document.querySelectorAll("#cards-reward .card");
+    let rewardChosen = false;
     console.log("cardElements", cardElements);
     cardElements.forEach((card) => {
         const cardWrap = card.parentElement;
-        let isChosenCard = false;
         card.classList.add("--slit-in-vertical");
         setTimeout(() => {
             card.classList.remove("--slit-in-vertical");
         }, 500);
         card.classList.add("--hide");
         cardWrap.addEventListener("click", (e) => {
+            if (rewardChosen || (rave && win77.game.event.rave !== rave)) {
+                return;
+            }
+            rewardChosen = true;
             console.log("e", e.target);
             card.classList.remove("--slit-in-vertical");
             card.classList.add("--slit-in-vertical");
@@ -60,22 +65,28 @@ const giveCardsReward = (count = 2) => {
                 if (iCardId !== jCardId) {
                     card.parentElement.classList.add("--slide-out-top");
                 } else {
-                    isChosenCard = true;
                     cardWrap.addEventListener("mouseleave", () => {
                         cardWrap.classList.add("--slide-out-bottom");
                         setTimeout(() => {
                             cardWrap.remove();
-                            document.querySelector("#cards-reward").remove();
+                            cardParent.remove();
+                            if (rave && win77.game.event.rave !== rave) {
+                                return;
+                            }
+                            if (rave?.status === "reward") {
+                                rave.status = "complete";
+                            }
                             initInventory();
                             win77.pokeButton.dia.goToPage(PAGE_NAMES.play);
-                            win77.router.enableNext();
-                            win77.router.matchmaking ? addOptionalNextBtn("shop", () => {
-                                console.log("You can buy additional items");
-                                goToCards();
-                                document.querySelector("#shop").remove();
-                            }) : "";
+                            if (win77.router.matchmaking) {
+                                win77.router.enableNext();
+                                addOptionalNextBtn("shop", () => {
+                                    goToCards();
+                                    document.querySelector("#shop").remove();
+                                });
+                            }
                         }, 500);
-                    });
+                    }, {once: true});
                 }
             });
         });

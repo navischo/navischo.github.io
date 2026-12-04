@@ -92,6 +92,7 @@ const buildCard = (builderData) => {
         SOUND_TYPE[builderData.type].longline,
         "",
         true,
+        false,
         "sound")));
     console.log("cardData", cardData);
     // console.log("isSetHasId(allCards, cardData.id)", isSetHasId(allCards, cardData.id));

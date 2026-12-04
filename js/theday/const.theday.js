@@ -7,6 +7,7 @@ import { matchGenreBonus } from "../utils/matchGenreBonus.js";
 import { logIncome } from "../utils/logIncome.js";
 import { initLineup } from "../utils/initLineup.js";
 import { updTipRouter } from "../router/updTip.router.js";
+import { canFinishRave } from "./rave.theday.js";
 
 const SMITHS_TYPES = [
     {
@@ -256,27 +257,12 @@ rareGuestsArr.forEach((rareGuest) => {
 // }
 // name, from, to
 const getRareGuest = () => {
-    const guestObj = rareGuestsArr[getRandomInt(rareGuestsArr.length)];
-    const name = guestObj.name;
-    const isGuestNowAvailable = !guestObj.isOnBoard;
-    if (isGuestNowAvailable) {
-        const card = Array.from(rareGuestsSet).find((card) => card.name === name);
-        if (card) {
-            console.log(`Rare guest with name ${name} successfully passed`, rareGuestsSet);
-        } else {
-            console.log(`Rare guest with name ${name} does not exist`, rareGuestsSet);
-        }
-        return card;
-    } else {
-        console.log(`Rare guest ${name} unavailable now`);
-        const isAnyoneMoreAvailable = Array.from(rareGuestsSet).find((card) => card.isOnBoard === false);
-        if (isAnyoneMoreAvailable) {
-            return getRareGuest();
-        } else {
-            win77.game.event.settings.guests.isRareAvailable = false;
-            console.log(`Seem like no more Rare guest available in your Direct`, rareGuestsSet);
-        }
+    const available = rareGuestsArr.filter(guest => !guest.isOnBoard);
+    if (!available.length) {
+        win77.game.event.settings.guests.isRareAvailable = false;
+        return;
     }
+    return available[getRandomInt(available.length)];
 }
 
 
@@ -288,8 +274,7 @@ const getRareGuest = () => {
 //     }
 // }
 
-const drawSmitsCard = (dataObj) => {
-    const rareGuest = dataObj.name === "rare" ? getRareGuest() : false;
+const drawSmitsCard = (dataObj, rave, rareGuest) => {
     // console.log("isRareGuest", rareGuest);
     if (rareGuest) {
         dataObj.name = rareGuest.name;
@@ -326,36 +311,25 @@ const drawSmitsCard = (dataObj) => {
     // console.log(`drawSmitsCard(${name})`, guest.innerHTML);
 
     parent.appendChild(guest);
+    rave.pending.add(guest);
     const controls = guest.querySelectorAll("button");
-    controls.forEach((btn) => {
-        if (btn.textContent === "+") {
-            btn.addEventListener("click", (e) => {
-                guest.classList.add("slide-out-left");
-                setTimeout(() => {
-                    guest.remove();
-                }, 500);
-                passGuest(dataObj);
-
-                logIncome(dataObj.enterBudget * dataObj.plusCount, e);
-
-                const message = `You pass ${dataObj.name}`;
-                console.log(message, dataObj, win77.game);
-            });
-        } else if (btn.textContent === "-") {
-            btn.addEventListener("click", () => {
-                if (dataObj.profile) {
-                    dataObj.profile.isOnBoard = false;
-                }
-                guest.classList.add("slide-out-blurred-right");
-                setTimeout(() => {
-                    guest.remove();
-                }, 450);
-                console.log(`You say not today to ${dataObj.name}`, dataObj, win77.game);
-                // win77.giveSocialPointToPlayer();
-                // inviteGuest();
-            });
+    const resolveGuest = (accept, e) => {
+        if (win77.game.event.rave !== rave || rave.status !== "active" || !rave.pending.has(guest)) {
+            return;
         }
-    });
+        if (accept) {
+            passGuest(dataObj);
+            logIncome(dataObj.enterBudget * dataObj.plusCount, e);
+        } else if (dataObj.profile) {
+            dataObj.profile.isOnBoard = false;
+        }
+        guest.classList.add(accept ? "slide-out-left" : "slide-out-blurred-right");
+        setTimeout(() => guest.remove(), accept ? 500 : 450);
+        rave.pending.delete(guest);
+        rave.updateAvailability();
+    };
+    controls[0].addEventListener("click", e => resolveGuest(true, e));
+    controls[1].addEventListener("click", e => resolveGuest(false, e));
     guest.classList.add("slide-in-blurred-right");
 }
 
@@ -435,39 +409,20 @@ const passGuest = (smithCard) => {
     win77.game.event.settings.guests.set.add(smithCard);
 }
 
-const useSmithsCard = (interval = undefined) => {
-    const socialPoints = win77.game.event.settings.socialPoints;
-    if (socialPoints > 0) {
-        let smithCard = Object.assign({}, SMITHS_TYPES[getRandomInt(SMITHS_TYPES.length)]);
-        if (smithCard.name === "rare" && !win77.game.event.settings.guests.isRareAvailable) {
-            do {
-                smithCard = Object.assign({}, SMITHS_TYPES[getRandomInt(SMITHS_TYPES.length)]);
-            } while (smithCard.name !== "rare");
-        }
-        smithCard.plusCount = getRandomInt(13) + 1;
-        console.log(`Security: Seems like ${smithCard.name} coming to your Event from strange portal with ${smithCard.plusCount} friends. Let them pass?`);
-
-        win77.getSocialPointsFromPlayer(1);
-
-        drawSmitsCard(smithCard);
-    } else {
-        // if (interval) {
-        //     clearInterval(interval);
-        // }
-        console.log(`Security: Seems like your social points is off`);
-        const portalToClose = document.querySelector(".js-rick-portal");
-        if (portalToClose) {
-            portalToClose.addEventListener("click", reloadTheday);
-            portalToClose.classList.add("--exit-label");
-        }
+const inviteGuest = (rave) => {
+    const event = win77.game.event;
+    if (event.rave !== rave || rave.status !== "active" || event.settings.socialPoints <= 0) {
+        return;
     }
-}
-
-const inviteGuest = () => {
-    const socialPoints = win77.game.event.settings.socialPoints;
-
-    useSmithsCard();
-    console.log("We use one social point, left:", socialPoints);
+    const typeCount = SMITHS_TYPES.length - (event.settings.guests.isRareAvailable ? 0 : 1);
+    let type = SMITHS_TYPES[getRandomInt(typeCount)];
+    const rareGuest = type.name === "rare" ? getRareGuest() : undefined;
+    if (type.name === "rare" && !rareGuest) {
+        type = SMITHS_TYPES[getRandomInt(SMITHS_TYPES.length - 1)];
+    }
+    const smithCard = {...type, plusCount: getRandomInt(13) + 1};
+    drawSmitsCard(smithCard, rave, rareGuest);
+    win77.getSocialPointsFromPlayer(1);
 }
 
 const getScene = () => {
@@ -492,6 +447,11 @@ const getScene = () => {
 }
 
 const useSmithsCards = () => {
+    const event = win77.game.event;
+    const rave = event.rave;
+    if (!rave || rave.status !== "active" || rave.interval !== null) {
+        return;
+    }
     const scene = getScene();
     // console.log(`${win77.game.player.id} getSceneData()`, scene);
     drawLootCards(scene.data.avatar, scene.avatarSelector);
@@ -508,18 +468,24 @@ const useSmithsCards = () => {
     drawLootCards(scene.data.lineup, scene.setup.lineupSelector);
     initLineup();
     document.querySelector(`${scene.setup.lineupSelector}`).classList.add("--play");
-    const inviteGuestByInterval = () => {
-        const socialPoints = win77.game.event.settings.socialPoints;
-
-        inviteGuest();
-
-        if (socialPoints === 0) {
-            clearInterval(interval);
-            win77.router.matchmaking ? updTipRouter("Finish round") : "";
+    const portal = document.querySelector(".js-rick-portal");
+    portal.addEventListener("click", () => reloadTheday(rave));
+    rave.updateAvailability = () => {
+        if (event.rave !== rave || rave.status !== "active") {
+            return;
+        }
+        const ready = canFinishRave(event, rave);
+        portal.classList.toggle("--exit-label", ready);
+        if (win77.router.matchmaking) {
+            updTipRouter(ready ? "Finish round" : "Meet guests");
+            if (ready && rave.deadlineReached) {
+                reloadTheday(rave);
+            }
         }
     };
-    const secToNext = getRandomInt(7);
-    const interval = setInterval(inviteGuestByInterval, +`${secToNext > 3 ? secToNext : 3}000`);
+    const delay = Math.max(3, getRandomInt(7)) * 1000;
+    rave.interval = setInterval(() => inviteGuest(rave), delay);
+    rave.updateAvailability();
 }
 
 // const clearSmithsSet = () => {

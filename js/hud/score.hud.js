@@ -75,30 +75,31 @@ const updInvaderScore = (bonus = 0) => {
 const transferScoreFromTo = (senderId, receiverId) => {
     const senderObj = win77.findPlayerObj(senderId);
     const receiverObj = win77.findPlayerObj(receiverId);
-    receiverObj.score = receiverObj.score + senderObj.score;
+    receiverObj.score = receiverObj.score + senderObj.score - (senderObj.genreBonus ?? 0);
     senderObj.score = 0;
+    senderObj.genreBonus = 0;
 }
 
-const updHostGenreBonus = () => {
-    win77.game.player.score = win77.game.player.score - win77.game.player.genreBonus;
-    getGenreBonus(win77.game.table);
-    win77.game.player.score = win77.game.player.score + win77.game.player.genreBonus;
-}
-
-const updInvaderGenreBonus = () => {
-    win77.game.player.score = win77.game.player.score - win77.game.player.genreBonus;
-    getGenreBonus(win77.game.invasion.table);
-    win77.game.player.score = win77.game.player.score + win77.game.player.genreBonus;
-}
+const applyLineupScore = (table, player) => {
+    const previous = player.genreBonus ?? 0;
+    const result = getGenreBonus(table, player);
+    player.score += result.totalBonus - previous;
+};
 
 const updScore = (bonus = 0) => {
     const playerScoreNode = document.querySelector("#player-score");
     const versusScoreNode = document.querySelector("#versus-score");
     win77.game.player.score = win77.game.player.score + +bonus;
+    const {table, alliance, invasion, event, player} = win77.game;
+    if (event.rave?.status !== "settling") {
+        const host = alliance?.host ?? invasion?.host;
+        applyLineupScore(table, host ? win77.findPlayerObj(host) : player);
+        if (invasion) {
+            applyLineupScore(invasion.table, win77.findPlayerObj(invasion.invader));
+        }
+    }
 
     if (!win77.game.alliance && !win77.game.invasion) {
-        updHostGenreBonus();
-
         win77.game.totalScore = win77.game.player.score;
         playerScoreNode.innerHTML = win77.game.totalScore;
 
@@ -111,11 +112,9 @@ const updScore = (bonus = 0) => {
 
     } else if (!win77.game.alliance && win77.game.invasion) {
         if (win77.game.player.id === win77.game.invasion.host) {
-            updHostGenreBonus();
             win77.game.totalScore = win77.game.player.score;
             playerScoreNode.innerHTML = win77.game.totalScore;
         } else {
-            updInvaderGenreBonus();
             updInvaderScore(win77.game.player.score);
         }
 

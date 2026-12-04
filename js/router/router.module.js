@@ -89,46 +89,72 @@ const goToPage = (name) => {
 }
 win77.pokeButton.dia.goToPage = goToPage;
 
-const clearTimingNodes = () => document.querySelector(".timing").remove();
+const stopTiming = () => {
+    clearInterval(win77.secInterval);
+    win77.secInterval = null;
+    document.querySelector(".timing")?.remove();
+};
+
+win77.router.stopEventTiming = () => {
+    if (win77.router.currentPipe?.stepId === "easy-event") {
+        stopTiming();
+    }
+};
 
 const setTiming = (pipeObj) => {
+    stopTiming();
+    const rave = pipeObj.stepId === "easy-event" ? win77.game.event.rave : null;
+    let sec = Math.ceil(rave ? win77.game.event.lineupLength : pipeObj.sec);
     const parent = document.querySelector("body");
     const timingNode = document.createElement("section");
     timingNode.classList.add("timing");
     timingNode.innerHTML =
         `
-            <div class="js-timing-sec timing__sec">${pipeObj.sec}</div>
+            <div class="js-timing-sec timing__sec">${sec}</div>
             <div class="js-timing-tip timing__line">${pipeObj.line}</div>
         `;
     const secondsDisplayNode = timingNode.querySelector(".js-timing-sec");
-    let sec = pipeObj.sec;
-
-    win77.router.nextStep = () => {
-        win77.router.currentPipe.disableNext = !win77.router.currentPipe.conditionNext();
-        if (!win77.router.currentPipe.disableNext) {
-            clearInterval(win77.secInterval);
-            clearTimingNodes();
-            win77.router.changePage(setTiming);
-        }
-    }
-
     const secIntervalHandler = () => {
-        console.log(`win77.secInterval`, win77.secInterval);
-        sec = sec - 1;
+        if (win77.secInterval !== interval) {
+            return;
+        }
+        sec = Math.max(0, sec - 1);
         secondsDisplayNode.textContent = sec;
         if (sec === 0) {
+            clearInterval(interval);
+            win77.secInterval = null;
             secondsDisplayNode.remove();
-            win77.router.matchmaking ? win77.router.nextStep() : "";
+            if (win77.router.matchmaking) {
+                if (rave && win77.game.event.rave === rave) {
+                    rave.deadlineReached = true;
+                }
+                win77.router.nextStep();
+            }
         }
     };
-    win77.secInterval = setInterval(secIntervalHandler, 1000);
+    const interval = setInterval(secIntervalHandler, 1000);
+    win77.secInterval = interval;
 
     parent.appendChild(timingNode);
     return timingNode;
 }
 
+win77.router.nextStep = () => {
+    const current = win77.router.currentPipe;
+    if (current.stepId === "easy-event" && win77.game.event.rave?.status === "active") {
+        win77.reloadTheday();
+        return;
+    }
+    current.disableNext = !current.conditionNext();
+    if (!current.disableNext) {
+        win77.router.changePage(setTiming);
+    }
+};
+
 win77.router.enableNext = () => {
-    win77.router.pipeline[win77.router.nextPageIndex - 1].disableNext = false;
+    if (win77.router.currentPipe) {
+        win77.router.currentPipe.disableNext = false;
+    }
 }
 
 win77.router.resetDisable = () => {

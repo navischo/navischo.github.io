@@ -1,7 +1,7 @@
 import { win77 } from "../dne-cli.js";
 import { updHand } from "../cards/dom.cards.js";
 import { closePopup } from "../popup/dom.popup.jquery.js";
-import { setupTheday } from "../theday/setup.theday.js";
+import { canStartRave, setupTheday } from "../theday/setup.theday.js";
 import { getMatchMakingOptionsMarkup, getEventParamsMarkup } from "../router/initMatchMaking.js";
 import { updBalanceNode } from "./balance.hud.js";
 import { callFriend, toggleNokiaBtn } from "../router/callFriend.js";
@@ -34,6 +34,9 @@ Ready to start event?
             {
                 text: "Yep",
                 action: () => {
+                    if (!canStartRave()) {
+                        return;
+                    }
                     // начало второй фазы, вырезать в отдельную функцию и включить, если параметр второй фазы тру
                     // по умолчанию здесь просто даем души и перезапускаем день
                     console.log("Lets Rave");
@@ -54,6 +57,7 @@ Ready to start event?
                         safeRemove("#invade");
                         safeRemove("#switch");
                         win77.router.matchmaking ? win77.router.nextStep() : "";
+                        return true;
                     } else {
                         console.log("..but your bankroll is not enouch to start event");
                     }
@@ -204,9 +208,12 @@ const drawAnswers = (answers) => {
 const initAnswersActions = (answers, dialogElement) => {
     const answersButtons = dialogElement.querySelectorAll(".js-answer");
     answersButtons.forEach((answerBtn, i) => {
-        answerBtn.addEventListener("click", () => {
-            answers[i].action();
-        });
+        const onClick = () => {
+            if (dialogElement.isConnected && answers[i].action() === true) {
+                answerBtn.removeEventListener("click", onClick);
+            }
+        };
+        answerBtn.addEventListener("click", onClick);
     });
 }
 

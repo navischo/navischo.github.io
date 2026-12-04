@@ -129,7 +129,6 @@
     padding: 0 !important;
     overflow: hidden;
     transform: none !important;
-    background: #000;
 }
 
 .card.card--sound .card__preview-img:not([hidden]) {
@@ -140,7 +139,6 @@
     max-height: none !important;
     margin: 0 !important;
     transform: none !important;
-    object-fit: cover;
 }
 
 .card.card--sound .card__sound-info {
@@ -198,10 +196,11 @@
     content: none;
 }
 
-.genre-matched .card.card--sound .card__bonus,
-.genre-matched .card.card--sound .card__sound-values > :last-child,
-.genre-half-matched .card.card--sound .card__bonus,
-.genre-half-matched .card.card--sound .card__sound-values > :nth-child(2) {
+.card.card--sound .card__sound-genre--matched,
+.card.card--sound[data-multiplier="1.5"] .card__bonus,
+.card.card--sound[data-multiplier="1.5"] .card__sound-bonus--half,
+.card.card--sound[data-multiplier="2"] .card__bonus,
+.card.card--sound[data-multiplier="2"] .card__sound-bonus--double {
     color: #006752;
 }
 
@@ -627,17 +626,17 @@ span.genre-tag::before {
     font-size: 1.2em;
 }
 
-.genre-matched .card__bonus {
+.genre-matched .card__bonus:not(.card--sound *) {
     color: #5ff3d0;
     text-shadow: 3px 2px black;
 }
 
-.genre-half-matched .card__bonus {
+.genre-half-matched .card__bonus:not(.card--sound *) {
     color: #5ff3d0;
     text-shadow: 3px 2px black;
 }
 
-.genre-half-matched .card__bonus::after {
+.genre-half-matched .card__bonus:not(.card--sound *)::after {
     color: black;
 }
 

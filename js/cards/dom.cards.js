@@ -20,6 +20,7 @@ import { makeWallSprayable } from "../utils/makeWallSprayable.js";
 import { getEnergyForExtraSound } from "../utils/getEnergyForExtraSound.js";
 import { rentCard } from "../utils/rentCard.js";
 import { PLATFORMS } from "../router/const.router.js";
+import { calculateLineup, recordSoundRoll, updateGenreHighlights } from "../utils/matchGenreBonus.js";
 
 
 const initHandlers = (cardData, controls) => {
@@ -82,6 +83,7 @@ const initHandlers = (cardData, controls) => {
             const id = cardData.id;
             const bonusString = cardData.bonus;
             const bonus = bonusString === "d6" ? getRandomInt(6) : +bonusString;
+            if (bonusString === "d6") recordSoundRoll(cardData, bonus);
             getEnergyForExtraSound(); // experiment // попробуй добавить сюда сканер жанров в лайнапе и плюсануть бонус за метчи в основной счёт
             moveCardById(id, win77.game.player.sound, win77.game.table);
             updTable();
@@ -239,6 +241,9 @@ const drawLootCards = (cardData, parentSelector = "#dne-page") => {
 
     // console.log("cardDataforEach", cardData);
     Array.from(cardData).forEach(drawIt);
+    if (["#table", "#table-invader", "#lineup"].includes(parentSelector)) {
+        updateGenreHighlights(cardContainer, calculateLineup(cardData));
+    }
 }
 
 
@@ -262,8 +267,11 @@ const updHand = () => {
             }
 
             const id = card.id.substring(9);
-            const bonusString = card.querySelector(".card__bonus").textContent;
-            const bonus = bonusString === "+d6" ? getRandomInt(6) : +bonusString;
+            const sound = Array.from(win77.game.player.hand).find(sound => sound.id === id);
+            if (!sound) return;
+            const baseBonus = sound.bonus;
+            const bonus = baseBonus === "d6" ? getRandomInt(6) : +baseBonus;
+            if (baseBonus === "d6") recordSoundRoll(sound, bonus);
             // console.log(win77);
             // openWithTimer();
             getEnergyForExtraSound(); // experiment // попробуй добавить сюда сканер жанров в лайнапе и плюсануть бонус за метчи в основной счёт
