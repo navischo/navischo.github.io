@@ -12,6 +12,42 @@ const initSoundCards = () => {
     // \$$$$$$  | $$$$$$  |\$$$$$$  |$$ | \$$ |$$$$$$$  |
     //  \______/  \______/  \______/ \__|  \__|\_______/
 
+    const SYSTEMS_LONGLINE = "";
+    const SYSTEMS_SHORTLINE = STRINGS.VINYL_LONGLINE;
+    LootArr.push(new DNELootCard("album-systems", `Systems`, SYSTEMS_LONGLINE, "img/sound/album-systems.jpg", 2, 0, "9m of Dark Electro Downtempo Breakbeat", SYSTEMS_SHORTLINE, "", true, true, "sound", "https://brainwavescrew.bandcamp.com/album/systems"));
+
+    const SUICIDE_DISCO_LONGLINE = "";
+    const SUICIDE_DISCO_SHORTLINE = STRINGS.VINYL_LONGLINE;
+    LootArr.push(new DNELootCard("album-suicide-disco", `Suicide Disco`, SUICIDE_DISCO_LONGLINE, "img/sound/album-suicide-disco.jpg", 5, 0, "55m of Dark New-Wave EBM Industrial", SUICIDE_DISCO_SHORTLINE, "", true, true, "sound", "https://yearsofdenial.bandcamp.com/album/suicide-disco"));
+
+    const CONSPECTUS_LONGLINE = "";
+    const CONSPECTUS_SHORTLINE = STRINGS.VINYL_LONGLINE;
+    LootArr.push(new DNELootCard("vinyl-conspectus", `Conspectus`, CONSPECTUS_LONGLINE, "img/sound/vinyl-conspectus.png", 3, 0, "35m of Electro Breakbeat", CONSPECTUS_SHORTLINE, "", true, true, "sound", "https://aliencommunications.bandcamp.com/album/conspectus"));
+
+    const ELECTRIC_VAMPIRE_LONGLINE = "";
+    const ELECTRIC_VAMPIRE_SHORTLINE = STRINGS.VINYL_LONGLINE;
+    LootArr.push(new DNELootCard("album-electric-vampire", `Electric Vampire`, ELECTRIC_VAMPIRE_LONGLINE, "img/sound/album-electric-vampire.jpg", 4, 0, "36m of Dark Electro EBM Techno", ELECTRIC_VAMPIRE_SHORTLINE, "", true, true, "sound", "https://pinkman.bandcamp.com/album/electric-vampire"));
+
+    const LOST_MY_METH_LONGLINE = "";
+    const LOST_MY_METH_SHORTLINE = STRINGS.VINYL_LONGLINE;
+    LootArr.push(new DNELootCard("album-lost-my-meth", `Lost My Meth`, LOST_MY_METH_LONGLINE, "img/sound/album-lost-my-meth.jpg", 2, 0, "22m of Acid Electro Breakbeat", LOST_MY_METH_SHORTLINE, "", true, true, "sound", "https://brainwavescrew.bandcamp.com/album/lost-my-meth"));
+
+    const CONTACT_LONGLINE = "";
+    const CONTACT_SHORTLINE = STRINGS.VINYL_LONGLINE;
+    LootArr.push(new DNELootCard("album-contact", `Contact`, CONTACT_LONGLINE, "img/sound/album-contact.jpg", 3, 0, "32m of Noize Industrial Experimental", CONTACT_SHORTLINE, "", true, true, "sound", "https://pharmakon.bandcamp.com/album/contact"));
+
+    const SALZ_LONGLINE = "";
+    const SALZ_SHORTLINE = STRINGS.VINYL_LONGLINE;
+    LootArr.push(new DNELootCard("album-salz", `Salz`, SALZ_LONGLINE, "img/sound/album-salz.jpg", 4, 0, "41m of Electro Synthwave Coldwave Industrial", SALZ_SHORTLINE, "", true, true, "sound", "https://mannequinrecords.bandcamp.com/album/mnq-149-l-f-t-salz"));
+
+    const KEYGENERATOR_LONGLINE = "";
+    const KEYGENERATOR_SHORTLINE = STRINGS.VINYL_LONGLINE;
+    LootArr.push(new DNELootCard("vinyl-keygenerator", `Keygenerator`, KEYGENERATOR_LONGLINE, "img/sound/vinyl-keygenerator.jpg", 3, 0, "26m of Electro New-Wave Breakbeat EBM", KEYGENERATOR_SHORTLINE, "", true, true, "sound", "https://lovefisttears.bandcamp.com/album/keygenerator-ep"));
+
+    const BLOOD_IN_THE_GRASS_LONGLINE = "";
+    const BLOOD_IN_THE_GRASS_SHORTLINE = STRINGS.VINYL_LONGLINE;
+    LootArr.push(new DNELootCard("album-blood-in-the-grass", `Blood in the Grass`, BLOOD_IN_THE_GRASS_LONGLINE, "img/sound/album-blood-in-the-grass.jpg", 4, 0, "41m of Dark New-Wave Electro Synthpunk", BLOOD_IN_THE_GRASS_SHORTLINE, "", true, true, "sound", "https://osare-editions.bandcamp.com/album/oe003-l-f-t-blood-in-the-grass"));
+
     const MDC_LONGLINE = "";
     const MDC_SHORTLINE = `${STRINGS.VINYL_LONGLINE}`;
     LootArr.push(new DNELootCard("album-mesopotamian-death-cult", `Mesopotamia Death Cult`, MDC_LONGLINE, "img/sound/album-mesopotamian-death-cult.jpg", 4, 0, "41m of Dungeon Synth Ambient", MDC_SHORTLINE, "", true, true, "sound", "https://youtu.be/Hm0DIGFniHU?si=3Xeg-Us6ZA5dIN4X"));
