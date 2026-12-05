@@ -24,6 +24,10 @@
     padding-bottom: 0!important;
 }
 
+#dne-card-album-vampire-the-masquerade-bloodlines .card.card--sound .card__sound-record {
+    white-space: normal;
+}
+
 #dne-card-album-farwalker .card__preview {
     position: relative;
     top: -4px;

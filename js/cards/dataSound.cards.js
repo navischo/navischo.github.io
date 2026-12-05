@@ -117,6 +117,22 @@ const initSoundCards = () => {
     // \$$$$$$  | $$$$$$  |\$$$$$$  |$$ | \$$ |$$$$$$$  |
     //  \______/  \______/  \______/ \__|  \__|\_______/
 
+    const LOVE_CUTS_LONGLINE = "";
+    const LOVE_CUTS_SHORTLINE = STRINGS.VINYL_LONGLINE;
+    LootArr.push(new DNELootCard("album-love-cuts", `Love Cuts`, LOVE_CUTS_LONGLINE, "img/sound/album-love-cuts.jpg", 4, 0, "36m of Gothic Rock EBM Techno", LOVE_CUTS_SHORTLINE, "", true, true, "sound", "https://yearsofdenial.bandcamp.com/album/love-cuts-ep"));
+
+    const BODY_MAP_LONGLINE = "";
+    const BODY_MAP_SHORTLINE = STRINGS.VINYL_LONGLINE;
+    LootArr.push(new DNELootCard("album-body-map", `Body Map`, BODY_MAP_LONGLINE, "img/sound/album-body-map.jpg", 5, 0, "27m of Industrial Techno EBM", BODY_MAP_SHORTLINE, "", true, true, "sound", "https://pinkman.bandcamp.com/album/body-map"));
+
+    const REVES_MECANIQUES_LONGLINE = "";
+    const REVES_MECANIQUES_SHORTLINE = STRINGS.VINYL_LONGLINE;
+    LootArr.push(new DNELootCard("album-raves-mecaniques", `Rêves Mécaniques`, REVES_MECANIQUES_LONGLINE, "img/sound/album-raves-mecaniques.jpg", 8, 0, "60m of Electro EBM Techno", REVES_MECANIQUES_SHORTLINE, "", true, true, "sound", "https://open.spotify.com/album/4QFuwExfB2g479N9bK41WK"));
+
+    const SPRAWL_ZERO_LONGLINE = "";
+    const SPRAWL_ZERO_SHORTLINE = STRINGS.VINYL_LONGLINE;
+    LootArr.push(new DNELootCard("album-sprawl-zero", `SPRAWL ZERO`, SPRAWL_ZERO_LONGLINE, "img/sound/album-sprawl-zero.jpg", 8, 0, "79m of Industrial Techno Breakbeat DnB", SPRAWL_ZERO_SHORTLINE, "", true, true, "sound", "https://revel303.bandcamp.com/album/sprawl-zero-original-game-soundtrack"));
+
     const SYSTEMS_LONGLINE = "";
     const SYSTEMS_SHORTLINE = STRINGS.VINYL_LONGLINE;
     LootArr.push(new DNELootCard("album-systems", `Systems`, SYSTEMS_LONGLINE, "img/sound/album-systems.jpg", 2, 0, "9m of Dark Electro Downtempo Breakbeat", SYSTEMS_SHORTLINE, "", true, true, "sound", "https://brainwavescrew.bandcamp.com/album/systems"));

@@ -207,7 +207,7 @@
 .card.card--sound .card__sound-record {
     grid-column: 1;
     display: -webkit-box;
-    overflow: hidden;
+    white-space: nowrap;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
     overflow-wrap: anywhere;
