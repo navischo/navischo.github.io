@@ -1,0 +1,8035 @@
+{
+  "cards": 96,
+  "sheets": 11,
+  "embedded_fonts": [
+    "JetBrainsMono-Regular",
+    "PressStart2P-Regular"
+  ],
+  "cards_below_300_dpi": [
+    {
+      "file": "D/09_vinyl-geogaddi.pdf",
+      "dpi": 208.9,
+      "below300": true,
+      "source_pixels": [
+        800,
+        436
+      ]
+    },
+    {
+      "file": "D/11_album-maniac.pdf",
+      "dpi": 282.7,
+      "below300": true,
+      "source_pixels": [
+        590,
+        600
+      ]
+    },
+    {
+      "file": "D/17_demo-ikra-says-yes.pdf",
+      "dpi": 239.6,
+      "below300": true,
+      "source_pixels": [
+        500,
+        500
+      ]
+    },
+    {
+      "file": "D/20_album-raves-mecaniques.pdf",
+      "dpi": 287.5,
+      "below300": true,
+      "source_pixels": [
+        600,
+        600
+      ]
+    },
+    {
+      "file": "D/21_album-for-a-brave.pdf",
+      "dpi": 286.5,
+      "below300": true,
+      "source_pixels": [
+        598,
+        599
+      ]
+    },
+    {
+      "file": "D/25_album-happiness.pdf",
+      "dpi": 260.6,
+      "below300": true,
+      "source_pixels": [
+        544,
+        544
+      ]
+    },
+    {
+      "file": "N/02_vinyl-weval.pdf",
+      "dpi": 263.5,
+      "below300": true,
+      "source_pixels": [
+        550,
+        550
+      ]
+    },
+    {
+      "file": "N/03_vinyl-green-house.pdf",
+      "dpi": 239.6,
+      "below300": true,
+      "source_pixels": [
+        500,
+        500
+      ]
+    },
+    {
+      "file": "N/28_album-mauve-zone.pdf",
+      "dpi": 239.6,
+      "below300": true,
+      "source_pixels": [
+        500,
+        500
+      ]
+    },
+    {
+      "file": "N/30_album-bestial-burden.pdf",
+      "dpi": 260.6,
+      "below300": true,
+      "source_pixels": [
+        544,
+        544
+      ]
+    },
+    {
+      "file": "E/03_vinyl-funkadelic.pdf",
+      "dpi": 286.0,
+      "below300": true,
+      "source_pixels": [
+        600,
+        597
+      ]
+    },
+    {
+      "file": "E/09_album-lost-summer.pdf",
+      "dpi": 230.0,
+      "below300": true,
+      "source_pixels": [
+        480,
+        480
+      ]
+    },
+    {
+      "file": "E/11_vinyl-meddle.pdf",
+      "dpi": 188.8,
+      "below300": true,
+      "source_pixels": [
+        500,
+        394
+      ]
+    },
+    {
+      "file": "E/16_album-witchcult-today.pdf",
+      "dpi": 239.6,
+      "below300": true,
+      "source_pixels": [
+        500,
+        500
+      ]
+    },
+    {
+      "file": "E/17_album-silent-hill-2.pdf",
+      "dpi": 230.0,
+      "below300": true,
+      "source_pixels": [
+        480,
+        480
+      ]
+    },
+    {
+      "file": "E/19_album-kurs-valut.pdf",
+      "dpi": 239.6,
+      "below300": true,
+      "source_pixels": [
+        500,
+        500
+      ]
+    },
+    {
+      "file": "E/29_album-abandon.pdf",
+      "dpi": 260.6,
+      "below300": true,
+      "source_pixels": [
+        544,
+        544
+      ]
+    },
+    {
+      "file": "E/31_album-blood-moon-rise.pdf",
+      "dpi": 287.0,
+      "below300": true,
+      "source_pixels": [
+        600,
+        599
+      ]
+    }
+  ],
+  "sheet_images_below_300_dpi": [
+    {
+      "sheet": "sound32-01.pdf",
+      "id": "album-rejoice-in-the-pain",
+      "dpi": 243.4,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-01.pdf",
+      "id": "album-motion-regime",
+      "dpi": 236.6,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-01.pdf",
+      "id": "vinyl-geogaddi",
+      "dpi": 270.4,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-02.pdf",
+      "id": "album-maniac",
+      "dpi": 202.8,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-02.pdf",
+      "id": "album-neotokyo-gsdf",
+      "dpi": 279.2,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-02.pdf",
+      "id": "album-screening-plexus",
+      "dpi": 243.4,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-02.pdf",
+      "id": "demo-ikra-says-yes",
+      "dpi": 169.0,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-03.pdf",
+      "id": "album-raves-mecaniques",
+      "dpi": 202.8,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-03.pdf",
+      "id": "album-for-a-brave",
+      "dpi": 202.5,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-03.pdf",
+      "id": "album-neon-skydeath",
+      "dpi": 242.9,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-03.pdf",
+      "id": "album-happiness",
+      "dpi": 183.9,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-04.pdf",
+      "id": "album-mystere",
+      "dpi": 243.4,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-04.pdf",
+      "id": "vinyl-weval",
+      "dpi": 185.9,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-04.pdf",
+      "id": "vinyl-green-house",
+      "dpi": 169.0,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-05.pdf",
+      "id": "album-terror-forms",
+      "dpi": 216.3,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-06.pdf",
+      "id": "album-white-pony",
+      "dpi": 216.3,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-07.pdf",
+      "id": "album-mauve-zone",
+      "dpi": 169.0,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-07.pdf",
+      "id": "album-bestial-burden",
+      "dpi": 183.9,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-07.pdf",
+      "id": "album-infestissumam",
+      "dpi": 243.4,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-08.pdf",
+      "id": "vinyl-funkadelic",
+      "dpi": 202.8,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-08.pdf",
+      "id": "album-colourmeinkindness",
+      "dpi": 236.6,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-09.pdf",
+      "id": "album-lost-summer",
+      "dpi": 162.3,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-09.pdf",
+      "id": "vinyl-meddle",
+      "dpi": 168.9,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-09.pdf",
+      "id": "album-witchcult-today",
+      "dpi": 169.0,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-09.pdf",
+      "id": "album-silent-hill-2",
+      "dpi": 162.3,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-10.pdf",
+      "id": "album-kurs-valut",
+      "dpi": 169.0,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-10.pdf",
+      "id": "album-vampire-the-masquerade-bloodlines",
+      "dpi": 243.4,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-11.pdf",
+      "id": "album-abandon",
+      "dpi": 183.9,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-11.pdf",
+      "id": "album-blood-moon-rise",
+      "dpi": 202.5,
+      "below300": true
+    }
+  ],
+  "card_image_dpi": [
+    {
+      "file": "D/01_album-bloodbound.pdf",
+      "dpi": 574.9,
+      "below300": false,
+      "source_pixels": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "file": "D/02_album-virtual-presence.pdf",
+      "dpi": 574.9,
+      "below300": false,
+      "source_pixels": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "file": "D/03_album-discordian-disco.pdf",
+      "dpi": 574.9,
+      "below300": false,
+      "source_pixels": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "file": "D/04_album-chemical-love-story.pdf",
+      "dpi": 460.0,
+      "below300": false,
+      "source_pixels": [
+        960,
+        1200
+      ]
+    },
+    {
+      "file": "D/05_vinyl-eternal-present.pdf",
+      "dpi": 389.5,
+      "below300": false,
+      "source_pixels": [
+        1200,
+        813
+      ]
+    },
+    {
+      "file": "D/06_album-rejoice-in-the-pain.pdf",
+      "dpi": 345.0,
+      "below300": false,
+      "source_pixels": [
+        720,
+        720
+      ]
+    },
+    {
+      "file": "D/07_album-motion-regime.pdf",
+      "dpi": 335.4,
+      "below300": false,
+      "source_pixels": [
+        700,
+        700
+      ]
+    },
+    {
+      "file": "D/08_album-dying-the-dream.pdf",
+      "dpi": 574.9,
+      "below300": false,
+      "source_pixels": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "file": "D/09_vinyl-geogaddi.pdf",
+      "dpi": 208.9,
+      "below300": true,
+      "source_pixels": [
+        800,
+        436
+      ]
+    },
+    {
+      "file": "D/10_vinyl-i-care-be-cause-you-do.pdf",
+      "dpi": 365.6,
+      "below300": false,
+      "source_pixels": [
+        1400,
+        763
+      ]
+    },
+    {
+      "file": "D/11_album-maniac.pdf",
+      "dpi": 282.7,
+      "below300": true,
+      "source_pixels": [
+        590,
+        600
+      ]
+    },
+    {
+      "file": "D/12_album-neotokyo-gsdf.pdf",
+      "dpi": 395.3,
+      "below300": false,
+      "source_pixels": [
+        825,
+        826
+      ]
+    },
+    {
+      "file": "D/13_album-sprawl-zero.pdf",
+      "dpi": 574.9,
+      "below300": false,
+      "source_pixels": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "file": "D/14_album-screening-plexus.pdf",
+      "dpi": 345.0,
+      "below300": false,
+      "source_pixels": [
+        720,
+        720
+      ]
+    },
+    {
+      "file": "D/15_vinyl-somber-realm.pdf",
+      "dpi": 386.7,
+      "below300": false,
+      "source_pixels": [
+        1116,
+        807
+      ]
+    },
+    {
+      "file": "D/16_vinyl-drainvoid.pdf",
+      "dpi": 380.9,
+      "below300": false,
+      "source_pixels": [
+        1107,
+        795
+      ]
+    },
+    {
+      "file": "D/17_demo-ikra-says-yes.pdf",
+      "dpi": 239.6,
+      "below300": true,
+      "source_pixels": [
+        500,
+        500
+      ]
+    },
+    {
+      "file": "D/18_album-kill-your-enemy.pdf",
+      "dpi": 574.9,
+      "below300": false,
+      "source_pixels": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "file": "D/19_album-exulansis.pdf",
+      "dpi": 574.9,
+      "below300": false,
+      "source_pixels": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "file": "D/20_album-raves-mecaniques.pdf",
+      "dpi": 287.5,
+      "below300": true,
+      "source_pixels": [
+        600,
+        600
+      ]
+    },
+    {
+      "file": "D/21_album-for-a-brave.pdf",
+      "dpi": 286.5,
+      "below300": true,
+      "source_pixels": [
+        598,
+        599
+      ]
+    },
+    {
+      "file": "D/22_demo-madness.pdf",
+      "dpi": 345.0,
+      "below300": false,
+      "source_pixels": [
+        1280,
+        720
+      ]
+    },
+    {
+      "file": "D/23_album-neon-skydeath.pdf",
+      "dpi": 343.1,
+      "below300": false,
+      "source_pixels": [
+        716,
+        720
+      ]
+    },
+    {
+      "file": "D/24_album-requiem-for-romance.pdf",
+      "dpi": 574.9,
+      "below300": false,
+      "source_pixels": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "file": "D/25_album-happiness.pdf",
+      "dpi": 260.6,
+      "below300": true,
+      "source_pixels": [
+        544,
+        544
+      ]
+    },
+    {
+      "file": "D/26_album-suicide-disco.pdf",
+      "dpi": 574.9,
+      "below300": false,
+      "source_pixels": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "file": "D/27_album-systems.pdf",
+      "dpi": 574.9,
+      "below300": false,
+      "source_pixels": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "file": "D/28_album-conspectus.pdf",
+      "dpi": 520.8,
+      "below300": false,
+      "source_pixels": [
+        1447,
+        1087
+      ]
+    },
+    {
+      "file": "D/29_album-ngoma-injections.pdf",
+      "dpi": 574.9,
+      "below300": false,
+      "source_pixels": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "file": "D/30_album-anon-database.pdf",
+      "dpi": 574.9,
+      "below300": false,
+      "source_pixels": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "file": "D/31_album-blood-in-the-grass.pdf",
+      "dpi": 574.9,
+      "below300": false,
+      "source_pixels": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "file": "D/32_vinyl-crepuscular.pdf",
+      "dpi": 373.7,
+      "below300": false,
+      "source_pixels": [
+        1080,
+        780
+      ]
+    },
+    {
+      "file": "N/01_album-mystere.pdf",
+      "dpi": 345.0,
+      "below300": false,
+      "source_pixels": [
+        720,
+        720
+      ]
+    },
+    {
+      "file": "N/02_vinyl-weval.pdf",
+      "dpi": 263.5,
+      "below300": true,
+      "source_pixels": [
+        550,
+        550
+      ]
+    },
+    {
+      "file": "N/03_vinyl-green-house.pdf",
+      "dpi": 239.6,
+      "below300": true,
+      "source_pixels": [
+        500,
+        500
+      ]
+    },
+    {
+      "file": "N/04_album-all-descend.pdf",
+      "dpi": 574.9,
+      "below300": false,
+      "source_pixels": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "file": "N/05_album-luno.pdf",
+      "dpi": 574.9,
+      "below300": false,
+      "source_pixels": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "file": "N/06_demo-hypothese-grise.pdf",
+      "dpi": 539.0,
+      "below300": false,
+      "source_pixels": [
+        1125,
+        1500
+      ]
+    },
+    {
+      "file": "N/07_album-rock-machine.pdf",
+      "dpi": 479.1,
+      "below300": false,
+      "source_pixels": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "file": "N/08_album-psycho-tropical-berlin.pdf",
+      "dpi": 517.0,
+      "below300": false,
+      "source_pixels": [
+        1080,
+        1079
+      ]
+    },
+    {
+      "file": "N/09_vinyl-half-age.pdf",
+      "dpi": 407.3,
+      "below300": false,
+      "source_pixels": [
+        1200,
+        850
+      ]
+    },
+    {
+      "file": "N/10_album-only-lovers-left-alive.pdf",
+      "dpi": 862.4,
+      "below300": false,
+      "source_pixels": [
+        1800,
+        1800
+      ]
+    },
+    {
+      "file": "N/11_album-neveroddoreven.pdf",
+      "dpi": 574.9,
+      "below300": false,
+      "source_pixels": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "file": "N/12_album-koi-no-yokan.pdf",
+      "dpi": 718.7,
+      "below300": false,
+      "source_pixels": [
+        1500,
+        1500
+      ]
+    },
+    {
+      "file": "N/13_album-terror-forms.pdf",
+      "dpi": 306.6,
+      "below300": false,
+      "source_pixels": [
+        640,
+        640
+      ]
+    },
+    {
+      "file": "N/14_album-tender-new-signs.pdf",
+      "dpi": 574.9,
+      "below300": false,
+      "source_pixels": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "file": "N/15_album-body-map.pdf",
+      "dpi": 574.9,
+      "below300": false,
+      "source_pixels": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "file": "N/16_album-locket.pdf",
+      "dpi": 574.9,
+      "below300": false,
+      "source_pixels": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "file": "N/17_album-slammer-weapons.pdf",
+      "dpi": 574.9,
+      "below300": false,
+      "source_pixels": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "file": "N/18_vinyl-october-rust.pdf",
+      "dpi": 454.2,
+      "below300": false,
+      "source_pixels": [
+        1428,
+        948
+      ]
+    },
+    {
+      "file": "N/19_album-so-tonight-that-i-might-see.pdf",
+      "dpi": 574.9,
+      "below300": false,
+      "source_pixels": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "file": "N/20_album-dead-mans-bones.pdf",
+      "dpi": 479.1,
+      "below300": false,
+      "source_pixels": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "file": "N/21_album-white-pony.pdf",
+      "dpi": 306.6,
+      "below300": false,
+      "source_pixels": [
+        640,
+        640
+      ]
+    },
+    {
+      "file": "N/22_album-around-the-fur.pdf",
+      "dpi": 682.8,
+      "below300": false,
+      "source_pixels": [
+        1425,
+        1425
+      ]
+    },
+    {
+      "file": "N/23_album-drought.pdf",
+      "dpi": 574.9,
+      "below300": false,
+      "source_pixels": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "file": "N/24_album-diffractions.pdf",
+      "dpi": 574.9,
+      "below300": false,
+      "source_pixels": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "file": "N/25_album-deathconsciousness.pdf",
+      "dpi": 613.3,
+      "below300": false,
+      "source_pixels": [
+        1280,
+        1280
+      ]
+    },
+    {
+      "file": "N/26_vinyl-sleep-party-people.pdf",
+      "dpi": 395.8,
+      "below300": false,
+      "source_pixels": [
+        1000,
+        826
+      ]
+    },
+    {
+      "file": "N/27_album-spiral.pdf",
+      "dpi": 566.3,
+      "below300": false,
+      "source_pixels": [
+        1182,
+        1200
+      ]
+    },
+    {
+      "file": "N/28_album-mauve-zone.pdf",
+      "dpi": 239.6,
+      "below300": true,
+      "source_pixels": [
+        500,
+        500
+      ]
+    },
+    {
+      "file": "N/29_album-a-new-wave-of-entropy.pdf",
+      "dpi": 574.9,
+      "below300": false,
+      "source_pixels": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "file": "N/30_album-bestial-burden.pdf",
+      "dpi": 260.6,
+      "below300": true,
+      "source_pixels": [
+        544,
+        544
+      ]
+    },
+    {
+      "file": "N/31_album-infestissumam.pdf",
+      "dpi": 345.0,
+      "below300": false,
+      "source_pixels": [
+        720,
+        720
+      ]
+    },
+    {
+      "file": "N/32_album-love-cuts.pdf",
+      "dpi": 574.9,
+      "below300": false,
+      "source_pixels": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "file": "E/01_album-i-feel-like-i-purple.pdf",
+      "dpi": 525.6,
+      "below300": false,
+      "source_pixels": [
+        1200,
+        1097
+      ]
+    },
+    {
+      "file": "E/02_album-legalize-drugs-and-murder.pdf",
+      "dpi": 471.5,
+      "below300": false,
+      "source_pixels": [
+        984,
+        1186
+      ]
+    },
+    {
+      "file": "E/03_vinyl-funkadelic.pdf",
+      "dpi": 286.0,
+      "below300": true,
+      "source_pixels": [
+        600,
+        597
+      ]
+    },
+    {
+      "file": "E/04_album-as-the-love-continues.pdf",
+      "dpi": 574.9,
+      "below300": false,
+      "source_pixels": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "file": "E/05_album-delirious-rites.pdf",
+      "dpi": 574.9,
+      "below300": false,
+      "source_pixels": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "file": "E/06_album-colourmeinkindness.pdf",
+      "dpi": 335.4,
+      "below300": false,
+      "source_pixels": [
+        700,
+        700
+      ]
+    },
+    {
+      "file": "E/07_album-myriad.pdf",
+      "dpi": 574.9,
+      "below300": false,
+      "source_pixels": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "file": "E/08_demo-yousuke-yukimatsu.pdf",
+      "dpi": 517.0,
+      "below300": false,
+      "source_pixels": [
+        1919,
+        1079
+      ]
+    },
+    {
+      "file": "E/09_album-lost-summer.pdf",
+      "dpi": 230.0,
+      "below300": true,
+      "source_pixels": [
+        480,
+        480
+      ]
+    },
+    {
+      "file": "E/10_album-midriasis.pdf",
+      "dpi": 553.4,
+      "below300": false,
+      "source_pixels": [
+        1155,
+        1200
+      ]
+    },
+    {
+      "file": "E/11_vinyl-meddle.pdf",
+      "dpi": 188.8,
+      "below300": true,
+      "source_pixels": [
+        500,
+        394
+      ]
+    },
+    {
+      "file": "E/12_album-gaupa.pdf",
+      "dpi": 574.9,
+      "below300": false,
+      "source_pixels": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "file": "E/13_album-feberdrom.pdf",
+      "dpi": 574.9,
+      "below300": false,
+      "source_pixels": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "file": "E/14_album-oracular-spectacular.pdf",
+      "dpi": 479.1,
+      "below300": false,
+      "source_pixels": [
+        1000,
+        1000
+      ]
+    },
+    {
+      "file": "E/15_vinyl-dopethrone.pdf",
+      "dpi": 362.2,
+      "below300": false,
+      "source_pixels": [
+        1128,
+        756
+      ]
+    },
+    {
+      "file": "E/16_album-witchcult-today.pdf",
+      "dpi": 239.6,
+      "below300": true,
+      "source_pixels": [
+        500,
+        500
+      ]
+    },
+    {
+      "file": "E/17_album-silent-hill-2.pdf",
+      "dpi": 230.0,
+      "below300": true,
+      "source_pixels": [
+        480,
+        480
+      ]
+    },
+    {
+      "file": "E/18_vinyl-spiritual-paralysis.pdf",
+      "dpi": 311.4,
+      "below300": false,
+      "source_pixels": [
+        976,
+        650
+      ]
+    },
+    {
+      "file": "E/19_album-kurs-valut.pdf",
+      "dpi": 239.6,
+      "below300": true,
+      "source_pixels": [
+        500,
+        500
+      ]
+    },
+    {
+      "file": "E/20_album-st-lp.pdf",
+      "dpi": 523.7,
+      "below300": false,
+      "source_pixels": [
+        1093,
+        1200
+      ]
+    },
+    {
+      "file": "E/21_album-die-nag.pdf",
+      "dpi": 574.9,
+      "below300": false,
+      "source_pixels": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "file": "E/22_album-rainalice.pdf",
+      "dpi": 574.9,
+      "below300": false,
+      "source_pixels": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "file": "E/23_album-vampire-the-masquerade-bloodlines.pdf",
+      "dpi": 345.0,
+      "below300": false,
+      "source_pixels": [
+        720,
+        720
+      ]
+    },
+    {
+      "file": "E/24_album-electric-vampire.pdf",
+      "dpi": 574.9,
+      "below300": false,
+      "source_pixels": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "file": "E/25_album-lost-my-meth.pdf",
+      "dpi": 562.5,
+      "below300": false,
+      "source_pixels": [
+        1174,
+        1200
+      ]
+    },
+    {
+      "file": "E/26_album-contact.pdf",
+      "dpi": 574.9,
+      "below300": false,
+      "source_pixels": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "file": "E/27_album-keygenerator-ep.pdf",
+      "dpi": 574.9,
+      "below300": false,
+      "source_pixels": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "file": "E/28_album-salz.pdf",
+      "dpi": 574.9,
+      "below300": false,
+      "source_pixels": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "file": "E/29_album-abandon.pdf",
+      "dpi": 260.6,
+      "below300": true,
+      "source_pixels": [
+        544,
+        544
+      ]
+    },
+    {
+      "file": "E/30_album-moon.pdf",
+      "dpi": 574.9,
+      "below300": false,
+      "source_pixels": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "file": "E/31_album-blood-moon-rise.pdf",
+      "dpi": 287.0,
+      "below300": true,
+      "source_pixels": [
+        600,
+        599
+      ]
+    },
+    {
+      "file": "E/32_album-noir-times.pdf",
+      "dpi": 574.9,
+      "below300": false,
+      "source_pixels": [
+        1200,
+        1200
+      ]
+    }
+  ],
+  "sheet_image_dpi": [
+    {
+      "sheet": "sound32-01.pdf",
+      "id": "album-bloodbound",
+      "dpi": 405.6,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-01.pdf",
+      "id": "album-virtual-presence",
+      "dpi": 405.6,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-01.pdf",
+      "id": "album-discordian-disco",
+      "dpi": 405.6,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-01.pdf",
+      "id": "album-chemical-love-story",
+      "dpi": 405.6,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-01.pdf",
+      "id": "vinyl-eternal-present",
+      "dpi": 405.6,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-01.pdf",
+      "id": "album-rejoice-in-the-pain",
+      "dpi": 243.4,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-01.pdf",
+      "id": "album-motion-regime",
+      "dpi": 236.6,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-01.pdf",
+      "id": "album-dying-the-dream",
+      "dpi": 405.6,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-01.pdf",
+      "id": "vinyl-geogaddi",
+      "dpi": 270.4,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-02.pdf",
+      "id": "vinyl-i-care-be-cause-you-do",
+      "dpi": 473.2,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-02.pdf",
+      "id": "album-maniac",
+      "dpi": 202.8,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-02.pdf",
+      "id": "album-neotokyo-gsdf",
+      "dpi": 279.2,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-02.pdf",
+      "id": "album-sprawl-zero",
+      "dpi": 405.6,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-02.pdf",
+      "id": "album-screening-plexus",
+      "dpi": 243.4,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-02.pdf",
+      "id": "vinyl-somber-realm",
+      "dpi": 376.1,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-02.pdf",
+      "id": "vinyl-drainvoid",
+      "dpi": 374.1,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-02.pdf",
+      "id": "demo-ikra-says-yes",
+      "dpi": 169.0,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-02.pdf",
+      "id": "album-kill-your-enemy",
+      "dpi": 405.6,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-03.pdf",
+      "id": "album-exulansis",
+      "dpi": 405.6,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-03.pdf",
+      "id": "album-raves-mecaniques",
+      "dpi": 202.8,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-03.pdf",
+      "id": "album-for-a-brave",
+      "dpi": 202.5,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-03.pdf",
+      "id": "demo-madness",
+      "dpi": 432.0,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-03.pdf",
+      "id": "album-neon-skydeath",
+      "dpi": 242.9,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-03.pdf",
+      "id": "album-requiem-for-romance",
+      "dpi": 405.6,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-03.pdf",
+      "id": "album-happiness",
+      "dpi": 183.9,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-03.pdf",
+      "id": "album-suicide-disco",
+      "dpi": 405.6,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-03.pdf",
+      "id": "album-systems",
+      "dpi": 405.6,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-04.pdf",
+      "id": "album-conspectus",
+      "dpi": 487.6,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-04.pdf",
+      "id": "album-ngoma-injections",
+      "dpi": 405.6,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-04.pdf",
+      "id": "album-anon-database",
+      "dpi": 405.6,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-04.pdf",
+      "id": "album-blood-in-the-grass",
+      "dpi": 405.6,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-04.pdf",
+      "id": "vinyl-crepuscular",
+      "dpi": 363.5,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-04.pdf",
+      "id": "album-mystere",
+      "dpi": 243.4,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-04.pdf",
+      "id": "vinyl-weval",
+      "dpi": 185.9,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-04.pdf",
+      "id": "vinyl-green-house",
+      "dpi": 169.0,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-04.pdf",
+      "id": "album-all-descend",
+      "dpi": 405.6,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-05.pdf",
+      "id": "album-luno",
+      "dpi": 405.6,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-05.pdf",
+      "id": "demo-hypothese-grise",
+      "dpi": 507.0,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-05.pdf",
+      "id": "album-rock-machine",
+      "dpi": 338.0,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-05.pdf",
+      "id": "album-psycho-tropical-berlin",
+      "dpi": 364.7,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-05.pdf",
+      "id": "vinyl-half-age",
+      "dpi": 404.0,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-05.pdf",
+      "id": "album-only-lovers-left-alive",
+      "dpi": 608.5,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-05.pdf",
+      "id": "album-neveroddoreven",
+      "dpi": 405.6,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-05.pdf",
+      "id": "album-koi-no-yokan",
+      "dpi": 507.0,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-05.pdf",
+      "id": "album-terror-forms",
+      "dpi": 216.3,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-06.pdf",
+      "id": "album-tender-new-signs",
+      "dpi": 405.6,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-06.pdf",
+      "id": "album-body-map",
+      "dpi": 405.6,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-06.pdf",
+      "id": "album-locket",
+      "dpi": 405.6,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-06.pdf",
+      "id": "album-slammer-weapons",
+      "dpi": 405.6,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-06.pdf",
+      "id": "vinyl-october-rust",
+      "dpi": 482.7,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-06.pdf",
+      "id": "album-so-tonight-that-i-might-see",
+      "dpi": 405.6,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-06.pdf",
+      "id": "album-dead-mans-bones",
+      "dpi": 338.0,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-06.pdf",
+      "id": "album-white-pony",
+      "dpi": 216.3,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-06.pdf",
+      "id": "album-around-the-fur",
+      "dpi": 481.7,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-07.pdf",
+      "id": "album-drought",
+      "dpi": 405.6,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-07.pdf",
+      "id": "album-diffractions",
+      "dpi": 405.6,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-07.pdf",
+      "id": "album-deathconsciousness",
+      "dpi": 432.7,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-07.pdf",
+      "id": "vinyl-sleep-party-people",
+      "dpi": 338.0,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-07.pdf",
+      "id": "album-spiral",
+      "dpi": 405.6,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-07.pdf",
+      "id": "album-mauve-zone",
+      "dpi": 169.0,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-07.pdf",
+      "id": "album-a-new-wave-of-entropy",
+      "dpi": 405.6,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-07.pdf",
+      "id": "album-bestial-burden",
+      "dpi": 183.9,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-07.pdf",
+      "id": "album-infestissumam",
+      "dpi": 243.4,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-08.pdf",
+      "id": "album-love-cuts",
+      "dpi": 405.6,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-08.pdf",
+      "id": "album-i-feel-like-i-purple",
+      "dpi": 405.0,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-08.pdf",
+      "id": "album-legalize-drugs-and-murder",
+      "dpi": 400.9,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-08.pdf",
+      "id": "vinyl-funkadelic",
+      "dpi": 202.8,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-08.pdf",
+      "id": "album-as-the-love-continues",
+      "dpi": 405.6,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-08.pdf",
+      "id": "album-delirious-rites",
+      "dpi": 405.6,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-08.pdf",
+      "id": "album-colourmeinkindness",
+      "dpi": 236.6,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-08.pdf",
+      "id": "album-myriad",
+      "dpi": 405.6,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-08.pdf",
+      "id": "demo-yousuke-yukimatsu",
+      "dpi": 647.4,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-09.pdf",
+      "id": "album-lost-summer",
+      "dpi": 162.3,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-09.pdf",
+      "id": "album-midriasis",
+      "dpi": 405.6,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-09.pdf",
+      "id": "vinyl-meddle",
+      "dpi": 168.9,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-09.pdf",
+      "id": "album-gaupa",
+      "dpi": 405.6,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-09.pdf",
+      "id": "album-feberdrom",
+      "dpi": 405.6,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-09.pdf",
+      "id": "album-oracular-spectacular",
+      "dpi": 338.0,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-09.pdf",
+      "id": "vinyl-dopethrone",
+      "dpi": 381.3,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-09.pdf",
+      "id": "album-witchcult-today",
+      "dpi": 169.0,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-09.pdf",
+      "id": "album-silent-hill-2",
+      "dpi": 162.3,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-10.pdf",
+      "id": "vinyl-spiritual-paralysis",
+      "dpi": 328.4,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-10.pdf",
+      "id": "album-kurs-valut",
+      "dpi": 169.0,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-10.pdf",
+      "id": "album-st-lp",
+      "dpi": 405.1,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-10.pdf",
+      "id": "album-die-nag",
+      "dpi": 405.6,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-10.pdf",
+      "id": "album-rainalice",
+      "dpi": 405.6,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-10.pdf",
+      "id": "album-vampire-the-masquerade-bloodlines",
+      "dpi": 243.4,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-10.pdf",
+      "id": "album-electric-vampire",
+      "dpi": 405.6,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-10.pdf",
+      "id": "album-lost-my-meth",
+      "dpi": 405.6,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-10.pdf",
+      "id": "album-contact",
+      "dpi": 405.6,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-11.pdf",
+      "id": "album-keygenerator-ep",
+      "dpi": 405.6,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-11.pdf",
+      "id": "album-salz",
+      "dpi": 405.6,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-11.pdf",
+      "id": "album-abandon",
+      "dpi": 183.9,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-11.pdf",
+      "id": "album-moon",
+      "dpi": 405.6,
+      "below300": false
+    },
+    {
+      "sheet": "sound32-11.pdf",
+      "id": "album-blood-moon-rise",
+      "dpi": 202.5,
+      "below300": true
+    },
+    {
+      "sheet": "sound32-11.pdf",
+      "id": "album-noir-times",
+      "dpi": 405.6,
+      "below300": false
+    }
+  ],
+  "preserved_elements_within_3_mm_of_trim": [
+    {
+      "id": "album-bloodbound",
+      "deck": "D",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "DARK",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ELECTRO",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "COLDWAVE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+8",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "47m of BLOODBOUND",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DARK",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ELECTRO",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "COLDWAVE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+8",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "47m of BLOODBOUND",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-virtual-presence",
+      "deck": "D",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "DARK",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "INDUSTRIAL",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+2",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "18m of VIRTUAL PRESENCE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DARK",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "INDUSTRIAL",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+2",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "18m of VIRTUAL PRESENCE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "$",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-discordian-disco",
+      "deck": "D",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "SYNTHPUNK",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "COLDWAVE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+5",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "40m of DISCORDIAN DISCO",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "SYNTHPUNK",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "COLDWAVE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+5",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "40m of DISCORDIAN DISCO",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-chemical-love-story",
+      "deck": "D",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "DOWNTEMPO",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "TRANCE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+6",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "34m of A CHEMICAL LOVE STORY",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DOWNTEMPO",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "TRANCE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+6",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "34m of A CHEMICAL LOVE STORY",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "vinyl-eternal-present",
+      "deck": "D",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "DARK",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "EXPERIMENTAL",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "INDUSTRIAL",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+4",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "39m of The Eternal Present",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DARK",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "EXPERIMENTAL",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "INDUSTRIAL",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+4",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "39m of The Eternal Present",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-rejoice-in-the-pain",
+      "deck": "D",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "DARK",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "INDUSTRIAL",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "TECHNO",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+7",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "19m of REJOICE IN THE PAIN",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DARK",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "INDUSTRIAL",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "TECHNO",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+7",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "19m of REJOICE IN THE PAIN",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-motion-regime",
+      "deck": "D",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "DOWNTEMPO",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "COLDWAVE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "BREAKBEAT",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+9",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "42m of MOTION PICTURES REGIME",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DOWNTEMPO",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "COLDWAVE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "BREAKBEAT",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+9",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "42m of MOTION PICTURES REGIME",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-dying-the-dream",
+      "deck": "D",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "DARK",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "AMBIENT",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DUNGEON",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "SYNTH",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+4",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "32m of DYING THE DREAM",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DARK",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "AMBIENT",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DUNGEON",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "SYNTH",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+4",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "32m of DYING THE DREAM",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "vinyl-geogaddi",
+      "deck": "D",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "PSYCHEDELIC",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DOWNTEMPO",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "IDM",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+2",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "66m of Geogaddi",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "PSYCHEDELIC",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DOWNTEMPO",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "IDM",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+2",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "66m of Geogaddi",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "vinyl-i-care-be-cause-you-do",
+      "deck": "D",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "AMBIENT",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ACID",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "TECHNO",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "IDM",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+5",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "63m of I care be cause you do",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "AMBIENT",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ACID",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "TECHNO",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "IDM",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+5",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "63m of I care be cause you do",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-maniac",
+      "deck": "D",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "DARK",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "SYNTHWAVE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+7",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "33m of Maniac",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DARK",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "SYNTHWAVE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+7",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "33m of Maniac",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-neotokyo-gsdf",
+      "deck": "D",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "DOWNTEMPO",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "AMBIENT",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "IDM",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+2",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "75m of NEOTOKYO GSDF",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DOWNTEMPO",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "AMBIENT",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "IDM",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+2",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "75m of NEOTOKYO GSDF",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-sprawl-zero",
+      "deck": "D",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "INDUSTRIAL",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "BREAKBEAT",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "AMBIENT",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "TRANCE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+3",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "79m of SPRAWL ZERO",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "INDUSTRIAL",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "BREAKBEAT",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "AMBIENT",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "TRANCE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+3",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "79m of SPRAWL ZERO",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-screening-plexus",
+      "deck": "D",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "DARK",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "SYNTHPUNK",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+6",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "42m of SCREENING PLEXUS",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DARK",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "SYNTHPUNK",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+6",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "42m of SCREENING PLEXUS",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "$",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "vinyl-somber-realm",
+      "deck": "D",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "ELECTRO",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DUNGEON",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "SYNTHPUNK",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+6",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "35m of SOMBER REALM",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ELECTRO",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DUNGEON",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "SYNTHPUNK",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+6",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "35m of SOMBER REALM",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "$",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "vinyl-drainvoid",
+      "deck": "D",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "DUNGEON",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "SYNTH",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "COLDWAVE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+5",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "33m of DRAINVOID",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DUNGEON",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "SYNTH",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "COLDWAVE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+5",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "33m of DRAINVOID",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "$",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "demo-ikra-says-yes",
+      "deck": "D",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "EXPERIMENTAL",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ELECTRO",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+7",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "57m of \u0410\u0440\u0442\u0435\u043c \u0406\u043a\u0440\u0430 \u043a\u0430\u0436\u0435 \u0422\u0430\u043a",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "EXPERIMENTAL",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ELECTRO",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+7",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "57m of \u0410\u0440\u0442\u0435\u043c \u0406\u043a\u0440\u0430 \u043a\u0430\u0436\u0435 \u0422\u0430\u043a",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-kill-your-enemy",
+      "deck": "D",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "COLDWAVE",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "TECHNO",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "EBM",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+9",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "46m of Kill Your Enemy",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "COLDWAVE",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "TECHNO",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "EBM",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+9",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "46m of Kill Your Enemy",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-exulansis",
+      "deck": "D",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "INDUSTRIAL",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "SYNTHPUNK",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DOWNTEMPO",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+4",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "31m of EXULANSIS",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "INDUSTRIAL",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "SYNTHPUNK",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DOWNTEMPO",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+4",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "31m of EXULANSIS",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "$",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-raves-mecaniques",
+      "deck": "D",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "ELECTRO",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "EBM",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "TECHNO",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+8",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "60m of RAVES MECANIQUES",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ELECTRO",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "EBM",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "TECHNO",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+8",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "60m of RAVES MECANIQUES",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "$",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-for-a-brave",
+      "deck": "D",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "ACID",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "TRANCE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "TECHNO",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+2",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "24m of For A Brave",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ACID",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "TRANCE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "TECHNO",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+2",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "24m of For A Brave",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "demo-madness",
+      "deck": "D",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "ELECTRO",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "SYNTHWAVE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ACID",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+6",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "55m of Operation Madness",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ELECTRO",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "SYNTHWAVE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ACID",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+6",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "55m of Operation Madness",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-neon-skydeath",
+      "deck": "D",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "SYNTHPUNK",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__bonus",
+          "text": "+8",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "26m of NEON SKYDEATH",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "SYNTHPUNK",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__bonus",
+          "text": "+8",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "26m of NEON SKYDEATH",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-requiem-for-romance",
+      "deck": "D",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "DARK",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ELECTRO",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "INDIE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+4",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "31m of Requiem for Romance",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DARK",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ELECTRO",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "INDIE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+4",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "31m of Requiem for Romance",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-happiness",
+      "deck": "D",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "NEW-WAVE",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "SYNTH-POP",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+9",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "44m of Happiness",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "NEW-WAVE",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "SYNTH-POP",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+9",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "44m of Happiness",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "$",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-suicide-disco",
+      "deck": "D",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "NEW-WAVE",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "EBM",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "INDUSTRIAL",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+3",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "55m of Suicide Disco",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "NEW-WAVE",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "EBM",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "INDUSTRIAL",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+3",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "55m of Suicide Disco",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "$",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-systems",
+      "deck": "D",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "ELECTRO",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DOWNTEMPO",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "BREAKBEAT",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+6",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "9m of Systems",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ELECTRO",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DOWNTEMPO",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "BREAKBEAT",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+6",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "9m of Systems",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-conspectus",
+      "deck": "D",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "ELECTRO",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__bonus",
+          "text": "+2",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "35m of Conspectus",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ELECTRO",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__bonus",
+          "text": "+2",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "35m of Conspectus",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-ngoma-injections",
+      "deck": "D",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "INDUSTRIAL",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "EBM",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "TECHNO",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+5",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "36m of Ngoma Injection",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "INDUSTRIAL",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "EBM",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "TECHNO",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+5",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "36m of Ngoma Injection",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-anon-database",
+      "deck": "D",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "DOWNTEMPO",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "EXPERIMENTAL",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "AMBIENT",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+6",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "34m of THE ANON DATABASE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DOWNTEMPO",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "EXPERIMENTAL",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "AMBIENT",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+6",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "34m of THE ANON DATABASE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-blood-in-the-grass",
+      "deck": "D",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "ELECTRO",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "NEW-WAVE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "SYNTHPUNK",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+6",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "41m of Blood in the Grass",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ELECTRO",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "NEW-WAVE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "SYNTHPUNK",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+6",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "41m of Blood in the Grass",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "vinyl-crepuscular",
+      "deck": "D",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "SYNTHPUNK",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "COLDWAVE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+5",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "33m of CREPUSCULAR",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "SYNTHPUNK",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "COLDWAVE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+5",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "33m of CREPUSCULAR",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-mystere",
+      "deck": "N",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "PSYCHEDELIC",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ALTERNATIVE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "INDIE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+7",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "68m of MYSTERE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "PSYCHEDELIC",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ALTERNATIVE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "INDIE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+7",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "68m of MYSTERE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "vinyl-weval",
+      "deck": "N",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "HI-FI",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "IDM",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DOWNTEMPO",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "HOUSE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+6",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "50m of WEVAL",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "HI-FI",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "IDM",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DOWNTEMPO",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "HOUSE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+6",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "50m of WEVAL",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "vinyl-green-house",
+      "deck": "N",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "ELECTRO",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "AMBIENT",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+9",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "32m of GREEN HOUSE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ELECTRO",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "AMBIENT",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+9",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "32m of GREEN HOUSE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-all-descend",
+      "deck": "N",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "STONER",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "METAL",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+2",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "37m of All Descend",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "STONER",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "METAL",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+2",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "37m of All Descend",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-luno",
+      "deck": "N",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "EXPERIMENTAL",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "INDIE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DREAM-POP",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "POP",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+3",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "32m of LUNO",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "EXPERIMENTAL",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "INDIE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DREAM-POP",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "POP",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+3",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "32m of LUNO",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "$",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "demo-hypothese-grise",
+      "deck": "N",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "PROGRESSIVE",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "AMBIENT",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+9",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "60m of Lhypoth\u00e8se Grise",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "PROGRESSIVE",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "AMBIENT",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+9",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "60m of Lhypoth\u00e8se Grise",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "$",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-rock-machine",
+      "deck": "N",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "SYNTH-POP",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "INDIE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ROCK",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+7",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "46m of Rock Machine",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "SYNTH-POP",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "INDIE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ROCK",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+7",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "46m of Rock Machine",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-psycho-tropical-berlin",
+      "deck": "N",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "NEW-WAVE",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "PSYCHEDELIC",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "SYNTH-POP",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+6",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "65m of Psycho Tropical Berlin",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "NEW-WAVE",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "PSYCHEDELIC",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "SYNTH-POP",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+6",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "65m of Psycho Tropical Berlin",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "$",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "vinyl-half-age",
+      "deck": "N",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "HI-FI",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "SYNTH-POP",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DOWNTEMPO",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "HOUSE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+5",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "36m of Half Age",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "HI-FI",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "SYNTH-POP",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DOWNTEMPO",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "HOUSE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+5",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "36m of Half Age",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-only-lovers-left-alive",
+      "deck": "N",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "DARK",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "AMBIENT",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "GOTHIC",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ROCK",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+6",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "49m of Only Lovers Left Alive",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DARK",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "AMBIENT",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "GOTHIC",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ROCK",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+6",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "49m of Only Lovers Left Alive",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-neveroddoreven",
+      "deck": "N",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "NEW-WAVE",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "PSYCHEDELIC",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "POP",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+6",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "45m of Neveroddoreven",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "NEW-WAVE",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "PSYCHEDELIC",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "POP",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+6",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "45m of Neveroddoreven",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "$",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-koi-no-yokan",
+      "deck": "N",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "SHOEGAZE",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "METAL",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ALTERNATIVE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+7",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "52m of Koi No Yokan",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "SHOEGAZE",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "METAL",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ALTERNATIVE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+7",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "52m of Koi No Yokan",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-terror-forms",
+      "deck": "N",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "DARK",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "SYNTHWAVE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "POST-PUNK",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+5",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "21m of Terror Forms",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DARK",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "SYNTHWAVE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "POST-PUNK",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+5",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "21m of Terror Forms",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-tender-new-signs",
+      "deck": "N",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "DREAM-POP",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "SHOEGAZE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ALTERNATIVE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "INDIE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+5",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "40m of Tender New Signs",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DREAM-POP",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "SHOEGAZE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ALTERNATIVE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "INDIE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+5",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "40m of Tender New Signs",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "$",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-body-map",
+      "deck": "N",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "INDUSTRIAL",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "TECHNO",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "EBM",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+5",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "27m of BODY MAP",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "INDUSTRIAL",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "TECHNO",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "EBM",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+5",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "27m of BODY MAP",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-locket",
+      "deck": "N",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "PSYCHEDELIC",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DREAM-POP",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "POP",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+2",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "15m of Locket",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "PSYCHEDELIC",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DREAM-POP",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "POP",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+2",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "15m of Locket",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-slammer-weapons",
+      "deck": "N",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "ELECTRO",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "TECHNO",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "EBM",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DUNGEON",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "SYNTH",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+9",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "29m of SLAMMER WEAPONS",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ELECTRO",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "TECHNO",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "EBM",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DUNGEON",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "SYNTH",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+9",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "29m of SLAMMER WEAPONS",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "vinyl-october-rust",
+      "deck": "N",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "DOOM",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "GOTHIC",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "METAL",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+6",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "73m of OCTOBER RUST",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DOOM",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "GOTHIC",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "METAL",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+6",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "73m of OCTOBER RUST",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-so-tonight-that-i-might-see",
+      "deck": "N",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "DREAM-POP",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "PSYCHEDELIC",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "FOLK",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+9",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record card__sound-record--compact",
+          "text": "52m of So Tonight That I Might See",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DREAM-POP",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "PSYCHEDELIC",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "FOLK",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+9",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record card__sound-record--compact",
+          "text": "52m of So Tonight That I Might See",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-dead-mans-bones",
+      "deck": "N",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "GOTHIC",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "INDIE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "FOLK",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+7",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "45m of Dead Mans Bones",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "GOTHIC",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "INDIE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "FOLK",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+7",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "45m of Dead Mans Bones",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-white-pony",
+      "deck": "N",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "METAL",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ALTERNATIVE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+5",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "49m of White Pony",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "METAL",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ALTERNATIVE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+5",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "49m of White Pony",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-around-the-fur",
+      "deck": "N",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "METAL",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ALTERNATIVE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+6",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "74m of Around The Fur",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "METAL",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ALTERNATIVE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+6",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "74m of Around The Fur",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-drought",
+      "deck": "N",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "EXPERIMENTAL",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "INDUSTRIAL",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "NOISE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+8",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "43m of THE DROUGHT",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "EXPERIMENTAL",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "INDUSTRIAL",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "NOISE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+8",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "43m of THE DROUGHT",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "$",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-diffractions",
+      "deck": "N",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "INDUSTRIAL",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DOWNTEMPO",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "SYNTHWAVE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+2",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "46m of DIFFRACTIONS",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "INDUSTRIAL",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DOWNTEMPO",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "SYNTHWAVE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+2",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "46m of DIFFRACTIONS",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-deathconsciousness",
+      "deck": "N",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "POST-PUNK",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "GOTHIC",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "AMBIENT",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "SHOEGAZE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+7",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "85m of deathconsciousness",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "POST-PUNK",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "GOTHIC",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "AMBIENT",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "SHOEGAZE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+7",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "85m of deathconsciousness",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "vinyl-sleep-party-people",
+      "deck": "N",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "DREAM-POP",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "SYNTH-POP",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "SHOEGAZE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+6",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "43m of Sleep Party People",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DREAM-POP",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "SYNTH-POP",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "SHOEGAZE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+6",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "43m of Sleep Party People",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-spiral",
+      "deck": "N",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "EXPERIMENTAL",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "INDUSTRIAL",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "NOISE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+8",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "32m of THE SPIRAL",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "EXPERIMENTAL",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "INDUSTRIAL",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "NOISE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+8",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "32m of THE SPIRAL",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-mauve-zone",
+      "deck": "N",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "EXPERIMENTAL",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "AMBIENT",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "NOISE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+3",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "75m of Mauve Zone",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "EXPERIMENTAL",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "AMBIENT",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "NOISE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+3",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "75m of Mauve Zone",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "$",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-a-new-wave-of-entropy",
+      "deck": "N",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "DARK",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "INDUSTRIAL",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "NOISE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+4",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "40m of A NEW WAVE OF ENTROPY",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DARK",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "INDUSTRIAL",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "NOISE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+4",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "40m of A NEW WAVE OF ENTROPY",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-bestial-burden",
+      "deck": "N",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "NOISE",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "EXPERIMENTAL",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "INDUSTRIAL",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+7",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "32m of Bestial Burden",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "NOISE",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "EXPERIMENTAL",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "INDUSTRIAL",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+7",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "32m of Bestial Burden",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "$",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-infestissumam",
+      "deck": "N",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "PROGRESSIVE",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DOOM",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "METAL",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+6",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "47m of Infestissumam",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "PROGRESSIVE",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DOOM",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "METAL",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+6",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "47m of Infestissumam",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-love-cuts",
+      "deck": "N",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "POST-PUNK",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "GOTHIC",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "EBM",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+7",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "36m of Love Cuts EP",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "POST-PUNK",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "GOTHIC",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "EBM",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+7",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "36m of Love Cuts EP",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-i-feel-like-i-purple",
+      "deck": "E",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "PSYCHEDELIC",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "BLUES",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ROCK",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+4",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "47m of I Feel Like Im Purple",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "PSYCHEDELIC",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "BLUES",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ROCK",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+4",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "47m of I Feel Like Im Purple",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-legalize-drugs-and-murder",
+      "deck": "E",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "DOOM",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "STONER",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+8",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "35m of Legalize Drugs & Murder",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DOOM",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "STONER",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+8",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "35m of Legalize Drugs & Murder",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "vinyl-funkadelic",
+      "deck": "E",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "PSYCHEDELIC",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "FUNK",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+9",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "69m of FUNKADELIC",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "PSYCHEDELIC",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "FUNK",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+9",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "69m of FUNKADELIC",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "$",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-as-the-love-continues",
+      "deck": "E",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "ALTERNATIVE",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ROCK",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+9",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "62m of As The Love Continues",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ALTERNATIVE",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ROCK",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+9",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "62m of As The Love Continues",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "$",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-delirious-rites",
+      "deck": "E",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "DOOM",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "METAL",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+2",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "33m of Delirious Rites",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DOOM",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "METAL",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+2",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "33m of Delirious Rites",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-colourmeinkindness",
+      "deck": "E",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "ALTERNATIVE",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ROCK",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+2",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "34m of Colourmeinkindness",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ALTERNATIVE",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ROCK",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+2",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "34m of Colourmeinkindness",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "$",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-myriad",
+      "deck": "E",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "PROGRESSIVE",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DOOM",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "FOLK",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+7",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "37m of Myriad",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "PROGRESSIVE",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DOOM",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "FOLK",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+7",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "37m of Myriad",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "demo-yousuke-yukimatsu",
+      "deck": "E",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "EXPERIMENTAL",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "INDUSTRIAL",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+7",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "55m of \u00a5\u00d8U$UK\u20ac \u00a5UK1MAT$U",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "EXPERIMENTAL",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "INDUSTRIAL",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+7",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "55m of \u00a5\u00d8U$UK\u20ac \u00a5UK1MAT$U",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "$",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-lost-summer",
+      "deck": "E",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "EXPERIMENTAL",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "INDIE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "SYNTH-POP",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "POST-PUNK",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+7",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "45m of LOST SUMMER",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "EXPERIMENTAL",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "INDIE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "SYNTH-POP",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "POST-PUNK",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+7",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "45m of LOST SUMMER",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "$",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-midriasis",
+      "deck": "E",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "PSYCHEDELIC",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "STONER",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+8",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "46m of MYDRIASIS",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "PSYCHEDELIC",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "STONER",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+8",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "46m of MYDRIASIS",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "$",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "vinyl-meddle",
+      "deck": "E",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "PROGRESSIVE",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "PSYCHEDELIC",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ROCK",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+6",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "47m of Meddle",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "PROGRESSIVE",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "PSYCHEDELIC",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ROCK",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+6",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "47m of Meddle",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-gaupa",
+      "deck": "E",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "PROGRESSIVE",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "STONER",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DOOM",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+7",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "28m of GAUPA",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "PROGRESSIVE",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "STONER",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DOOM",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+7",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "28m of GAUPA",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-feberdrom",
+      "deck": "E",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "PROGRESSIVE",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "STONER",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "FOLK",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+4",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "40m of Feberdr\u00f6m",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "PROGRESSIVE",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "STONER",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "FOLK",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+4",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "40m of Feberdr\u00f6m",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-oracular-spectacular",
+      "deck": "E",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "PSYCHEDELIC",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "INDIE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+8",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "41m of Oracular Spectacular",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "PSYCHEDELIC",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "INDIE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+8",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "41m of Oracular Spectacular",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "$",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "vinyl-dopethrone",
+      "deck": "E",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "STONER",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "METAL",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+9",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "76m of DOPETHRONE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "STONER",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "METAL",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+9",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "76m of DOPETHRONE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-witchcult-today",
+      "deck": "E",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "DOOM",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "STONER",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+6",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "59m of Witchcult Today",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DOOM",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "STONER",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+6",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "59m of Witchcult Today",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-silent-hill-2",
+      "deck": "E",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "ALTERNATIVE",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "AMBIENT",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+7",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "73m of Silent Hill 2",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ALTERNATIVE",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "AMBIENT",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+7",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "73m of Silent Hill 2",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "vinyl-spiritual-paralysis",
+      "deck": "E",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "DARK",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "AMBIENT",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+6",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "40m of Spiritual Paralysis",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DARK",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "AMBIENT",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+6",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "40m of Spiritual Paralysis",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-kurs-valut",
+      "deck": "E",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "SYNTH-POP",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "EBM",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "POST-PUNK",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+7",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "35m of Kurs Val\u00fct",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "SYNTH-POP",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "EBM",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "POST-PUNK",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+7",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "35m of Kurs Val\u00fct",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "$",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-st-lp",
+      "deck": "E",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "DUNGEON",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "POST-PUNK",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+9",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "32m of S/T LP",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DUNGEON",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "POST-PUNK",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+9",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "32m of S/T LP",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-die-nag",
+      "deck": "E",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "ACID",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "HOUSE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "BREAKBEAT",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+2",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "23m of Die Nag",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ACID",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "HOUSE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "BREAKBEAT",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+2",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "23m of Die Nag",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-rainalice",
+      "deck": "E",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "ACID",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ELECTRO",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "BREAKBEAT",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+9",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "56m of Rainalice",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ACID",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ELECTRO",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "BREAKBEAT",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+9",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "56m of Rainalice",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-vampire-the-masquerade-bloodlines",
+      "deck": "E",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "DARK",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "AMBIENT",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ALTERNATIVE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+9",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record card__sound-record--compact",
+          "text": "88m of Vampire: The Masquerade - Bloodlines",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DARK",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "AMBIENT",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ALTERNATIVE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+9",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record card__sound-record--compact",
+          "text": "88m of Vampire: The Masquerade - Bloodlines",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-electric-vampire",
+      "deck": "E",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "ELECTRO",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "EBM",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "TECHNO",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+3",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "36m of Electric Vampire",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ELECTRO",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "EBM",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "TECHNO",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+3",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "36m of Electric Vampire",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-lost-my-meth",
+      "deck": "E",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "ACID",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ELECTRO",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "BREAKBEAT",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+8",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "22m of Lost My Meth",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ACID",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ELECTRO",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "BREAKBEAT",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+8",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "22m of Lost My Meth",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-contact",
+      "deck": "E",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "NOISE",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "INDUSTRIAL",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "EXPERIMENTAL",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+5",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "32m of Contact",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "NOISE",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "INDUSTRIAL",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "EXPERIMENTAL",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+5",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "32m of Contact",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-keygenerator-ep",
+      "deck": "E",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "ELECTRO",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "EBM",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "TECHNO",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+5",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "26m of Keygenerator EP",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ELECTRO",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "EBM",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "TECHNO",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+5",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "26m of Keygenerator EP",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-salz",
+      "deck": "E",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "DARK",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ELECTRO",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "SYNTHWAVE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "INDUSTRIAL",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+9",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "41m of Salz",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DARK",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ELECTRO",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "SYNTHWAVE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "INDUSTRIAL",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+9",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "41m of Salz",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-abandon",
+      "deck": "E",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "INDUSTRIAL",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "NOISE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DRONE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+8",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "54m of Abandon",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "INDUSTRIAL",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "NOISE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DRONE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+8",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "54m of Abandon",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-moon",
+      "deck": "E",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "TECHNO",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "HOUSE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "FUNK",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+2",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "20m of M.O.O.N",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "TECHNO",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "HOUSE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "FUNK",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+2",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "20m of M.O.O.N",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-blood-moon-rise",
+      "deck": "E",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "PSYCHEDELIC",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DOOM",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "METAL",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+5",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "45m of Blood Moon Rise",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "PSYCHEDELIC",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "DOOM",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "METAL",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+5",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "45m of Blood Moon Rise",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        }
+      ]
+    },
+    {
+      "id": "album-noir-times",
+      "deck": "E",
+      "elements": [
+        {
+          "element": "card__sound-genre",
+          "text": "ELECTRO",
+          "distance_mm": 2.24
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "INDUSTRIAL",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "SYNTHWAVE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+2",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-record",
+          "text": "39m of NOIR TIMES",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "ELECTRO",
+          "distance_mm": 2.37
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "INDUSTRIAL",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__sound-genre",
+          "text": "SYNTHWAVE",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "card__bonus",
+          "text": "+2",
+          "distance_mm": 2.93
+        },
+        {
+          "element": "card__sound-record",
+          "text": "39m of NOIR TIMES",
+          "distance_mm": 2.8
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 1.52
+        }
+      ]
+    }
+  ],
+  "text_already_clipped_in_browser": [
+    {
+      "id": "album-dying-the-dream",
+      "labels": [
+        "SYNTH"
+      ]
+    },
+    {
+      "id": "vinyl-i-care-be-cause-you-do",
+      "labels": [
+        "IDM"
+      ]
+    },
+    {
+      "id": "album-sprawl-zero",
+      "labels": [
+        "TRANCE"
+      ]
+    },
+    {
+      "id": "vinyl-weval",
+      "labels": [
+        "HOUSE"
+      ]
+    },
+    {
+      "id": "album-luno",
+      "labels": [
+        "POP"
+      ]
+    },
+    {
+      "id": "vinyl-half-age",
+      "labels": [
+        "HOUSE"
+      ]
+    },
+    {
+      "id": "album-only-lovers-left-alive",
+      "labels": [
+        "ROCK"
+      ]
+    },
+    {
+      "id": "album-tender-new-signs",
+      "labels": [
+        "INDIE"
+      ]
+    },
+    {
+      "id": "album-slammer-weapons",
+      "labels": [
+        "DUNGEON",
+        "SYNTH"
+      ]
+    },
+    {
+      "id": "album-deathconsciousness",
+      "labels": [
+        "SHOEGAZE"
+      ]
+    },
+    {
+      "id": "album-lost-summer",
+      "labels": [
+        "POST-PUNK"
+      ]
+    },
+    {
+      "id": "album-salz",
+      "labels": [
+        "INDUSTRIAL"
+      ]
+    }
+  ]
+}
