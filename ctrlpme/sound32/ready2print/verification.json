@@ -1812,17 +1812,22 @@
         {
           "element": "card__bonus",
           "text": "+8",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "12",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "16",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "47m of BLOODBOUND",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "D",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -1842,7 +1847,17 @@
         {
           "element": "card__bonus",
           "text": "+8",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "12",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "16",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -1852,7 +1867,12 @@
         {
           "element": "index glyph",
           "text": "D",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -1873,17 +1893,22 @@
         {
           "element": "card__bonus",
           "text": "+2",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "3",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "4",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "18m of VIRTUAL PRESENCE",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "D",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -1898,7 +1923,17 @@
         {
           "element": "card__bonus",
           "text": "+2",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "3",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "4",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -1907,8 +1942,13 @@
         },
         {
           "element": "index glyph",
+          "text": "D",
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
           "text": "$",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
         }
       ]
     },
@@ -1929,17 +1969,22 @@
         {
           "element": "card__bonus",
           "text": "+5",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "8",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "10",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "40m of DISCORDIAN DISCO",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "D",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -1954,7 +1999,17 @@
         {
           "element": "card__bonus",
           "text": "+5",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "8",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "10",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -1964,7 +2019,12 @@
         {
           "element": "index glyph",
           "text": "D",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -1985,17 +2045,22 @@
         {
           "element": "card__bonus",
           "text": "+6",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "9",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "12",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "34m of A CHEMICAL LOVE STORY",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "D",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -2010,7 +2075,17 @@
         {
           "element": "card__bonus",
           "text": "+6",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "9",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "12",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -2020,7 +2095,12 @@
         {
           "element": "index glyph",
           "text": "D",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -2046,17 +2126,22 @@
         {
           "element": "card__bonus",
           "text": "+4",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "6",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "8",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "39m of The Eternal Present",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "D",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -2076,7 +2161,17 @@
         {
           "element": "card__bonus",
           "text": "+4",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "6",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "8",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -2086,7 +2181,12 @@
         {
           "element": "index glyph",
           "text": "D",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -2112,17 +2212,22 @@
         {
           "element": "card__bonus",
           "text": "+7",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "11",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "14",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "19m of REJOICE IN THE PAIN",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "D",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -2142,7 +2247,17 @@
         {
           "element": "card__bonus",
           "text": "+7",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "11",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "14",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -2152,7 +2267,12 @@
         {
           "element": "index glyph",
           "text": "D",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -2178,17 +2298,22 @@
         {
           "element": "card__bonus",
           "text": "+9",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "14",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "18",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "42m of MOTION PICTURES REGIME",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "D",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -2208,7 +2333,17 @@
         {
           "element": "card__bonus",
           "text": "+9",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "14",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "18",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -2218,7 +2353,12 @@
         {
           "element": "index glyph",
           "text": "D",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -2249,17 +2389,22 @@
         {
           "element": "card__bonus",
           "text": "+4",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "6",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "8",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "32m of DYING THE DREAM",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "D",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -2284,7 +2429,17 @@
         {
           "element": "card__bonus",
           "text": "+4",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "6",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "8",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -2294,7 +2449,12 @@
         {
           "element": "index glyph",
           "text": "D",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -2320,17 +2480,22 @@
         {
           "element": "card__bonus",
           "text": "+2",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "3",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "4",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "66m of Geogaddi",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "D",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -2350,7 +2515,17 @@
         {
           "element": "card__bonus",
           "text": "+2",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "3",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "4",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -2360,7 +2535,12 @@
         {
           "element": "index glyph",
           "text": "D",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -2391,17 +2571,22 @@
         {
           "element": "card__bonus",
           "text": "+5",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "8",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "10",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "63m of I care be cause you do",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "D",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -2426,7 +2611,17 @@
         {
           "element": "card__bonus",
           "text": "+5",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "8",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "10",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -2436,7 +2631,12 @@
         {
           "element": "index glyph",
           "text": "D",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -2457,17 +2657,22 @@
         {
           "element": "card__bonus",
           "text": "+7",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "11",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "14",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "33m of Maniac",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "D",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -2482,7 +2687,17 @@
         {
           "element": "card__bonus",
           "text": "+7",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "11",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "14",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -2492,7 +2707,12 @@
         {
           "element": "index glyph",
           "text": "D",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -2518,17 +2738,22 @@
         {
           "element": "card__bonus",
           "text": "+2",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "3",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "4",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "75m of NEOTOKYO GSDF",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "D",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -2548,7 +2773,17 @@
         {
           "element": "card__bonus",
           "text": "+2",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "3",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "4",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -2558,7 +2793,12 @@
         {
           "element": "index glyph",
           "text": "D",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -2589,17 +2829,22 @@
         {
           "element": "card__bonus",
           "text": "+3",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "5",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "6",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "79m of SPRAWL ZERO",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "D",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -2624,7 +2869,17 @@
         {
           "element": "card__bonus",
           "text": "+3",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "5",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "6",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -2634,7 +2889,12 @@
         {
           "element": "index glyph",
           "text": "D",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -2655,17 +2915,22 @@
         {
           "element": "card__bonus",
           "text": "+6",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "9",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "12",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "42m of SCREENING PLEXUS",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "D",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -2680,7 +2945,17 @@
         {
           "element": "card__bonus",
           "text": "+6",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "9",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "12",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -2689,8 +2964,13 @@
         },
         {
           "element": "index glyph",
+          "text": "D",
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
           "text": "$",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
         }
       ]
     },
@@ -2716,17 +2996,22 @@
         {
           "element": "card__bonus",
           "text": "+6",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "9",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "12",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "35m of SOMBER REALM",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "D",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -2746,7 +3031,17 @@
         {
           "element": "card__bonus",
           "text": "+6",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "9",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "12",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -2755,8 +3050,13 @@
         },
         {
           "element": "index glyph",
+          "text": "D",
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
           "text": "$",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
         }
       ]
     },
@@ -2782,17 +3082,22 @@
         {
           "element": "card__bonus",
           "text": "+5",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "8",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "10",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "33m of DRAINVOID",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "D",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -2812,7 +3117,17 @@
         {
           "element": "card__bonus",
           "text": "+5",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "8",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "10",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -2821,8 +3136,13 @@
         },
         {
           "element": "index glyph",
+          "text": "D",
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
           "text": "$",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
         }
       ]
     },
@@ -2843,17 +3163,22 @@
         {
           "element": "card__bonus",
           "text": "+7",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "11",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "14",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "57m of \u0410\u0440\u0442\u0435\u043c \u0406\u043a\u0440\u0430 \u043a\u0430\u0436\u0435 \u0422\u0430\u043a",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "D",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -2868,7 +3193,17 @@
         {
           "element": "card__bonus",
           "text": "+7",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "11",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "14",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -2878,7 +3213,12 @@
         {
           "element": "index glyph",
           "text": "D",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -2904,17 +3244,22 @@
         {
           "element": "card__bonus",
           "text": "+9",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "14",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "18",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "46m of Kill Your Enemy",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "D",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -2934,7 +3279,17 @@
         {
           "element": "card__bonus",
           "text": "+9",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "14",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "18",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -2944,7 +3299,12 @@
         {
           "element": "index glyph",
           "text": "D",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -2970,17 +3330,22 @@
         {
           "element": "card__bonus",
           "text": "+4",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "6",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "8",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "31m of EXULANSIS",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "D",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -3000,7 +3365,17 @@
         {
           "element": "card__bonus",
           "text": "+4",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "6",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "8",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -3009,8 +3384,13 @@
         },
         {
           "element": "index glyph",
+          "text": "D",
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
           "text": "$",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
         }
       ]
     },
@@ -3036,17 +3416,22 @@
         {
           "element": "card__bonus",
           "text": "+8",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "12",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "16",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "60m of RAVES MECANIQUES",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "D",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -3066,7 +3451,17 @@
         {
           "element": "card__bonus",
           "text": "+8",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "12",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "16",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -3075,8 +3470,13 @@
         },
         {
           "element": "index glyph",
+          "text": "D",
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
           "text": "$",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
         }
       ]
     },
@@ -3102,17 +3502,22 @@
         {
           "element": "card__bonus",
           "text": "+2",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "3",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "4",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "24m of For A Brave",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "D",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -3132,7 +3537,17 @@
         {
           "element": "card__bonus",
           "text": "+2",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "3",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "4",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -3142,7 +3557,12 @@
         {
           "element": "index glyph",
           "text": "D",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -3168,17 +3588,22 @@
         {
           "element": "card__bonus",
           "text": "+6",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "9",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "12",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "55m of Operation Madness",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "D",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -3198,7 +3623,17 @@
         {
           "element": "card__bonus",
           "text": "+6",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "9",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "12",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -3208,7 +3643,12 @@
         {
           "element": "index glyph",
           "text": "D",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -3224,17 +3664,22 @@
         {
           "element": "card__bonus",
           "text": "+8",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "12",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "16",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "26m of NEON SKYDEATH",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "D",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -3244,7 +3689,17 @@
         {
           "element": "card__bonus",
           "text": "+8",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "12",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "16",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -3254,7 +3709,12 @@
         {
           "element": "index glyph",
           "text": "D",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -3280,17 +3740,22 @@
         {
           "element": "card__bonus",
           "text": "+4",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "6",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "8",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "31m of Requiem for Romance",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "D",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -3310,7 +3775,17 @@
         {
           "element": "card__bonus",
           "text": "+4",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "6",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "8",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -3320,7 +3795,12 @@
         {
           "element": "index glyph",
           "text": "D",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -3341,17 +3821,22 @@
         {
           "element": "card__bonus",
           "text": "+9",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "14",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "18",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "44m of Happiness",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "D",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -3366,7 +3851,17 @@
         {
           "element": "card__bonus",
           "text": "+9",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "14",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "18",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -3375,8 +3870,13 @@
         },
         {
           "element": "index glyph",
+          "text": "D",
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
           "text": "$",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
         }
       ]
     },
@@ -3402,17 +3902,22 @@
         {
           "element": "card__bonus",
           "text": "+3",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "5",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "6",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "55m of Suicide Disco",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "D",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -3432,7 +3937,17 @@
         {
           "element": "card__bonus",
           "text": "+3",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "5",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "6",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -3441,8 +3956,13 @@
         },
         {
           "element": "index glyph",
+          "text": "D",
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
           "text": "$",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
         }
       ]
     },
@@ -3468,17 +3988,22 @@
         {
           "element": "card__bonus",
           "text": "+6",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "9",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "12",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "9m of Systems",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "D",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -3498,7 +4023,17 @@
         {
           "element": "card__bonus",
           "text": "+6",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "9",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "12",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -3508,7 +4043,12 @@
         {
           "element": "index glyph",
           "text": "D",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -3524,17 +4064,22 @@
         {
           "element": "card__bonus",
           "text": "+2",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "3",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "4",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "35m of Conspectus",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "D",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -3544,7 +4089,17 @@
         {
           "element": "card__bonus",
           "text": "+2",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "3",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "4",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -3554,7 +4109,12 @@
         {
           "element": "index glyph",
           "text": "D",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -3580,17 +4140,22 @@
         {
           "element": "card__bonus",
           "text": "+5",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "8",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "10",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "36m of Ngoma Injection",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "D",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -3610,7 +4175,17 @@
         {
           "element": "card__bonus",
           "text": "+5",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "8",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "10",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -3620,7 +4195,12 @@
         {
           "element": "index glyph",
           "text": "D",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -3646,17 +4226,22 @@
         {
           "element": "card__bonus",
           "text": "+6",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "9",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "12",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "34m of THE ANON DATABASE",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "D",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -3676,7 +4261,17 @@
         {
           "element": "card__bonus",
           "text": "+6",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "9",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "12",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -3686,7 +4281,12 @@
         {
           "element": "index glyph",
           "text": "D",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -3712,17 +4312,22 @@
         {
           "element": "card__bonus",
           "text": "+6",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "9",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "12",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "41m of Blood in the Grass",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "D",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -3742,7 +4347,17 @@
         {
           "element": "card__bonus",
           "text": "+6",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "9",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "12",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -3752,7 +4367,12 @@
         {
           "element": "index glyph",
           "text": "D",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -3773,17 +4393,22 @@
         {
           "element": "card__bonus",
           "text": "+5",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "8",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "10",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "33m of CREPUSCULAR",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "D",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -3798,7 +4423,17 @@
         {
           "element": "card__bonus",
           "text": "+5",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "8",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "10",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -3808,7 +4443,12 @@
         {
           "element": "index glyph",
           "text": "D",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "D",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -3834,17 +4474,22 @@
         {
           "element": "card__bonus",
           "text": "+7",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "11",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "14",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "68m of MYSTERE",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "N",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -3864,7 +4509,17 @@
         {
           "element": "card__bonus",
           "text": "+7",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "11",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "14",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -3874,7 +4529,12 @@
         {
           "element": "index glyph",
           "text": "N",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -3905,17 +4565,22 @@
         {
           "element": "card__bonus",
           "text": "+6",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "9",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "12",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "50m of WEVAL",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "N",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -3940,7 +4605,17 @@
         {
           "element": "card__bonus",
           "text": "+6",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "9",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "12",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -3950,7 +4625,12 @@
         {
           "element": "index glyph",
           "text": "N",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -3971,17 +4651,22 @@
         {
           "element": "card__bonus",
           "text": "+9",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "14",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "18",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "32m of GREEN HOUSE",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "N",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -3996,7 +4681,17 @@
         {
           "element": "card__bonus",
           "text": "+9",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "14",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "18",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -4006,7 +4701,12 @@
         {
           "element": "index glyph",
           "text": "N",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -4027,17 +4727,22 @@
         {
           "element": "card__bonus",
           "text": "+2",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "3",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "4",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "37m of All Descend",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "N",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -4052,7 +4757,17 @@
         {
           "element": "card__bonus",
           "text": "+2",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "3",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "4",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -4062,7 +4777,12 @@
         {
           "element": "index glyph",
           "text": "N",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -4093,17 +4813,22 @@
         {
           "element": "card__bonus",
           "text": "+3",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "5",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "6",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "32m of LUNO",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "N",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -4128,7 +4853,17 @@
         {
           "element": "card__bonus",
           "text": "+3",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "5",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "6",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -4137,8 +4872,13 @@
         },
         {
           "element": "index glyph",
+          "text": "N",
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
           "text": "$",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
         }
       ]
     },
@@ -4159,17 +4899,22 @@
         {
           "element": "card__bonus",
           "text": "+9",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "14",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "18",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "60m of Lhypoth\u00e8se Grise",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "N",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -4184,7 +4929,17 @@
         {
           "element": "card__bonus",
           "text": "+9",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "14",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "18",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -4193,8 +4948,13 @@
         },
         {
           "element": "index glyph",
+          "text": "N",
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
           "text": "$",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
         }
       ]
     },
@@ -4220,17 +4980,22 @@
         {
           "element": "card__bonus",
           "text": "+7",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "11",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "14",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "46m of Rock Machine",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "N",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -4250,7 +5015,17 @@
         {
           "element": "card__bonus",
           "text": "+7",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "11",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "14",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -4260,7 +5035,12 @@
         {
           "element": "index glyph",
           "text": "N",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -4286,17 +5066,22 @@
         {
           "element": "card__bonus",
           "text": "+6",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "9",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "12",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "65m of Psycho Tropical Berlin",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "N",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -4316,7 +5101,17 @@
         {
           "element": "card__bonus",
           "text": "+6",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "9",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "12",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -4325,8 +5120,13 @@
         },
         {
           "element": "index glyph",
+          "text": "N",
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
           "text": "$",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
         }
       ]
     },
@@ -4357,17 +5157,22 @@
         {
           "element": "card__bonus",
           "text": "+5",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "8",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "10",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "36m of Half Age",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "N",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -4392,7 +5197,17 @@
         {
           "element": "card__bonus",
           "text": "+5",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "8",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "10",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -4402,7 +5217,12 @@
         {
           "element": "index glyph",
           "text": "N",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -4433,17 +5253,22 @@
         {
           "element": "card__bonus",
           "text": "+6",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "9",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "12",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "49m of Only Lovers Left Alive",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "N",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -4468,7 +5293,17 @@
         {
           "element": "card__bonus",
           "text": "+6",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "9",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "12",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -4478,7 +5313,12 @@
         {
           "element": "index glyph",
           "text": "N",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -4504,17 +5344,22 @@
         {
           "element": "card__bonus",
           "text": "+6",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "9",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "12",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "45m of Neveroddoreven",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "N",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -4534,7 +5379,17 @@
         {
           "element": "card__bonus",
           "text": "+6",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "9",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "12",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -4543,8 +5398,13 @@
         },
         {
           "element": "index glyph",
+          "text": "N",
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
           "text": "$",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
         }
       ]
     },
@@ -4570,17 +5430,22 @@
         {
           "element": "card__bonus",
           "text": "+7",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "11",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "14",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "52m of Koi No Yokan",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "N",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -4600,7 +5465,17 @@
         {
           "element": "card__bonus",
           "text": "+7",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "11",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "14",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -4610,7 +5485,12 @@
         {
           "element": "index glyph",
           "text": "N",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -4636,17 +5516,22 @@
         {
           "element": "card__bonus",
           "text": "+5",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "8",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "10",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "21m of Terror Forms",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "N",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -4666,7 +5551,17 @@
         {
           "element": "card__bonus",
           "text": "+5",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "8",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "10",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -4676,7 +5571,12 @@
         {
           "element": "index glyph",
           "text": "N",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -4707,17 +5607,22 @@
         {
           "element": "card__bonus",
           "text": "+5",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "8",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "10",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "40m of Tender New Signs",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "N",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -4742,7 +5647,17 @@
         {
           "element": "card__bonus",
           "text": "+5",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "8",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "10",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -4751,8 +5666,13 @@
         },
         {
           "element": "index glyph",
+          "text": "N",
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
           "text": "$",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
         }
       ]
     },
@@ -4778,17 +5698,22 @@
         {
           "element": "card__bonus",
           "text": "+5",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "8",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "10",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "27m of BODY MAP",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "N",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -4808,7 +5733,17 @@
         {
           "element": "card__bonus",
           "text": "+5",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "8",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "10",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -4818,7 +5753,12 @@
         {
           "element": "index glyph",
           "text": "N",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -4844,17 +5784,22 @@
         {
           "element": "card__bonus",
           "text": "+2",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "3",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "4",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "15m of Locket",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "N",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -4874,7 +5819,17 @@
         {
           "element": "card__bonus",
           "text": "+2",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "3",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "4",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -4884,7 +5839,12 @@
         {
           "element": "index glyph",
           "text": "N",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -4920,17 +5880,22 @@
         {
           "element": "card__bonus",
           "text": "+9",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "14",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "18",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "29m of SLAMMER WEAPONS",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "N",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -4960,7 +5925,17 @@
         {
           "element": "card__bonus",
           "text": "+9",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "14",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "18",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -4970,7 +5945,12 @@
         {
           "element": "index glyph",
           "text": "N",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -4996,17 +5976,22 @@
         {
           "element": "card__bonus",
           "text": "+6",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "9",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "12",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "73m of OCTOBER RUST",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "N",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -5026,7 +6011,17 @@
         {
           "element": "card__bonus",
           "text": "+6",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "9",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "12",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -5036,7 +6031,12 @@
         {
           "element": "index glyph",
           "text": "N",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -5062,17 +6062,22 @@
         {
           "element": "card__bonus",
           "text": "+9",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "14",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "18",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record card__sound-record--compact",
           "text": "52m of So Tonight That I Might See",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "N",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -5092,7 +6097,17 @@
         {
           "element": "card__bonus",
           "text": "+9",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "14",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "18",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record card__sound-record--compact",
@@ -5102,7 +6117,12 @@
         {
           "element": "index glyph",
           "text": "N",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -5128,17 +6148,22 @@
         {
           "element": "card__bonus",
           "text": "+7",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "11",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "14",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "45m of Dead Mans Bones",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "N",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -5158,7 +6183,17 @@
         {
           "element": "card__bonus",
           "text": "+7",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "11",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "14",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -5168,7 +6203,12 @@
         {
           "element": "index glyph",
           "text": "N",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -5189,17 +6229,22 @@
         {
           "element": "card__bonus",
           "text": "+5",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "8",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "10",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "49m of White Pony",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "N",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -5214,7 +6259,17 @@
         {
           "element": "card__bonus",
           "text": "+5",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "8",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "10",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -5224,7 +6279,12 @@
         {
           "element": "index glyph",
           "text": "N",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -5245,17 +6305,22 @@
         {
           "element": "card__bonus",
           "text": "+6",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "9",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "12",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "74m of Around The Fur",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "N",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -5270,7 +6335,17 @@
         {
           "element": "card__bonus",
           "text": "+6",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "9",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "12",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -5280,7 +6355,12 @@
         {
           "element": "index glyph",
           "text": "N",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -5306,17 +6386,22 @@
         {
           "element": "card__bonus",
           "text": "+8",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "12",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "16",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "43m of THE DROUGHT",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "N",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -5336,7 +6421,17 @@
         {
           "element": "card__bonus",
           "text": "+8",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "12",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "16",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -5345,8 +6440,13 @@
         },
         {
           "element": "index glyph",
+          "text": "N",
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
           "text": "$",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
         }
       ]
     },
@@ -5372,17 +6472,22 @@
         {
           "element": "card__bonus",
           "text": "+2",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "3",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "4",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "46m of DIFFRACTIONS",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "N",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -5402,7 +6507,17 @@
         {
           "element": "card__bonus",
           "text": "+2",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "3",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "4",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -5412,7 +6527,12 @@
         {
           "element": "index glyph",
           "text": "N",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -5443,17 +6563,22 @@
         {
           "element": "card__bonus",
           "text": "+7",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "11",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "14",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "85m of deathconsciousness",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "N",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -5478,7 +6603,17 @@
         {
           "element": "card__bonus",
           "text": "+7",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "11",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "14",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -5488,7 +6623,12 @@
         {
           "element": "index glyph",
           "text": "N",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -5514,17 +6654,22 @@
         {
           "element": "card__bonus",
           "text": "+6",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "9",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "12",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "43m of Sleep Party People",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "N",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -5544,7 +6689,17 @@
         {
           "element": "card__bonus",
           "text": "+6",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "9",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "12",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -5554,7 +6709,12 @@
         {
           "element": "index glyph",
           "text": "N",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -5580,17 +6740,22 @@
         {
           "element": "card__bonus",
           "text": "+8",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "12",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "16",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "32m of THE SPIRAL",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "N",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -5610,7 +6775,17 @@
         {
           "element": "card__bonus",
           "text": "+8",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "12",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "16",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -5620,7 +6795,12 @@
         {
           "element": "index glyph",
           "text": "N",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -5646,17 +6826,22 @@
         {
           "element": "card__bonus",
           "text": "+3",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "5",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "6",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "75m of Mauve Zone",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "N",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -5676,7 +6861,17 @@
         {
           "element": "card__bonus",
           "text": "+3",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "5",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "6",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -5685,8 +6880,13 @@
         },
         {
           "element": "index glyph",
+          "text": "N",
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
           "text": "$",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
         }
       ]
     },
@@ -5712,17 +6912,22 @@
         {
           "element": "card__bonus",
           "text": "+4",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "6",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "8",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "40m of A NEW WAVE OF ENTROPY",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "N",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -5742,7 +6947,17 @@
         {
           "element": "card__bonus",
           "text": "+4",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "6",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "8",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -5752,7 +6967,12 @@
         {
           "element": "index glyph",
           "text": "N",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -5778,17 +6998,22 @@
         {
           "element": "card__bonus",
           "text": "+7",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "11",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "14",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "32m of Bestial Burden",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "N",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -5808,7 +7033,17 @@
         {
           "element": "card__bonus",
           "text": "+7",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "11",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "14",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -5817,8 +7052,13 @@
         },
         {
           "element": "index glyph",
+          "text": "N",
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
           "text": "$",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
         }
       ]
     },
@@ -5844,17 +7084,22 @@
         {
           "element": "card__bonus",
           "text": "+6",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "9",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "12",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "47m of Infestissumam",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "N",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -5874,7 +7119,17 @@
         {
           "element": "card__bonus",
           "text": "+6",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "9",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "12",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -5884,7 +7139,12 @@
         {
           "element": "index glyph",
           "text": "N",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -5910,17 +7170,22 @@
         {
           "element": "card__bonus",
           "text": "+7",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "11",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "14",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "36m of Love Cuts EP",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "N",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -5940,7 +7205,17 @@
         {
           "element": "card__bonus",
           "text": "+7",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "11",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "14",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -5950,7 +7225,12 @@
         {
           "element": "index glyph",
           "text": "N",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "N",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -5976,17 +7256,22 @@
         {
           "element": "card__bonus",
           "text": "+4",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "6",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "8",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "47m of I Feel Like Im Purple",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "E",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -6006,7 +7291,17 @@
         {
           "element": "card__bonus",
           "text": "+4",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "6",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "8",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -6016,7 +7311,12 @@
         {
           "element": "index glyph",
           "text": "E",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -6037,17 +7337,22 @@
         {
           "element": "card__bonus",
           "text": "+8",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "12",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "16",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "35m of Legalize Drugs & Murder",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "E",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -6062,7 +7367,17 @@
         {
           "element": "card__bonus",
           "text": "+8",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "12",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "16",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -6072,7 +7387,12 @@
         {
           "element": "index glyph",
           "text": "E",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -6093,17 +7413,22 @@
         {
           "element": "card__bonus",
           "text": "+9",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "14",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "18",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "69m of FUNKADELIC",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "E",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -6118,7 +7443,17 @@
         {
           "element": "card__bonus",
           "text": "+9",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "14",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "18",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -6127,8 +7462,13 @@
         },
         {
           "element": "index glyph",
+          "text": "E",
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
           "text": "$",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
         }
       ]
     },
@@ -6149,17 +7489,22 @@
         {
           "element": "card__bonus",
           "text": "+9",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "14",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "18",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "62m of As The Love Continues",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "E",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -6174,7 +7519,17 @@
         {
           "element": "card__bonus",
           "text": "+9",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "14",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "18",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -6183,8 +7538,13 @@
         },
         {
           "element": "index glyph",
+          "text": "E",
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
           "text": "$",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
         }
       ]
     },
@@ -6205,17 +7565,22 @@
         {
           "element": "card__bonus",
           "text": "+2",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "3",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "4",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "33m of Delirious Rites",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "E",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -6230,7 +7595,17 @@
         {
           "element": "card__bonus",
           "text": "+2",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "3",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "4",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -6240,7 +7615,12 @@
         {
           "element": "index glyph",
           "text": "E",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -6261,17 +7641,22 @@
         {
           "element": "card__bonus",
           "text": "+2",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "3",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "4",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "34m of Colourmeinkindness",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "E",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -6286,7 +7671,17 @@
         {
           "element": "card__bonus",
           "text": "+2",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "3",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "4",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -6295,8 +7690,13 @@
         },
         {
           "element": "index glyph",
+          "text": "E",
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
           "text": "$",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
         }
       ]
     },
@@ -6322,17 +7722,22 @@
         {
           "element": "card__bonus",
           "text": "+7",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "11",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "14",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "37m of Myriad",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "E",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -6352,7 +7757,17 @@
         {
           "element": "card__bonus",
           "text": "+7",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "11",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "14",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -6362,7 +7777,12 @@
         {
           "element": "index glyph",
           "text": "E",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -6383,17 +7803,22 @@
         {
           "element": "card__bonus",
           "text": "+7",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "11",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "14",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "55m of \u00a5\u00d8U$UK\u20ac \u00a5UK1MAT$U",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "E",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -6408,7 +7833,17 @@
         {
           "element": "card__bonus",
           "text": "+7",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "11",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "14",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -6417,8 +7852,13 @@
         },
         {
           "element": "index glyph",
+          "text": "E",
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
           "text": "$",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
         }
       ]
     },
@@ -6449,17 +7889,22 @@
         {
           "element": "card__bonus",
           "text": "+7",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "11",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "14",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "45m of LOST SUMMER",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "E",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -6484,7 +7929,17 @@
         {
           "element": "card__bonus",
           "text": "+7",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "11",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "14",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -6493,8 +7948,13 @@
         },
         {
           "element": "index glyph",
+          "text": "E",
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
           "text": "$",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
         }
       ]
     },
@@ -6515,17 +7975,22 @@
         {
           "element": "card__bonus",
           "text": "+8",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "12",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "16",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "46m of MYDRIASIS",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "E",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -6540,7 +8005,17 @@
         {
           "element": "card__bonus",
           "text": "+8",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "12",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "16",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -6549,8 +8024,13 @@
         },
         {
           "element": "index glyph",
+          "text": "E",
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
           "text": "$",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
         }
       ]
     },
@@ -6576,17 +8056,22 @@
         {
           "element": "card__bonus",
           "text": "+6",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "9",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "12",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "47m of Meddle",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "E",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -6606,7 +8091,17 @@
         {
           "element": "card__bonus",
           "text": "+6",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "9",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "12",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -6616,7 +8111,12 @@
         {
           "element": "index glyph",
           "text": "E",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -6642,17 +8142,22 @@
         {
           "element": "card__bonus",
           "text": "+7",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "11",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "14",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "28m of GAUPA",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "E",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -6672,7 +8177,17 @@
         {
           "element": "card__bonus",
           "text": "+7",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "11",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "14",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -6682,7 +8197,12 @@
         {
           "element": "index glyph",
           "text": "E",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -6708,17 +8228,22 @@
         {
           "element": "card__bonus",
           "text": "+4",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "6",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "8",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "40m of Feberdr\u00f6m",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "E",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -6738,7 +8263,17 @@
         {
           "element": "card__bonus",
           "text": "+4",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "6",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "8",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -6748,7 +8283,12 @@
         {
           "element": "index glyph",
           "text": "E",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -6769,17 +8309,22 @@
         {
           "element": "card__bonus",
           "text": "+8",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "12",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "16",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "41m of Oracular Spectacular",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "E",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -6794,7 +8339,17 @@
         {
           "element": "card__bonus",
           "text": "+8",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "12",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "16",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -6803,8 +8358,13 @@
         },
         {
           "element": "index glyph",
+          "text": "E",
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
           "text": "$",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
         }
       ]
     },
@@ -6825,17 +8385,22 @@
         {
           "element": "card__bonus",
           "text": "+9",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "14",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "18",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "76m of DOPETHRONE",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "E",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -6850,7 +8415,17 @@
         {
           "element": "card__bonus",
           "text": "+9",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "14",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "18",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -6860,7 +8435,12 @@
         {
           "element": "index glyph",
           "text": "E",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -6881,17 +8461,22 @@
         {
           "element": "card__bonus",
           "text": "+6",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "9",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "12",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "59m of Witchcult Today",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "E",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -6906,7 +8491,17 @@
         {
           "element": "card__bonus",
           "text": "+6",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "9",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "12",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -6916,7 +8511,12 @@
         {
           "element": "index glyph",
           "text": "E",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -6937,17 +8537,22 @@
         {
           "element": "card__bonus",
           "text": "+7",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "11",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "14",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "73m of Silent Hill 2",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "E",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -6962,7 +8567,17 @@
         {
           "element": "card__bonus",
           "text": "+7",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "11",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "14",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -6972,7 +8587,12 @@
         {
           "element": "index glyph",
           "text": "E",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -6993,17 +8613,22 @@
         {
           "element": "card__bonus",
           "text": "+6",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "9",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "12",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "40m of Spiritual Paralysis",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "E",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -7018,7 +8643,17 @@
         {
           "element": "card__bonus",
           "text": "+6",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "9",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "12",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -7028,7 +8663,12 @@
         {
           "element": "index glyph",
           "text": "E",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -7054,17 +8694,22 @@
         {
           "element": "card__bonus",
           "text": "+7",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "11",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "14",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "35m of Kurs Val\u00fct",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "E",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -7084,7 +8729,17 @@
         {
           "element": "card__bonus",
           "text": "+7",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "11",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "14",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -7093,8 +8748,13 @@
         },
         {
           "element": "index glyph",
+          "text": "E",
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
           "text": "$",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
         }
       ]
     },
@@ -7115,17 +8775,22 @@
         {
           "element": "card__bonus",
           "text": "+9",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "14",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "18",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "32m of S/T LP",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "E",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -7140,7 +8805,17 @@
         {
           "element": "card__bonus",
           "text": "+9",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "14",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "18",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -7150,7 +8825,12 @@
         {
           "element": "index glyph",
           "text": "E",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -7176,17 +8856,22 @@
         {
           "element": "card__bonus",
           "text": "+2",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "3",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "4",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "23m of Die Nag",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "E",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -7206,7 +8891,17 @@
         {
           "element": "card__bonus",
           "text": "+2",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "3",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "4",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -7216,7 +8911,12 @@
         {
           "element": "index glyph",
           "text": "E",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -7242,17 +8942,22 @@
         {
           "element": "card__bonus",
           "text": "+9",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "14",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "18",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "56m of Rainalice",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "E",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -7272,7 +8977,17 @@
         {
           "element": "card__bonus",
           "text": "+9",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "14",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "18",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -7282,7 +8997,12 @@
         {
           "element": "index glyph",
           "text": "E",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -7308,17 +9028,22 @@
         {
           "element": "card__bonus",
           "text": "+9",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "14",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "18",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record card__sound-record--compact",
           "text": "88m of Vampire: The Masquerade - Bloodlines",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "E",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -7338,7 +9063,17 @@
         {
           "element": "card__bonus",
           "text": "+9",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "14",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "18",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record card__sound-record--compact",
@@ -7348,7 +9083,12 @@
         {
           "element": "index glyph",
           "text": "E",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -7374,17 +9114,22 @@
         {
           "element": "card__bonus",
           "text": "+3",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "5",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "6",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "36m of Electric Vampire",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "E",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -7404,7 +9149,17 @@
         {
           "element": "card__bonus",
           "text": "+3",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "5",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "6",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -7414,7 +9169,12 @@
         {
           "element": "index glyph",
           "text": "E",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -7440,17 +9200,22 @@
         {
           "element": "card__bonus",
           "text": "+8",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "12",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "16",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "22m of Lost My Meth",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "E",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -7470,7 +9235,17 @@
         {
           "element": "card__bonus",
           "text": "+8",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "12",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "16",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -7480,7 +9255,12 @@
         {
           "element": "index glyph",
           "text": "E",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -7506,17 +9286,22 @@
         {
           "element": "card__bonus",
           "text": "+5",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "8",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "10",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "32m of Contact",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "E",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -7536,7 +9321,17 @@
         {
           "element": "card__bonus",
           "text": "+5",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "8",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "10",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -7546,7 +9341,12 @@
         {
           "element": "index glyph",
           "text": "E",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -7572,17 +9372,22 @@
         {
           "element": "card__bonus",
           "text": "+5",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "8",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "10",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "26m of Keygenerator EP",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "E",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -7602,7 +9407,17 @@
         {
           "element": "card__bonus",
           "text": "+5",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "8",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "10",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -7612,7 +9427,12 @@
         {
           "element": "index glyph",
           "text": "E",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -7643,17 +9463,22 @@
         {
           "element": "card__bonus",
           "text": "+9",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "14",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "18",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "41m of Salz",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "E",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -7678,7 +9503,17 @@
         {
           "element": "card__bonus",
           "text": "+9",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "14",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "18",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -7688,7 +9523,12 @@
         {
           "element": "index glyph",
           "text": "E",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -7714,17 +9554,22 @@
         {
           "element": "card__bonus",
           "text": "+8",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "12",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "16",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "54m of Abandon",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "E",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -7744,7 +9589,17 @@
         {
           "element": "card__bonus",
           "text": "+8",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "12",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "16",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -7754,7 +9609,12 @@
         {
           "element": "index glyph",
           "text": "E",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -7780,17 +9640,22 @@
         {
           "element": "card__bonus",
           "text": "+2",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "3",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "4",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "20m of M.O.O.N",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "E",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -7810,7 +9675,17 @@
         {
           "element": "card__bonus",
           "text": "+2",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "3",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "4",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -7820,7 +9695,12 @@
         {
           "element": "index glyph",
           "text": "E",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -7846,17 +9726,22 @@
         {
           "element": "card__bonus",
           "text": "+5",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "8",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "10",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "45m of Blood Moon Rise",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "E",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -7876,7 +9761,17 @@
         {
           "element": "card__bonus",
           "text": "+5",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "8",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "10",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -7886,7 +9781,12 @@
         {
           "element": "index glyph",
           "text": "E",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 0.55
         }
       ]
     },
@@ -7912,17 +9812,22 @@
         {
           "element": "card__bonus",
           "text": "+2",
-          "distance_mm": 2.8
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "3",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "4",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
           "text": "39m of NOIR TIMES",
           "distance_mm": 2.8
-        },
-        {
-          "element": "index glyph",
-          "text": "E",
-          "distance_mm": 1.52
         },
         {
           "element": "card__sound-genre",
@@ -7942,7 +9847,17 @@
         {
           "element": "card__bonus",
           "text": "+2",
-          "distance_mm": 2.93
+          "distance_mm": 2.05
+        },
+        {
+          "element": "card__sound-bonus--half",
+          "text": "3",
+          "distance_mm": 2.43
+        },
+        {
+          "element": "card__sound-bonus--double",
+          "text": "4",
+          "distance_mm": 2.43
         },
         {
           "element": "card__sound-record",
@@ -7952,7 +9867,12 @@
         {
           "element": "index glyph",
           "text": "E",
-          "distance_mm": 1.52
+          "distance_mm": 0.55
+        },
+        {
+          "element": "index glyph",
+          "text": "E",
+          "distance_mm": 0.55
         }
       ]
     }

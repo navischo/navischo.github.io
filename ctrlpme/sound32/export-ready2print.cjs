@@ -10,9 +10,11 @@ const WebSocket = require("ws");
 
 const {values: options} = parseArgs({options: {
     chrome: {type: "string"}, python: {type: "string"}, cdp: {type: "string"},
-    poppler: {type: "string"}, "keep-work": {type: "boolean"}, preview: {type: "boolean"}
+    poppler: {type: "string"}, "keep-work": {type: "boolean"}, preview: {type: "boolean"}, pilot: {type: "boolean"}
 }});
 const output = path.join(__dirname, "ready2print");
+assert.ok(!options.preview || !options.pilot, "Choose --preview or --pilot");
+require("./sync-print-layout.cjs");
 const runtime = path.join(os.homedir(), ".cache", "codex-runtimes", "codex-primary-runtime", "dependencies");
 const chromeCandidates = [
     process.env.CHROME_PATH,
@@ -129,13 +131,12 @@ function captureCards() {
     return [...document.querySelectorAll(".js-cards-catalog .card--sound")].map(card => ({
         id: card.parentElement.id.slice("dne-card-".length),
         deck: card.querySelector(".card__sound-deck").textContent.trim(),
-        bottom: card.querySelector(".card__sound-info--flipped .card__sound-deck").textContent.trim(),
+        bottom: card.querySelector(".sound32-corner--lower").textContent.trim(),
         nominal: card.querySelector(".card__bonus").textContent.trim(),
         genres: [...card.querySelectorAll(".card__sound-info:first-of-type .card__sound-genre")]
             .map(node => node.textContent.trim()),
-        text: [...card.querySelectorAll(".card__sound-info")].flatMap(block =>
-            [...block.querySelectorAll(".card__sound-genre,.card__bonus,.card__sound-bonus--half,.card__sound-bonus--double,.card__sound-record,.card__sound-deck")]
-                .map(node => node.textContent.trim().toUpperCase())),
+        text: [...card.querySelectorAll(".card__sound-genre,.card__bonus,.card__sound-bonus--half,.card__sound-bonus--double,.card__sound-record,.card__sound-deck")]
+            .map(node => node.textContent.trim().toUpperCase()),
         html: card.parentElement.outerHTML, reference: inspectCard(card)
     }));
 }
@@ -244,8 +245,9 @@ async function main() {
         assert.equal(files.length, 11);
         const counts = {D: 0, N: 0, E: 0}, transfers = {D: 0, N: 0, E: 0};
         const ids = new Set();
-        const manifest = {cards: [], sheets: [], preview: Boolean(options.preview)};
-        const orderedFiles = options.preview ? ["sound32-06.html", "sound32-03.html"] : files;
+        const manifest = {cards: [], sheets: [], preview: Boolean(options.preview), pilot: Boolean(options.pilot)};
+        const orderedFiles = options.pilot ? ["corner-pilot.html"]
+            : options.preview ? ["sound32-06.html", "sound32-03.html"] : files;
         for (const file of orderedFiles) {
             const index = files.indexOf(file);
             await page.send("Emulation.setEmulatedMedia", {media: "screen"});
@@ -263,16 +265,21 @@ async function main() {
             const cards = await evaluate(`(() => { const inspectCard = ${inspectCard}; return (${captureCards})(); })()`);
             assert.equal(cards.length, index === 10 ? 6 : 9, file);
             const selected = options.preview ? referenceIds.map(id => cards.find(card => card.id === id)).filter(Boolean) : cards;
-            if (options.preview) {
+            if (options.preview || options.pilot) {
                 for (const {id, reference} of selected) {
                     const {x, y, width, height} = reference;
                     const shot = await page.send("Page.captureScreenshot", {format: "png", captureBeyondViewport: true,
                         clip: {x, y, width, height, scale: 1}});
                     await fs.writeFile(path.join(temporary, id + "-browser.png"), Buffer.from(shot.data, "base64"));
+                    if (options.pilot) {
+                        const one = await page.send("Page.captureScreenshot", {format: "png", captureBeyondViewport: true,
+                            clip: {x, y, width, height, scale: 0.5}});
+                        await fs.writeFile(path.join(temporary, id + "-browser-1x.png"), Buffer.from(one.data, "base64"));
+                    }
                 }
             }
             await page.send("Emulation.setEmulatedMedia", {media: "print"});
-            if (!options.preview) {
+            if (!options.preview && !options.pilot) {
                 const sheet = file.replace(/\.html$/, ".pdf");
                 await print(sheet);
                 manifest.sheets.push(sheet);
@@ -283,7 +290,7 @@ async function main() {
                 assert.ok(!ids.has(id), id);
                 ids.add(id);
                 if (bottom === "$") transfers[deck]++;
-                const name = String(++counts[deck]).padStart(2, "0") + "_" + id + ".pdf";
+                const name = (options.pilot ? deck + "-" : "") + String(++counts[deck]).padStart(2, "0") + "_" + id + ".pdf";
                 await call(installCard, html, exportStyle, reference.width, reference.height);
                 await call(waitForAssets);
                 const actual = await evaluate(`(${inspectCard})(document.querySelector(".card--sound"))`);
@@ -298,7 +305,10 @@ async function main() {
             }
             console.log("Rendered " + file);
         }
-        if (options.preview) assert.deepEqual([...ids], referenceIds);
+        if (options.pilot) {
+            assert.deepEqual(counts, {D: 3, N: 3, E: 3});
+            assert.deepEqual(transfers, {D: 1, N: 0, E: 1});
+        } else if (options.preview) assert.deepEqual([...ids], referenceIds);
         else {
             assert.deepEqual(counts, {D: 32, N: 32, E: 32});
             assert.deepEqual(transfers, {D: 8, N: 8, E: 8});
