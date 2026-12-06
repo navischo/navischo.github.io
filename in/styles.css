@@ -1,0 +1,540 @@
+/* Shared typography and color */
+:root {
+  color-scheme: dark;
+  --paper: #101010;
+  --ink: #ededeb;
+  --muted: #aaa9a7;
+  --rule: #363634;
+  --panel: #1b1b1a;
+  --accent: #d2c3ff;
+  --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --pixel: "Press Start 2P", var(--mono);
+  --gutter: clamp(1rem, 3.2vw, 3.25rem);
+  --header-height: 3.65rem;
+  --reading-width: 70ch;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: calc(var(--header-height) + 1rem);
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem / 1.72 var(--mono);
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+a:hover,
+a:focus-visible {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.frame {
+  width: min(calc(100% - 2 * var(--gutter)), 87.5rem);
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 2;
+  top: 0.5rem;
+  left: var(--gutter);
+  padding: 0.5rem 0.75rem;
+  background: var(--ink);
+  color: var(--paper);
+  transform: translateY(-150%);
+}
+
+.skip-link:focus {
+  color: var(--paper);
+  transform: translateY(0);
+}
+
+/* Masthead and index */
+.masthead {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+
+.masthead-inner {
+  display: flex;
+  min-height: var(--header-height);
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand {
+  font: 400 1rem / 1.3 var(--pixel);
+  text-decoration: none;
+}
+
+.brand span,
+.quick-links span {
+  color: var(--accent);
+}
+
+.quick-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  font-size: 0.875rem;
+}
+
+.quick-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  gap: 0.45em;
+  text-decoration: none;
+}
+
+.quick-links a:hover {
+  text-decoration: underline;
+}
+
+.quick-links .mobile-toc-link,
+.mobile-toc {
+  display: none;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(14.5rem, 0.66fr) minmax(0, 1.34fr);
+  gap: clamp(2.25rem, 6vw, 7rem);
+  align-items: start;
+}
+
+.sidebar {
+  min-width: 0;
+  align-self: stretch;
+}
+
+.desktop-toc {
+  position: sticky;
+  top: calc(var(--header-height) + 1.6rem);
+  max-height: calc(100vh - var(--header-height) - 3.2rem);
+  max-height: calc(100dvh - var(--header-height) - 3.2rem);
+  overflow-y: auto;
+  padding: 0.2rem 0.6rem 0.6rem 0;
+  margin-top: 1.6rem;
+  scrollbar-color: var(--rule) transparent;
+  scrollbar-width: thin;
+}
+
+.toc-heading {
+  margin: 0 0 1.1rem;
+  color: var(--ink);
+  font: 400 0.77rem / 1.6 var(--pixel);
+}
+
+.toc-group {
+  margin: 0.9rem 0 0.25rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list a {
+  display: grid;
+  grid-template-columns: 2.6ch minmax(0, 1fr);
+  gap: 0.7rem;
+  align-items: baseline;
+  padding: 0.32rem 0.15rem;
+  font-size: 0.84rem;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.toc-list a:hover {
+  background: var(--panel);
+}
+
+.toc-list a:focus-visible {
+  outline-offset: -2px;
+}
+
+.toc-number {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Reading column */
+.reading {
+  min-width: 0;
+  max-width: var(--reading-width);
+  padding-bottom: 3rem;
+  overflow-wrap: break-word;
+}
+
+.intro {
+  padding: clamp(2.4rem, 5.7vw, 5.15rem) 0 clamp(2.2rem, 4vw, 3.7rem);
+}
+
+.intro-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.8rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.intro-meta > :first-child {
+  padding: 0.12rem 0.55rem;
+  border: 1px solid var(--rule);
+  color: var(--accent);
+}
+
+h1,
+h2 {
+  font-family: var(--pixel);
+  font-weight: 400;
+}
+
+h1 {
+  margin: 1.2rem 0 0.45rem;
+  font-size: clamp(1.55rem, 4.3vw, 3.05rem);
+  line-height: 1.45;
+  letter-spacing: -0.045em;
+}
+
+.intro-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+}
+
+.chapter {
+  padding-block: clamp(1.5rem, 2.8vw, 2.5rem);
+  border-top: 1px solid var(--rule);
+}
+
+.chapter h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.85rem;
+  margin: 0 0 1.3rem;
+  font-size: clamp(0.88rem, 1.38vw, 1.16rem);
+  line-height: 1.65;
+}
+
+.chapter-number {
+  flex: none;
+  color: var(--muted);
+  font-size: 0.73em;
+}
+
+.chapter:target h2,
+.chapter:target .chapter-number {
+  color: var(--accent);
+}
+
+.chapter p,
+.chapter ul,
+.chapter ol,
+.chapter blockquote,
+.chapter table {
+  margin: 0 0 0.95em;
+}
+
+.chapter > :last-child {
+  margin-bottom: 0;
+}
+
+.chapter ul,
+.chapter ol {
+  padding-inline-start: 1.55em;
+}
+
+.chapter li + li {
+  margin-top: 0.35em;
+}
+
+.chapter li p {
+  margin-bottom: 0.35em;
+}
+
+.chapter blockquote {
+  padding: 0.3em 0 0.3em 1.05em;
+  border-left: 1px solid var(--muted);
+  color: var(--muted);
+}
+
+.chapter blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.chapter .example {
+  padding: 0.7em 0.95em;
+  background: var(--panel);
+}
+
+.chapter table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92em;
+  line-height: 1.5;
+}
+
+.chapter th,
+.chapter td {
+  padding: 0.55em 0.65em;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+.chapter th {
+  border-top: 1px solid var(--rule);
+  background: var(--panel);
+}
+
+#bet-slots th:first-child {
+  width: 43%;
+}
+
+#summon th:first-child {
+  width: 18%;
+}
+
+.page-end {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+/* Portrait phones and compact screens */
+@media screen and (max-width: 55rem) {
+  :root {
+    --header-height: 3.25rem;
+  }
+
+  .layout {
+    display: block;
+  }
+
+  .sidebar,
+  .reading {
+    max-width: var(--reading-width);
+    margin-inline: auto;
+  }
+
+  .desktop-toc {
+    display: none;
+  }
+
+  .quick-links .mobile-toc-link {
+    display: inline-flex;
+  }
+
+  .mobile-toc {
+    display: block;
+    margin-top: 0.85rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .mobile-toc summary {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    gap: 0.7rem;
+    cursor: pointer;
+    list-style: none;
+    font-weight: 700;
+  }
+
+  .mobile-toc summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .mobile-toc summary::before {
+    content: "+";
+    color: var(--accent);
+  }
+
+  .mobile-toc[open] summary::before {
+    content: "−";
+  }
+
+  .mobile-toc summary span {
+    margin-left: auto;
+    color: var(--muted);
+    font-size: 0.73rem;
+    font-weight: 400;
+  }
+
+  .mobile-toc nav {
+    padding-bottom: 0.6rem;
+  }
+
+  .toc-list a {
+    min-height: 2.75rem;
+    align-items: center;
+    font-size: 0.92rem;
+  }
+
+  .intro {
+    padding-top: 2rem;
+  }
+
+  .reading {
+    font-size: 0.9375rem;
+  }
+
+  .chapter h2 {
+    gap: 0.6rem;
+  }
+}
+
+/* Browser print layout */
+@page {
+  size: A4 portrait;
+  margin: 14mm 15mm 15mm;
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+    --paper: #fff;
+    --ink: #000;
+    --muted: #333;
+    --rule: #aaa;
+    --panel: #fff;
+    --accent: #000;
+  }
+
+  html {
+    scroll-padding-top: 0;
+  }
+
+  body {
+    font-size: 10pt;
+    line-height: 1.43;
+  }
+
+  .masthead,
+  .sidebar,
+  .skip-link,
+  .page-end {
+    display: none;
+  }
+
+  .layout,
+  .reading {
+    display: block;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .intro {
+    padding: 0 0 4mm;
+    break-inside: avoid;
+    break-after: avoid-page;
+  }
+
+  .intro-meta {
+    font-size: 8pt;
+  }
+
+  .intro-meta > :first-child {
+    border: 0;
+    padding: 0;
+  }
+
+  h1 {
+    margin: 2mm 0 1mm;
+    font-size: 19pt;
+  }
+
+  .intro-note {
+    font-size: 8pt;
+  }
+
+  .chapter {
+    padding-block: 4mm;
+  }
+
+  .chapter h2 {
+    display: block;
+    margin: 0 0 2.6mm;
+    font-size: 10pt;
+    break-after: avoid-page;
+  }
+
+  .chapter-number {
+    margin-right: 0.45em;
+  }
+
+  .chapter p,
+  .chapter li {
+    orphans: 2;
+    widows: 2;
+  }
+
+  .chapter p,
+  .chapter ol,
+  .chapter ul,
+  .chapter table,
+  .chapter blockquote {
+    margin-bottom: 2.3mm;
+  }
+
+  .chapter > :last-child {
+    margin-bottom: 0;
+  }
+
+  .chapter blockquote,
+  .chapter table,
+  .chapter .example {
+    break-inside: avoid;
+  }
+
+  .chapter .example {
+    padding: 0 0 0 2.8mm;
+    border-left: 1px solid var(--rule);
+  }
+
+  .chapter a {
+    color: inherit;
+    text-decoration: none;
+  }
+}

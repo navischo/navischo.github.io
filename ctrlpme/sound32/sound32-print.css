@@ -1,0 +1,51 @@
+/* Shared only by the sound32 print sheets and approved pilot. */
+.sound32-print .card.card--sound {
+    background: #000;
+    /* Chromium's PDF renderer clips overflow to the padding edge, excluding
+       the border. The cover and genre list retain their own clipping. */
+    overflow: visible;
+}
+
+.sound32-print .card.card--sound > .card__preview {
+    background: #fff;
+}
+
+.sound32-print .card.card--sound .card__sound-info {
+    padding-right: 3px;
+}
+
+/* The layer uses the card's inner edge as its origin. Its corners extend
+   three pixels over the frame, while remaining inside the trim. */
+.sound32-print .sound32-corners {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.sound32-print .sound32-corners .card__sound-deck {
+    top: -3px;
+    right: -3px;
+    background: transparent;
+    clip-path: none;
+    font-family: "Press Start 2P", monospace;
+    font-size: 10px;
+}
+
+.sound32-print .sound32-corners .card__sound-deck::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #000;
+    clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+.sound32-print .sound32-corners .sound32-corner--lower {
+    inset: auto auto -3px -3px;
+    transform: rotate(180deg);
+}
+
+.sound32-print .sound32-corners .card__sound-deck > span {
+    top: 0;
+    right: 0;
+}
