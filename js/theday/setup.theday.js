@@ -8,7 +8,9 @@ import { getSoundDuration } from "../utils/setSoundStat.js";
 const canStartRave = () => {
     const rave = win77.game.event.rave;
     const router = win77.router;
-    return (!rave || rave.status === "complete") &&
+    return !win77.game.over && !win77.game.player.finished && !win77.game.invasion &&
+        win77.game.totalScore > win77.game.versusScore &&
+        (!rave || rave.status === "complete") &&
         (!router.matchmaking || router.currentPipe?.stepId === "easy-lineup");
 };
 
@@ -25,7 +27,7 @@ const setupTheday = (budget = 5000) => {
     }
 
     win77.setLineup(lineupLength, lineup);
-    document.querySelector("#dne-page-up")?.classList.add("js-open");
+    const guestPhase = win77.game.options?.enableGuestPhase === true;
     closePopup();
 
     const potentialSocialPoints = Number(budget) / 1000;
@@ -36,6 +38,7 @@ const setupTheday = (budget = 5000) => {
     });
     win77.game.event.rave = {
         status: "active",
+        guestPhase,
         pending: new Set(),
         interval: null,
         deadlineReached: false
@@ -48,8 +51,11 @@ const setupTheday = (budget = 5000) => {
     document.querySelector(".js-toggle-catalog-controls").classList.add("fw-d-none-i");
 
     console.log(`Starting event..`, win77.game.event);
-    drawTheday();
-    initTheday();
+    if (guestPhase) {
+        document.querySelector("#dne-page-up")?.classList.add("js-open");
+        drawTheday();
+        initTheday();
+    }
     return true;
 }
 

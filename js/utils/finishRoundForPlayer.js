@@ -1,6 +1,7 @@
+import { draftForTurn } from "../cards/playerDeck.js";
 import { win77 } from "../dne-cli.js";
 import { updHand } from "../cards/dom.cards.js";
-import { selectRandomCardToSave } from "./selectCardToSave.js";
+import { finishIfOutOfSound } from "../theday/finishParticipation.js";
 
 const lightWalkingPlayer = () => {
     win77.mm.open();
@@ -16,34 +17,39 @@ const lightWalkingPlayer = () => {
     }, 3000);
 }
 
+const startPlayerTurn = () => {
+    const player = win77.findPlayerObj(win77.router.currentPlayerInQueue);
+    if (!player || player.finished || win77.game.over) return;
+    draftForTurn(player, win77.game.turn);
+    win77.checkDeckAfterAction(player);
+    updHand();
+    finishIfOutOfSound(player);
+};
+
 const finishRoundForPlayer = () => {
-    selectRandomCardToSave();
-    if (win77.router.matchmaking && win77.lobby.size > 0) {
-        let nextPlayerIndex;
-        win77.router.playersQueue.forEach((playerId, currentPlayerIndex) => {
-            if (playerId === win77.router.currentPlayerInQueue) {
-                if (currentPlayerIndex === win77.router.playersQueue.length - 1) {
-                    nextPlayerIndex = 0;
-                    win77.game.round = win77.game.round + 1;
-                } else {
-                    nextPlayerIndex = currentPlayerIndex + 1;
-                }
-            }
-        });
-        const nextPlayerId = win77.router.playersQueue[nextPlayerIndex];
-        win77.router.currentPlayerInQueue = nextPlayerId;
-        if (win77.game.player.id !== nextPlayerId) {
-            win77.switchPlayer(nextPlayerId);
+    const { game, router } = win77;
+    if (game.over || (game.event.rave && game.event.rave.status !== "complete")) return;
+    game.turn++;
+    if (router.matchmaking && win77.lobby.size > 0) {
+        const queue = router.playersQueue;
+        const currentIndex = queue.indexOf(router.currentPlayerInQueue);
+        for (let offset = 1; offset <= queue.length; offset++) {
+            const nextIndex = (currentIndex + offset) % queue.length;
+            const next = win77.findPlayerObj(queue[nextIndex]);
+            if (next.finished) continue;
+            if (nextIndex <= currentIndex) game.round++;
+            router.currentPlayerInQueue = next.id;
+            if (game.player !== next) win77.switchPlayer(next.id);
+            break;
         }
-        // win77.fillPlayersHand();
-        updHand();
-        lightWalkingPlayer();
+        document.querySelector(".js-round-left").textContent = game.round;
 
-        const roundLeftOutput = document.querySelector(".js-round-left");
-        roundLeftOutput.textContent = win77.game.round;
     } else {
-        win77.game.round = win77.game.round + 1;
+        game.round++;
     }
-}
+    startPlayerTurn();
+    if (router.matchmaking && win77.lobby.size && !game.player.finished) lightWalkingPlayer();
+};
 
-export { finishRoundForPlayer, lightWalkingPlayer };
+
+export { finishRoundForPlayer, lightWalkingPlayer, startPlayerTurn };

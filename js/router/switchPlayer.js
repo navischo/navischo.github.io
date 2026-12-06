@@ -11,7 +11,8 @@ const switchPlayer = (id) => {
     const prevPlayer = win77.game.player;
     console.log("playerById", playerById, win77.game.player);
 
-    if (id === prevPlayer.id) {
+    if (win77.game.over || !playerById || playerById.finished || id === prevPlayer.id ||
+        ["active", "settling", "reward"].includes(win77.game.event.rave?.status)) {
         return;
     }
 

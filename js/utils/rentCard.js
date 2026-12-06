@@ -6,7 +6,7 @@ import {initInventory} from "../hud/inventory.hud.js";
 
 const rentCard = (cardData, isForFree = false) => {
     const catalog = win77.game.catalog[cardData.type];
-    if (isSetHasId(catalog, cardData.id) && cardData.costObj.rentAvailable) {
+    if (cardData.type !== "sound" && isSetHasId(catalog, cardData.id) && cardData.costObj.rentAvailable) {
         if (!isForFree) {
             win77.getCostFromPlayer(cardData.costObj.rent);
             updBalanceNode();

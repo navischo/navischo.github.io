@@ -7,7 +7,7 @@ import { updHand } from "../cards/dom.cards.js";
 import { initScore, updScore } from "../hud/score.hud.js";
 import { initCatalog } from "../catalog/dom.catalog.js";
 import { openPopup } from "../popup/dom.popup.jquery.js";
-import { finishRoundForPlayer } from "../utils/finishRoundForPlayer.js";
+import { finishRoundForPlayer, startPlayerTurn } from "../utils/finishRoundForPlayer.js";
 import { callInvader, updNokiaLobby } from "./callFriend.js";
 import { addOptionalNextBtn } from "./addOptionalNextBtn.js";
 import { goToCards } from "../utils/goToCards.js";
@@ -95,6 +95,8 @@ const stopTiming = () => {
     document.querySelector(".timing")?.remove();
 };
 
+win77.router.stopTiming = stopTiming;
+
 win77.router.stopEventTiming = () => {
     if (win77.router.currentPipe?.stepId === "easy-event") {
         stopTiming();
@@ -141,7 +143,24 @@ const setTiming = (pipeObj) => {
 
 win77.router.nextStep = () => {
     const current = win77.router.currentPipe;
-    if (current.stepId === "easy-event" && win77.game.event.rave?.status === "active") {
+    const rave = win77.game.event.rave;
+    if (!current || win77.game.over || win77.game.player.finished ||
+        rave?.status === "settling" || rave?.status === "reward") return;
+
+    if (current.stepId === "easy-lineup" && rave?.guestPhase === false) {
+        if (rave.status === "active" && current.conditionNext()) {
+            stopTiming();
+            win77.router.nextPageIndex = 3;
+            win77.reloadTheday(rave);
+            return;
+        }
+        if (rave.status === "complete" && win77.router.nextPageIndex === 3) {
+            current.disableNext = false;
+            win77.router.changePage(setTiming);
+            return;
+        }
+    }
+    if (current.stepId === "easy-event" && rave?.status === "active") {
         win77.reloadTheday();
         return;
     }
@@ -224,7 +243,13 @@ const initNextBtn = () => {
         }
     }
 
+    win77.router.advanceToPreparation = () => {
+        win77.router.nextPageIndex = 0;
+        win77.router.currentPipe.disableNext = false;
+        win77.router.changePage(setTiming);
+    };
     win77.router.nextBtn.addEventListener("click", win77.router.nextStep);
+    startPlayerTurn();
 }
 
 const hideArrows = () => body.classList.add("hide-arrows");

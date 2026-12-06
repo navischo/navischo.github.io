@@ -1,45 +1,41 @@
-import {getRandomInt, moveCardById} from "./getCardById.js";
-import {win77} from "../dne-cli.js";
-import {initInventory} from "../hud/inventory.hud.js";
+import { HAND_LIMIT } from "../cards/playerDeck.js";
+import { win77 } from "../dne-cli.js";
 
-const selectRandomCardToSave = () => {
-    if (win77.game.table.size > 0 && win77.selectCardToSave) {
-        console.log("Random choose card to save");
-        const randomCard = Array.from(win77.game.table)[getRandomInt(win77.game.table.size)];
-        moveCardById(randomCard.id, win77.game.table, win77.game.player.sound);
-        Array.from(win77.game.table).forEach((cardOnTable) => {
-            moveCardById(cardOnTable.id, win77.game.table, win77.game.catalog.sound);
-        });
-        initInventory();
-        document.querySelector("#table").innerHTML = "";
-        win77.selectCardToSave = false;
+const collectSoundReward = () => {
+    const { player, table, jackpot, event } = win77.game;
+    const openCards = new Set();
+    const closedCards = new Set();
+    const collect = (source, destination) => {
+        for (const card of source ?? []) {
+            source.delete(card);
+            card.ownerId = player.id;
+            destination.add(card);
+        }
+    };
+    collect(table, openCards);
+    collect(event.trends, openCards);
+    collect(jackpot, openCards);
+    for (const participant of [player, ...win77.lobby]) {
+        collect(participant.stakes, closedCards);
     }
-}
+    const respawnPlayerId = event.respawnPlayerId;
+    delete event.respawnPlayerId;
+    return { owner: player, openCards, closedCards, respawnPlayerId, exchanged: 0 };
+};
 
-const selectCardToSave = () => {
-    const table = document.querySelector("#table");
-    const cardsOnTable = table.querySelectorAll("[id*='dne-card-']");
-    console.log("Cards from table", cardsOnTable);
-    cardsOnTable.forEach((cardNode) => {
-        const btn = cardNode.querySelector(".js-card-controls > button");
-        btn.addEventListener("click", (e) => {
-            console.log("You are choose card to save");
-            const cardId = cardNode.id.replace("dne-card-", "");
-            moveCardById(cardId, win77.game.table, win77.game.player.sound);
-            initInventory();
-            // cardNode.classList.add("--hide");
-            // todo flying away animation
-            setTimeout(() => cardNode.remove(), 500);
-            cardsOnTable.forEach((unselectedCardNode) => {
-                const cardId = unselectedCardNode.id.replace("dne-card-", "");
-                moveCardById(cardId, win77.game.table, win77.game.catalog.sound);
-                cardNode.classList.add("--hide");
-                // todo flying away animation
-                setTimeout(() => unselectedCardNode.remove(), 500);
-            });
-            console.log("Saved card is", cardId);
-        });
-    });
-}
+const bangerChoices = reward => reward.owner.hand.size < HAND_LIMIT
+    ? [...reward.openCards].filter(card => !card.wasBanger)
+    : [];
 
-export { selectCardToSave, selectRandomCardToSave };
+const settleOpenSound = (reward, selected) => {
+    const { openCards, owner } = reward;
+    if (selected && bangerChoices(reward).includes(selected) &&
+        win77.moveSoundToPlayer(selected.id, openCards, owner, "hand")) {
+        selected.wasBanger = true;
+    }
+    for (const card of openCards) {
+        win77.moveSoundToPlayer(card.id, openCards, owner, "discard");
+    }
+};
+
+export { collectSoundReward, bangerChoices, settleOpenSound };

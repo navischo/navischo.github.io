@@ -6,6 +6,7 @@ const markup = `
 <div class="js-balance">
     <a class="js-skill-points-balance units-skill" data-advice-id="souls">3</a>
     <a class="js-bankroll-balance units-bankroll" data-advice-id="bankroll">12000</a>
+    <span class="units-deck" title="Cards in deck">🃏 <span class="js-deck-balance"></span></span>
     <a class="js-energy-balance units-energy fw-d-none" data-advice-id="energy">7</a>
  </div>
 <div class="controls">
@@ -29,9 +30,7 @@ const createBalanceNode = () => {
 }
 
 const updBalanceNode = () => {
-    body.querySelector(".js-skill-points-balance").textContent = win77.game.player.balance.skillPoints;
-    body.querySelector(".js-energy-balance").textContent = win77.game.player.balance.energy;
-    body.querySelector(".js-bankroll-balance").textContent = win77.game.player.balance.bankroll;
+    win77.updBalanceHUD();
 
     showEnergy();
 }

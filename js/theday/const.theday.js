@@ -449,7 +449,7 @@ const getScene = () => {
 const useSmithsCards = () => {
     const event = win77.game.event;
     const rave = event.rave;
-    if (!rave || rave.status !== "active" || rave.interval !== null) {
+    if (!rave || rave.guestPhase === false || rave.status !== "active" || rave.interval !== null) {
         return;
     }
     const scene = getScene();

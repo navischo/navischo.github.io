@@ -10,6 +10,7 @@ import { isSetHasId } from "../utils/isSetHasId.js";
 import { PAGE_NAMES } from "../router/router.module.js";
 // import { openWithTimer } from "../hud/tab.hud.js";
 import { setExecutive } from "../hud/table.hud.js";
+import { finishIfOutOfSound } from "../theday/finishParticipation.js";
 import { CARD_TYPES } from "./const.cards.js";
 import { dialog } from "../hud/dialog.hud.js";
 import { openPopup } from "../popup/dom.popup.jquery.js";
@@ -22,6 +23,12 @@ import { rentCard } from "../utils/rentCard.js";
 import { PLATFORMS } from "../router/const.router.js";
 import { calculateLineup, recordSoundRoll, updateGenreHighlights } from "../utils/matchGenreBonus.js";
 
+
+const canPlaySound = () => {
+    const { game } = win77;
+    return !game.over && !game.player.finished && !game.player.buyOffer &&
+        (!game.event.rave || game.event.rave.status === "complete");
+};
 
 const initHandlers = (cardData, controls) => {
     const catalog = win77.game.catalog[cardData.type];
@@ -76,8 +83,9 @@ const initHandlers = (cardData, controls) => {
             win77.updBalanceHUD();
         }
 
-        if (isSetHasId(win77.game.player.sound, cardData.id) && body.dataset.hash === "play") {
-            if (win77.router.currentPipe.stepId === "easy-prepare") {
+        if (win77.game.player.sound.has(cardData) && body.dataset.hash === "play") {
+            if (!canPlaySound()) return;
+            if (win77.router.currentPipe?.stepId === "easy-prepare") {
                 win77.router.matchmaking ? win77.router.nextStep() : "";
             }
             const id = cardData.id;
@@ -85,34 +93,27 @@ const initHandlers = (cardData, controls) => {
             const bonus = bonusString === "d6" ? getRandomInt(6) : +bonusString;
             if (bonusString === "d6") recordSoundRoll(cardData, bonus);
             getEnergyForExtraSound(); // experiment // попробуй добавить сюда сканер жанров в лайнапе и плюсануть бонус за метчи в основной счёт
-            moveCardById(id, win77.game.player.sound, win77.game.table);
+            const invasion = win77.game.invasion;
+            const table = invasion?.invader === win77.game.player.id ? invasion.table : win77.game.table;
+            moveCardById(id, win77.game.player.sound, table);
+            win77.checkDeckAfterAction();
             updTable();
 
             win77.pokeButton.dia.updScore(bonus);
 
             initInventory();
+            if (finishIfOutOfSound(win77.game.player, true)) return;
 
             if (win77.game.totalScore > win77.game.versusScore) {
                 dialog.init(dialog.DIALOG_ID.start);
             }
         }
 
-        if (isSetHasId(win77.game.table, cardData.id) && win77.selectCardToSave) {
-            console.log("You are choose card to save");
-            moveCardById(cardData.id, win77.game.table, win77.game.player.sound);
-            Array.from(win77.game.table).forEach((cardOnTable) => {
-                moveCardById(cardOnTable.id, win77.game.table, win77.game.catalog.sound);
-            });
-            initInventory();
-            document.querySelector("#table").innerHTML = "";
-            win77.selectCardToSave = false;
-            document.querySelector("body").classList.remove("js-return-sound-phase");
-        }
     };
 
     const buyButtonHandler = () => {
         const catalog = win77.game.catalog[cardData.type];
-        // console.log("win get cost", cardData.cost, cardData);
+        if (cardData.type === CARD_TYPES.sound) return;
         // console.log("isSetHasId(catalog, cardData.id)", isSetHasId(catalog, cardData.id));
         if (isSetHasId(catalog, cardData.id)) {
             win77.getCostFromPlayer(cardData.costObj.buy);
@@ -131,10 +132,15 @@ const initHandlers = (cardData, controls) => {
     const sellButtonHandler = (e) => {
         const catalog = win77.game.catalog[cardData.type];
         const playerCatalog = win77.game.player[cardData.type];
-        if (isSetHasId(playerCatalog, cardData.id) && cardData.costObj.sellAvailable) {
+        if (playerCatalog.has(cardData) && cardData.costObj.sellAvailable) {
             win77.giveIncomeToPlayer(cardData.costObj.buy);
             updBalanceNode();
-            moveCardById(cardData.id, playerCatalog, catalog);
+            if (cardData.type === CARD_TYPES.sound) {
+                win77.moveSoundToPlayer(cardData.id, playerCatalog, win77.game.player, "discard");
+                win77.checkDeckAfterAction();
+            } else {
+                moveCardById(cardData.id, playerCatalog, catalog);
+            }
             initInventory();
 
             logIncome(cardData.costObj.buy, e);
@@ -184,13 +190,9 @@ const addCardControls = (newCard, cardData) => {
         createNode(controls.parent, "button", COMMANDS.talk, COMMANDS.talk);
     }
     if (cardData.type === "sound") {
-        if (isSetHasId(win77.game.player.sound, cardData.id)) {
+        if (win77.game.player.sound.has(cardData)) {
             cardData.costObj.sellAvailable ? createNode(controls.parent, "button", COMMANDS.sell, COMMANDS.sell) : "";
             console.log(`Sell button for sound created`, body.dataset.hash === "play");
-        }
-        if (isSetHasId(win77.game.catalog.sound, cardData.id)) {
-            createNode(controls.parent, "button", COMMANDS.buy, COMMANDS.buy);
-            cardData.costObj.rentAvailable ? createNode(controls.parent, "button", COMMANDS.rent, COMMANDS.rent) : "";
         }
     }
     controls.btns = controls.parent.querySelectorAll("button");
@@ -258,11 +260,24 @@ const updHand = () => {
     initOneMoreBtn();
     cardsInYourHand.forEach(card => {
         const plusBtn = card.querySelector("button");
-        plusBtn.addEventListener("click", (e) => {
-            if (win77.router.currentPipe.stepId === "easy-prepare") {
+        if (canPlaySound() && !win77.game.table.size && !win77.game.invasion &&
+            (!win77.router.currentPipe || win77.router.currentPipe.stepId === "easy-prepare")) {
+            const stake = document.createElement("button");
+            stake.type = "button";
+            stake.className = "js-stake-sound";
+            stake.textContent = "Stake";
+            plusBtn.after(stake);
+            stake.addEventListener("click", () => {
+                if (!canPlaySound() || win77.game.table.size || win77.game.invasion) return;
+                if (win77.stakeSound(card.id.substring(9))) updHand();
+            });
+        }
+        plusBtn.addEventListener("click", () => {
+            if (!canPlaySound()) return;
+            if (win77.router.currentPipe?.stepId === "easy-prepare") {
                 win77.router.matchmaking ? win77.router.nextStep() : "";
             }
-            if (win77.router.matchmaking && win77.router.currentPipe.stepId !== "easy-lineup") {
+            if (win77.router.matchmaking && win77.router.currentPipe?.stepId !== "easy-lineup") {
                 return;
             }
 
@@ -286,6 +301,7 @@ const updHand = () => {
                 moveCardById(id, win77.game.player.hand, win77.game.table);
             }
 
+            win77.checkDeckAfterAction();
             updTable();
 
             win77.pokeButton.dia.updScore(bonus);
@@ -293,6 +309,7 @@ const updHand = () => {
             hand.querySelector(`#dne-card-${id}`).remove();
 
             initOneMoreBtn();
+            if (finishIfOutOfSound(win77.game.player, true)) return;
 
             if (!win77.game.invasion && win77.game.totalScore <= win77.game.versusScore && win77.game.player.hand.size === 0) {
                 if (win77.router.matchmaking) {
@@ -317,8 +334,6 @@ const updHand = () => {
         });
     });
 }
-
-win77.putCardAtPlayersHand(5);
 
 // preparePlayPage();
 win77.pokeButton.dia.goToPage("hud");

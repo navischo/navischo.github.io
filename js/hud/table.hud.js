@@ -1,5 +1,4 @@
 import { win77 } from "../dne-cli.js";
-import { moveCardById } from "../utils/getCardById.js";
 
 const initTable = () => {
     win77.setTable();
@@ -31,13 +30,42 @@ const updExecutive = () => {
     }
 }
 
-const clearTable = () => {
+const clearTable = ({failed = false} = {}) => {
     const parent = document.querySelector(".table");
     const table = parent.querySelector("#table");
     table.innerHTML = ``;
-    win77.game.table.forEach((card) => {
-        moveCardById(card.id, win77.game.table, win77.game.catalog.sound);
-    });
+    if (failed) {
+        for (const card of win77.game.table) {
+            win77.game.table.delete(card);
+            card.ownerId = null;
+            win77.game.jackpot.add(card);
+        }
+    } else {
+        win77.discardLineup();
+    }
+    if (win77.game.invasion) {
+        win77.discardLineup(win77.game.invasion.table);
+        parent.querySelector("#table-invader")?.replaceChildren();
+    }
+    parent.querySelectorAll(".js-monster-table").forEach(node => node.remove());
+    for (const monster of win77.game.monsters) {
+        win77.game.monsterSound.push(...monster.hand);
+        monster.hand.clear();
+    }
+    win77.game.monsters = [];
+    if (failed) {
+        win77.game.alliance = false;
+        delete win77.game.event.respawnPlayerId;
+        win77.budgetAccepted = false;
+        document.querySelector("#savior-score")?.remove();
+        document.body.classList.remove("ready-to-start");
+        return;
+    }
+    for (const player of [win77.game.player, ...win77.lobby]) {
+        player.stakes.forEach(card => win77.moveSoundToPlayer(card.id, player.stakes, player, "hand") ||
+            win77.moveSoundToPlayer(card.id, player.stakes, player, "deck"));
+        win77.checkDeckAfterAction(player);
+    }
 }
 
 export { setExecutive, updExecutive, clearTable };

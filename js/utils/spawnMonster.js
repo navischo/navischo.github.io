@@ -59,15 +59,7 @@ const drawMonsterSound = (newMonster, tableNode) => {
     });
 }
 
-const selectMonsterSound = (num) => {
-    const selectedSound = [];
-    const allSound = Array.from(win77.game.catalog.sound);
-    for (let i = 0; i < num; i++) {
-        selectedSound.push(allSound[getRandomInt(allSound.length)]);
-    }
-    console.log(selectedSound, win77.game.monsters);
-    return selectedSound;
-}
+const selectMonsterSound = num => new Set(win77.game.monsterSound.splice(0, num));
 
 const acceptMonster = (newMonster) => {
     const newMonsterObj = {

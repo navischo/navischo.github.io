@@ -1,9 +1,11 @@
-const openPopup = (id) => {
+const openPopup = (id, callbacks) => {
     $.magnificPopup.open({
         items: {
             src: `${id}`,
         },
-        type: 'inline'
+        type: 'inline',
+        callbacks,
+        callbacks
     });
 }
 

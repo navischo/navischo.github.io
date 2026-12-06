@@ -2,16 +2,21 @@ import { initScore, updScore } from "../hud/score.hud.js";
 import { initInventory } from "../hud/inventory.hud.js";
 import { win77 } from "../dne-cli.js";
 import { updTable, updHand } from "../cards/dom.cards.js";
-import {moveCardBackAfterRent, moveCardById} from "../utils/getCardById.js";
+import { moveCardBackAfterRent } from "../utils/getCardById.js";
 import { matchEventIncome, matchLootBonus, matchCrewBonus } from "./const.theday.js";
 import { drawCheck } from "./check.theday.js";
-import { parseTopsString, topsString } from "./endgame.theday.js";
+import { collectSoundReward } from "../utils/selectCardToSave.js";
+import { drawCardsReward } from "../utils/giveCardsReward.js";
 import { isSetHasId } from "../utils/isSetHasId.js";
 import { matchGenreBonus } from "../utils/matchGenreBonus.js";
 import { giveIncomeTo } from "../utils/giveIncomeTo.js";
 import { updExecutive } from "../hud/table.hud.js";
-import { selectCardToSave } from "../utils/selectCardToSave.js";
 import { canFinishRave } from "./rave.theday.js";
+
+const giveRaveSouls = (player, count) => {
+    const amount = Math.max(0, Math.min(count, 9 - player.balance.skillPoints));
+    win77.giveSkillPointsTo(player.id, amount);
+};
 
 const reloadTheday = (rave = win77.game.event.rave) => {
     if (!canFinishRave(win77.game.event, rave)) {
@@ -53,7 +58,6 @@ const reloadTheday = (rave = win77.game.event.rave) => {
 
     document.querySelector("body").classList.remove("background-single");
 
-    document.querySelector("body").classList.add("js-return-sound-phase");
     document.querySelectorAll(".js-monster-table").forEach((monsterTable) => {
         monsterTable.remove();
     });
@@ -70,26 +74,32 @@ const reloadTheday = (rave = win77.game.event.rave) => {
     if (win77.game.alliance) {
         const saviorReward = Math.round(win77.game.event.result.income / 100 * win77.game.alliance.reward);
         win77.giveIncomeToPlayer(win77.game.event.result.income - saviorReward);
-        win77.giveSkillPointsToPlayer(1);
+        giveRaveSouls(win77.game.player, 1);
         giveIncomeTo(win77.game.alliance.savior, saviorReward);
-        win77.giveSkillPointsTo(win77.game.alliance.savior, 1);
+        giveRaveSouls(win77.findPlayerObj(win77.game.alliance.savior), 1);
         win77.game.alliance = false;
         document.querySelector("#savior-score").remove();
         document.querySelector(".js-phone").classList.remove("fw-d-none-i");
         updExecutive();
     } else {
         win77.giveIncomeToPlayer(win77.game.event.result.income);
-        win77.giveSkillPointsToPlayer(2);
+        giveRaveSouls(win77.game.player, 2);
     }
 
+    const monsterCards = new Set();
     if (win77.game.monsters.length) {
         let soulsCount = 0;
         let soundCount = 0;
         win77.game.monsters.forEach((monsterObj) => {
             win77.giveHeatTo(win77.game.player.id, monsterObj.card.level / 10);
-            win77.giveSkillPointsToPlayer(monsterObj.card.souls);
+            giveRaveSouls(win77.game.player, monsterObj.card.souls);
             soulsCount = soulsCount + monsterObj.card.souls;
-            soundCount = soundCount + monsterObj.card.treasures;
+            for (const card of monsterObj.hand) {
+                monsterObj.hand.delete(card);
+                card.ownerId = win77.game.player.id;
+                monsterCards.add(card);
+                soundCount++;
+            }
             console.log(`${win77.game.player} achieve level of heat ${win77.game.player.heat}`);
         });
         win77.game.monsters = [];
@@ -97,14 +107,9 @@ const reloadTheday = (rave = win77.game.event.rave) => {
     }
 
     win77.giveEnergyPointsToPlayer(1);
-    console.log("!win77.game.final", win77.game.final, win77.game.player.balance.skillPoints, win77.game.player.balance.skillPoints === 4);
-    if (win77.game.final === false) { // win77.game.player.balance.skillPoints % 10
-        win77.matchGameResult();
-        drawCheck(win77.game.event.result, "#dne-page-up");
-    } else {
-        drawCheck(parseTopsString(localStorage.getItem("tops")), "#dne-page-up");
-    }
-
+    rave.reward = collectSoundReward();
+    rave.reward.monsterCards = monsterCards;
+    const result = {...win77.game.event.result};
     initScore();
     updScore();
     // win77.pokeButton.dia.clearSmithsSet();
@@ -124,27 +129,19 @@ const reloadTheday = (rave = win77.game.event.rave) => {
 
     // win77.playlist.upTrack();
 
-    win77.selectCardToSave = true;
-    // selectCardToSave();
-    // win77.game.table.forEach((card) => {
-        // moveCardById(card.id, win77.game.table, win77.game.player.sound);
-    // });
-
     win77.updBalanceHUD();
-
     initInventory();
     updTable();
-    // win77.putCardAtPlayersHand(5 - win77.game.player.hand.size);
-    win77.giveCardsTo(win77.game.player.id, win77.game.options.cardsAfterTurn); // only 2-5 cards after turn
     updHand();
 
     document.querySelector(".js-toggle-catalog-controls").classList.remove("fw-d-none-i");
 
-    win77.finishDay(win77.game.event.result.income);
+    win77.finishDay(result.income);
     win77.setCurrentDay();
     win77.resetSetting?.();
     win77.getAchievement("fortune");
     rave.status = "reward";
+    drawCheck(result, "body", {onClose: () => drawCardsReward(rave)});
     return true;
 }
 

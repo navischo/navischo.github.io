@@ -34,9 +34,7 @@ const readyToStart = () => {
         dialog.init(dialog.DIALOG_ID.start);
         openPopup("#dialog-popup");
         document.querySelector("#rts-btn")
-            .addEventListener("click", () => {
-                openPopup("#dialog-popup");
-            });
+            .onclick = () => openPopup("#dialog-popup");
     }
 };
 

@@ -1,3 +1,4 @@
+import { canBuySound, openSoundBuy } from "./soundBuy.hud.js";
 import { win77 } from "../dne-cli.js";
 import { updHand } from "../cards/dom.cards.js";
 import { closePopup } from "../popup/dom.popup.jquery.js";
@@ -6,9 +7,19 @@ import { getMatchMakingOptionsMarkup, getEventParamsMarkup } from "../router/ini
 import { updBalanceNode } from "./balance.hud.js";
 import { callFriend, toggleNokiaBtn } from "../router/callFriend.js";
 import { finishRoundForPlayer } from "../utils/finishRoundForPlayer.js";
+import { initScore, updScore } from "./score.hud.js";
 import { clearTable } from "./table.hud.js";
 import { addOptionalNextBtn, swap } from "../router/addOptionalNextBtn.js";
 import { safeRemove } from "../utils/safeRemove.js";
+
+const abandonLineup = () => {
+    clearTable({failed: true});
+    initScore();
+    updScore();
+    closePopup();
+    if (win77.router.matchmaking) win77.router.advanceToPreparation();
+    else finishRoundForPlayer();
+};
 
 const DIALOG_ID = {
     start: 0,
@@ -42,7 +53,9 @@ Ready to start event?
                     console.log("Lets Rave");
                     win77.swiper.slideTo(2, 0);
                     const budgetInput = document.querySelector("#event-budget");
-                    const eventBudget = budgetInput.value !== "" && budgetInput.value > 0 ? budgetInput.value : 5000;
+                    const withGuests = win77.game.options.enableGuestPhase;
+                    const eventBudget = withGuests ? (Number(budgetInput?.value) || 5000) : 0;
+                    if (eventBudget < 0) return;
                     if (win77.game.alliance) {
                         if (win77.game.player.id !== win77.game.alliance.host) {
                             win77.switchPlayer(win77.game.alliance.host);
@@ -52,11 +65,12 @@ Ready to start event?
                         win77.game.player.balance.bankroll = win77.game.player.balance.bankroll - eventBudget;
                         updBalanceNode();
                         document.querySelector("body").classList.remove("ready-to-start");
-                        setupTheday(eventBudget);
                         win77.budgetAccepted = true;
+                        setupTheday(eventBudget);
                         safeRemove("#invade");
                         safeRemove("#switch");
-                        win77.router.matchmaking ? win77.router.nextStep() : "";
+                        if (win77.router.matchmaking) win77.router.nextStep();
+                        else if (!win77.game.event.rave.guestPhase) win77.reloadTheday();
                         return true;
                     } else {
                         console.log("..but your bankroll is not enouch to start event");
@@ -73,36 +87,13 @@ Ready to start event?
         ]
     },
     {
-        question: `<p>Seems you dont have enouch sound. Wanna buy 3 more<br>for soul?</p>`,
-        answersId: {
-            giveUp: 0,
-            oneMore: 1
-        },
+        question: "<p>Your hand is empty.</p>",
         answers: [
             {
                 text: "Give up",
-                action: (e) => {
-                    console.log("Give up");
-                    location.reload();
-                }
+                action: abandonLineup
             },
-            {
-                text: "3 more",
-                action: (e) => {
-                    console.log("One more");
-                    if (win77.game.player.balance.skillPoints >= 1) {
-                        win77.getSkillPointsFromPlayer(1);
-                        for (let i = 0; i < 3; i++) {
-                            if (win77.game.player.hand.size < 5) {
-                                win77.putCardAtPlayersHand(1);
-                            }
-                        }
-                        updHand();
-                    }
-                    win77.updBalanceHUD();
-                    closePopup();
-                }
-            }
+            {text: "Close", action: closePopup}
         ]
     },
     {
@@ -140,13 +131,7 @@ Ready to start event?
         answers: [
             {
                 text: "Give up",
-                action: (e) => {
-                    console.log("Give up");
-                    win77.game.player.score = 0;
-                    clearTable();
-                    closePopup();
-                    finishRoundForPlayer();
-                }
+                action: abandonLineup
             },
             {
                 text: "Call friend",
@@ -237,8 +222,13 @@ const initDialogPopup = (index = 0, callback) => {
     const newNode = document.createElement("div");
     newNode.classList.add("win77-dialog");
     parent.innerHTML = '';
-    newNode.innerHTML = dialogPopupMarkup(DIALOG_QUESTIONS[index].question, DIALOG_QUESTIONS[index].answers);
-    initAnswersActions(DIALOG_QUESTIONS[index].answers, newNode);
+    const {question, answers} = DIALOG_QUESTIONS[index];
+    newNode.innerHTML = index === DIALOG_ID.start && !win77.game.options.enableGuestPhase
+        ? dialogPopupMarkup("<p>Resolve the rave?</p>", [{...answers[0], text: "Resolve"}, answers[1]])
+        : dialogPopupMarkup(question, answers);
+    const guestPhase = newNode.querySelector("#enable-guest-phase");
+    if (guestPhase) guestPhase.checked = win77.game.options.enableGuestPhase;
+    initAnswersActions(answers, newNode);
     parent.appendChild(newNode);
     if (callback) {
         callback();

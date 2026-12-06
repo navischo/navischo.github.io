@@ -65,11 +65,10 @@ const PLATFORMS = {
 
 const DEFAULT_OPTIONS = {
     platform: PLATFORMS.screen,
-    roundLimit: 7,
+    enableGuestPhase: false,
     maxTime: null,
     startBankroll: 16000,
-    startSouls: 0,
-    cardsAfterTurn: 2
+    startSouls: 0
 }
 
 export { PAGE_NAMES, PIPELINES, PLATFORMS, DEFAULT_OPTIONS };

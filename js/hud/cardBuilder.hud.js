@@ -1,3 +1,4 @@
+import { createSoundInstance } from "../cards/playerDeck.js";
 import { DNELootCard } from "../cards/interface.cards.js";
 import { isSetHasId } from "../utils/isSetHasId.js";
 import { updBalanceNode } from "./balance.hud.js";
@@ -102,7 +103,9 @@ const buildCard = (builderData) => {
         win77.game.catalog._custom.add(cardData);
         // moveCardById(cardData.id, allCards, win77.game.player[cardData.type]);
         localStorage.setItem(`custom-${cardData.id}`, JSON.stringify(cardData));
-        win77.game.player.sound.add(cardData);
+        const player = win77.game.player;
+        const id = player.deckId === "D" ? cardData.id : cardData.id + "-" + player.deckId;
+        player.sound.add(createSoundInstance(cardData, player.id, id));
         initInventory();
     } else {
         console.log(!isSetHasId(allCards, cardData.id), `Item with ${cardData.id} already exist`);

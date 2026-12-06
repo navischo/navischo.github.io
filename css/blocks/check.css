@@ -1,3 +1,22 @@
+.check-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: #0c1010;
+    cursor: pointer;
+}
+
+.check-screen--final .check-clone {
+    font-size: clamp(20px, 6vw, 80px);
+    gap: 24px;
+    overflow-wrap: anywhere;
+}
+
+.check-screen--final .check-clone__points {
+    text-align: right;
+    overflow-wrap: normal;
+}
+
 .check-screen p {
     margin: 0;
 }

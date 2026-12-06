@@ -1,3 +1,4 @@
+import { finishIfOutOfSound } from "../theday/finishParticipation.js";
 import { win77 } from "../dne-cli.js";
 import { initNokiaPopup } from "../hud/nokia.hud.js";
 import { closePopup, openPopup } from "../popup/dom.popup.jquery.js";
@@ -63,7 +64,7 @@ const getFriendItem = (name) => {
 const updNokiaLobby = () => {
     const nokiaContainer = document.querySelector("#nokia-popup");
     const potentialSaviors = [];
-    Array.from(win77.lobby).forEach((player) => {
+    Array.from(win77.lobby).filter(player => !player.finished).forEach((player) => {
         if (win77.game.invasion) {
             if (win77.game.invasion.host !== player.id && win77.game.invasion.invader !== player.id) {
                 potentialSaviors.push(getFriendItem(player.id));
@@ -132,6 +133,7 @@ const pass = () => {
         } else {
             win77.getSkillPointsFrom(win77.game.invasion.host, 2);
         }
+        win77.game.event.respawnPlayerId = win77.game.invasion.host;
         console.log("You invade the event");
     }
 
@@ -151,12 +153,13 @@ const pass = () => {
 
     updTable();
     updScore();
+    if (finishIfOutOfSound(win77.game.player, true)) return;
     const nokiaContainer = document.querySelector("#nokia-popup");
     nokiaContainer.classList.remove("--red");
     nokiaContainer.innerHTML = "";
     initNokiaPopup({
         title: "Pokewall",
-        items: Array.from(win77.lobby).map((player) => getFriendItem(player.id))
+        items: Array.from(win77.lobby).filter(player => !player.finished).map((player) => getFriendItem(player.id))
     });
 }
 
@@ -203,7 +206,7 @@ const callInvader = () => {
     console.log("Invaders list in your phone");
     const nokiaContainer = document.querySelector("#nokia-popup");
     const potentialInvaders = [];
-    Array.from(win77.lobby).forEach((player) => {
+    Array.from(win77.lobby).filter(player => !player.finished).forEach((player) => {
         if (win77.game.alliance) {
             if (win77.game.alliance.host !== player.id && win77.game.alliance.savior !== player.id) {
                 potentialInvaders.push(getInvaderItem(player.id));

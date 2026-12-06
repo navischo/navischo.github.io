@@ -2,6 +2,7 @@ import { win77 } from "../dne-cli.js";
 import { drawCard, updHand } from "../cards/dom.cards.js";
 import { getCardElement } from "../cards/template.cards.js";
 import { getRandomInt } from "../utils/getCardById.js";
+import { DECK_IDS } from "../cards/playerDeck.js";
 import { initPlayer } from "../cards/structure.cards.js";
 import { updScore } from "../hud/score.hud.js";
 import { updBalanceNode } from "../hud/balance.hud.js";
@@ -12,7 +13,7 @@ import { openPopup } from "../popup/dom.popup.jquery.js";
 import { initNextBtn } from "./router.module.js";
 import { lightWalkingPlayer } from "../utils/finishRoundForPlayer.js";
 import { switchPlayer } from "./switchPlayer.js";
-import { PLATFORMS, DEFAULT_OPTIONS } from "./const.router.js";
+import { PLATFORMS } from "./const.router.js";
 import { initBonusInput } from "./initBonusInput.js";
 
 class DNEPlayer {
@@ -44,26 +45,22 @@ const initDNEPlayersSet = () => {
 win77.players = initDNEPlayersSet();
 
 const invitePlayer = (id) => {
-    const playerById = Array.from(win77.players).find((DNEPlayer) => DNEPlayer.id === id);
-    console.log("playerById", playerById);
-    if (playerById) {
-        const playerObj = initPlayer(playerById.id);
-        win77.lobby.add(playerObj);
-        win77.router.playersQueue.push(playerObj.id);
-        console.log("playerObj", playerObj, win77.lobby, win77.router.playersQueue);
-        const mateCell = document.querySelector(".js-squad-mate:not(.--active)");
-        if (mateCell) {
-            mateCell.dataset.playerId = id;
-            mateCell.innerHTML = ``;
-            mateCell.innerHTML = getPlayerMarkup();
-            updPlayer(id);
-            mateCell.classList.add("--active");
-        } else {
-            console.log("All mate slots are full");
-        }
-    } else {
-        console.log(`Player with id ${id} does not exits`);
+    if (win77.findPlayerObj(id)) return false;
+    if (win77.lobby.size + 1 >= DECK_IDS.length) {
+        window.alert("Local play supports three players and one sound deck per player.");
+        return false;
     }
+    const mateCell = document.querySelector(".js-squad-mate:not(.--active)");
+    if (!mateCell || ![...win77.players].some(player => player.id === id)) return false;
+    const player = initPlayer(id);
+    if (!player) return false;
+    win77.lobby.add(player);
+    win77.router.playersQueue.push(player.id);
+    mateCell.dataset.playerId = id;
+    mateCell.innerHTML = getPlayerMarkup();
+    updPlayer(id);
+    mateCell.classList.add("--active");
+    return true;
 }
 
 win77.invite = invitePlayer;
@@ -159,24 +156,11 @@ const getMatchMakingOptionsMarkup = () => `
     </fieldset>
     
     <fieldset class="field --dialog">
-        <label class="glow text" for="win-condition">Win conditions</label>
-        <select id="win-condition">
-            <option value="highest-bankroll" selected>Highest bankroll</option>
-        </select>
-    </fieldset>
-    
-    <fieldset class="field --dialog">
-        <label class="glow text" for="fin-condition">Fin conditions</label>
-        <select id="fin-condition">
-            <option value="round-limit" selected>Reach round limit</option>
-        </select>
+        <label class="glow text">
+            <input id="enable-guest-phase" type="checkbox"> Meet guests at the rave
+        </label>
     </fieldset>
 
-    <fieldset class="field --dialog">
-        <label class="glow text" for="round-limit">Round limit</label>
-        <input id="round-limit" type="number" placeholder="7">
-    </fieldset>
-    
     <fieldset class="field --dialog">
         <label class="glow text" for="max-time-per-round">Max time per round(sec)</label>
         <input id="max-time-per-round" type="number" placeholder="unlimited">
@@ -192,10 +176,6 @@ const getMatchMakingOptionsMarkup = () => `
         <input id="start-souls" type="number" placeholder="0">
     </fieldset>
     
-    <fieldset class="field --dialog">
-        <label class="glow text" for="cards-after-turn">Give cards after turn</label>
-        <input id="cards-after-turn" type="number" placeholder="2" min="0" max="5">
-    </fieldset>
 `;
 
 const getEventParamsMarkup = () => `
@@ -231,9 +211,6 @@ const startMatch = () => {
     toggleSearch();
     // setTiming(win77.router.pipeline[0]);
     initNextBtn();
-    win77.lobby.forEach((player) => {
-        win77.giveCardsTo(player.id, 5);
-    });
     initInventory();
 }
 
@@ -279,19 +256,16 @@ const initMatchMaking = () => {
 
         const setOptions = () => {
             const platformSelect = document.querySelector("#platform");
-            const roundLimitInput = document.querySelector("#round-limit");
+            const guestPhaseInput = document.querySelector("#enable-guest-phase");
             const maxTimeInput = document.querySelector("#max-time-per-round");
             const startBankrollInput = document.querySelector("#start-bankroll");
             const startSoulsInput = document.querySelector("#start-souls");
-            const cardsAfterTurnInput = document.querySelector("#cards-after-turn");
-            const options = DEFAULT_OPTIONS;
-            if (platformSelect && roundLimitInput && maxTimeInput && startBankrollInput && startSoulsInput && cardsAfterTurnInput) {
+            const options = {...win77.game.options};
+            if (guestPhaseInput) options.enableGuestPhase = guestPhaseInput.checked;
+            if (platformSelect && maxTimeInput && startBankrollInput && startSoulsInput) {
                 console.log("platformSelect", platformSelect.value);
                 if (platformSelect.value !== PLATFORMS.screen) {
                     options.platform = platformSelect.value;
-                }
-                if (+roundLimitInput?.value >= 2) {
-                    options.roundLimit = +roundLimitInput.value;
                 }
                 if (+maxTimeInput?.value > 5) {
                     options.maxTime = +maxTimeInput.value;
@@ -301,9 +275,6 @@ const initMatchMaking = () => {
                 }
                 if (+startSoulsInput?.value >= 0 && startSoulsInput?.value !== "") {
                     options.startSouls = +startSoulsInput.value;
-                }
-                if (2 <= +cardsAfterTurnInput?.value <= 5) {
-                    options.cardsAfterTurn = +cardsAfterTurnInput.value;
                 }
             }
 
@@ -326,14 +297,12 @@ const initMatchMaking = () => {
             }
             updBalanceNode();
 
-            const roundLimitOutput = document.querySelector(".js-round-limit");
-            roundLimitOutput.textContent = win77.game.options.roundLimit;
-
             lightWalkingPlayer();
             console.log("win77.game.options", win77.game.options, win77);
         }
 
         const startBtnHandler = () => {
+            if (win77.game.over || win77.game.player.finished || win77.router.matchmaking) return;
             toggleSearch();
 
             const startTimeout = setTimeout(() => {

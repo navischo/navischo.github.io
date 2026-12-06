@@ -1,6 +1,5 @@
-import { getRandomInt, moveCardById } from "./utils/getCardById.js";
+import { HAND_LIMIT, drawToHand, moveSound, checkDeckExhaustion } from "./cards/playerDeck.js";
 import { getCardElement } from "./cards/template.cards.js";
-import { appendNewTop } from "./theday/endgame.theday.js";
 import { getAchievement } from "./utils/initAchievements.js";
 
 class DNECli {
@@ -77,28 +76,18 @@ class DNECli {
         this.game.player.balance.bankroll = this.game.player.balance.bankroll - cost;
     }
 
+    updDeckHUD() {
+        document.querySelectorAll(".js-deck-balance").forEach(node => {
+            node.textContent = this.game.player.deck.length;
+        });
+    }
+
     updBalanceHUD() {
         const body = document.querySelector("body");
         body.querySelector(".js-skill-points-balance").textContent = win77.game.player.balance.skillPoints;
         body.querySelector(".js-energy-balance").textContent = win77.game.player.balance.energy;
         body.querySelector(".js-bankroll-balance").textContent = win77.game.player.balance.bankroll;
-    }
-
-    matchGameResult() {
-        const maxRounds = win77.game.options?.roundLimit ? win77.game.options.roundLimit : 7;
-        if (this.game.round >= maxRounds) {
-            this.game.final = {
-                result: {
-                    bankroll: this.game.player.balance.bankroll
-                }
-            };
-            this.game.player.lvl = this.game.player.lvl + 1;
-
-            // localStorage.setItem("bankroll", `${this.game.player.balance.bankroll}`);
-            localStorage.setItem(`${this.game.player.id}-lvl`, `${this.game.player.lvl}`);
-            appendNewTop(this.game.player.id, this.game.player.balance.bankroll);
-            console.log("Seems like you win the game. Congratulations!", win77.game);
-        }
+        this.updDeckHUD();
     }
 
     giveSkillPointsToPlayer(count) {
@@ -125,31 +114,49 @@ class DNECli {
     }
 
     putCardAtPlayersHand(count = 1) {
-        for (let i = 0; i < count; i++) {
-            const soundSet = this.game.catalog.sound;
-            const randomId = Array.from(soundSet).map((soundCard) => soundCard.id)[getRandomInt(soundSet.size)];
-            moveCardById(randomId, soundSet, this.game.player.hand);
-        }
+        return this.giveCardsTo(this.game.player.id, count);
     }
 
     giveCardsTo(id, count) {
-        const playerObj = this.findPlayerObj(id);
-        for (let i = 0; i < count; i++) {
-            if (playerObj.hand.size < 5) {
-                const soundSet = this.game.catalog.sound;
-                const randomId = Array.from(soundSet).map((soundCard) => soundCard.id)[getRandomInt(soundSet.size)];
-                moveCardById(randomId, soundSet, playerObj.hand);
-            } else {
-                return;
-            }
-        }
-        console.log("giveCardsTo", id, count, playerObj.hand);
+        const player = this.findPlayerObj(id);
+        if (!player) return [];
+        const cards = drawToHand(player, count);
+        this.checkDeckAfterAction(player);
+        return cards;
     }
 
-    fillPlayersHand() {
-        if (this.game.player.hand.size < 5) {
-            this.putCardAtPlayersHand(5 - this.game.player.hand.size);
+    fillPlayersHand(id = this.game.player.id) {
+        const player = this.findPlayerObj(id);
+        return player ? this.giveCardsTo(id, HAND_LIMIT - player.hand.size) : [];
+    }
+
+    moveSoundToPlayer(id, source, player, destination) {
+        const card = [...source].find(card => card.id === id);
+        if (!card || !moveSound(card, source, player, destination)) return false;
+        this.updDeckHUD();
+        return true;
+    }
+
+    stakeSound(id, player = this.game.player) {
+        const rave = this.game.event.rave;
+        if (this.game.over || player.finished || player.buyOffer || (rave && rave.status !== "complete")) return false;
+        return this.moveSoundToPlayer(id, player.hand, player, "stakes");
+    }
+
+    discardLineup(table = this.game.table, winner) {
+        for (const card of table) {
+            const owner = winner ?? this.findPlayerObj(card.ownerId) ?? this.game.player;
+            this.moveSoundToPlayer(card.id, table, owner, "discard");
         }
+    }
+
+    checkDeckAfterAction(player = this.game.player, options) {
+        const pendingReward = Boolean(player.buyOffer || this.game.invasion ||
+            player.stakes.size || [...(this.game.table ?? [])].some(card => card.ownerId === player.id) ||
+            ["active", "settling", "reward"].includes(this.game.event.rave?.status));
+        player.deckExhausted = checkDeckExhaustion(player, {pendingReward, ...options});
+        this.updDeckHUD();
+        return player.deckExhausted;
     }
 
     showCard(cardData) {

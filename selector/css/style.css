@@ -1,0 +1,17 @@
+@import "_font.css";
+@import "_global.css";
+
+@import "_blocks/header.css";
+@import "_blocks/footer.css";
+@import "_blocks/button.css";
+@import "_blocks/features.css";
+@import "_blocks/banner.css";
+@import "_blocks/about.css";
+@import "_blocks/us.css";
+@import "_blocks/product.css";
+@import "_blocks/modal.css";
+@import "_blocks/form.css";
+@import "_blocks/custom-scrollbar.css";
+@import "_blocks/buy.css";
+
+@import "swiper-customization.css";

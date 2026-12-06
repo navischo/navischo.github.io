@@ -1,0 +1,275 @@
+.product + .product {
+    margin-top: 64px;
+}
+
+.product {
+    position: relative;
+    padding: 70px 30px 170px;
+
+    font-family: "NunitoSans", sans-serif;
+    color: #151515;
+
+    border-radius: 20px;
+    background: #CFD5D5;
+    box-shadow: 0 4px 12px 0 #CFD5D5;
+}
+
+.product.--green {
+    background: #D3E799;
+    box-shadow: 0 4px 12px 0 #D3E799;
+}
+
+.product-2 {
+    /*padding-bottom: 120px;*/
+}
+
+.product__name {
+    margin: 0;
+    margin-bottom: 50px;
+
+    font-family: "Megazoid", sans-serif;
+    font-size: 44px;
+    line-height: 44px;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+.product__main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.product__preview {
+}
+
+.product-2 .product__preview {
+    margin-left: 15px;
+}
+
+.product__aside {
+    max-width: 325px;
+    margin-bottom: 50px;
+}
+
+.product__typesList {
+    display: flex;
+    padding: 0;
+    margin: 16px 0;
+    list-style: none;
+}
+
+.product__typesItem + .product__typesItem {
+    margin-left: 20px;
+}
+
+.product__typesItem {
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 15px;
+}
+
+.product__actions {
+    position: absolute;
+    bottom: 70px;
+
+    max-width: 325px;
+}
+
+.product-2 .product__actions {
+    transform: translate(35px, 0);
+}
+
+.product__actions .button {
+    padding-left: 58px;
+    padding-right: 58px;
+}
+
+.product__index {
+    display: block;
+    margin-bottom: 50px;
+
+    font-size: 80px;
+    line-height: 80px;
+    font-weight: 400;
+}
+
+.product__descr {
+    margin-bottom: 30px;
+
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 28px;
+    text-transform: uppercase;
+}
+
+.product__disclaimer {
+    margin: 0;
+    font-size: 13px;
+    line-height: 15px;
+}
+
+.product__footer {
+    position: relative;
+    margin-top: 30px;
+    text-align: center;
+}
+
+.product__age {
+    position: absolute;
+    bottom: -105px;
+    left: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 75px;
+    height: 75px;
+    margin: 0;
+
+    font-size: 25px;
+    font-weight: 700;
+
+    border-radius: 50%;
+    border: 2px solid rgba(251, 0, 0, 0.27);
+    box-shadow: 0 4px 12px 0 rgba(223, 157, 157, 0.70);
+}
+
+.product__flavors {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.product__flavorImg {
+    display: block;
+    height: auto;
+    margin: 10px;
+    object-fit: contain;
+    box-shadow: 4px 4px 12px 0px rgba(148, 172, 79, 0.70);
+    transition: .2s ease;
+}
+
+.product__flavorImg:hover {
+    transform: scale(1.4);
+}
+
+.product__percentageList {
+    margin: 0;
+    margin-bottom: 15px;
+    font-size: 35px;
+    font-weight: 700;
+}
+
+.product__percentageList b + b {
+    margin-left: 16px;
+}
+
+.product__percentageList b {
+    display: inline-block;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.product__percentageList b:hover,
+.product__percentageList b.js-current {
+    transform: scale(1.1);
+}
+
+.product__percentageLabel {
+    margin: 0;
+    font-size: 13px;
+    line-height: 15px;
+}
+
+@media (min-width: 994px) {
+    .product {
+        padding: 100px;
+    }
+
+    .product__name {
+        margin-bottom: 190px;
+        font-size: 70px;
+        line-height: 70px;
+    }
+
+    .product__main {
+        flex-direction: row;
+    }
+
+    .product__index {
+        margin-bottom: 60px;
+    }
+
+    .product__preview {
+        max-width: 240px;
+        margin-left: 30px;
+        margin-right: auto;
+    }
+
+    .product__aside {
+        margin-bottom: 0;
+    }
+
+    .product__descr {
+        font-size: 18px;
+    }
+
+    .product__disclaimer {
+        font-size: 14px;
+    }
+
+    .product__footer {
+        margin-top: 190px;
+    }
+
+    .product__percentageList {
+        font-size: 45px;
+    }
+
+    .product__percentageList b + b {
+        margin-left: 50px;
+    }
+
+    .product__percentageList {
+        margin-bottom: 74px;
+    }
+
+    .product-2 .product__preview {
+        margin-left: 70px;
+    }
+
+    .product__typesList {
+        margin: 0;
+    }
+
+    .product__variantsImg {
+        width: auto;
+    }
+
+    .product__age {
+        bottom: 0;
+    }
+
+    .product-2 {
+        padding-bottom: 70px;
+    }
+
+    .product__flavors {
+        flex-wrap: nowrap;
+    }
+
+    .product__flavorImg {
+        margin: 20px;
+    }
+
+    .product__actions {
+        position: static;
+    }
+
+    .product__footer {
+        margin-top: 60px;
+    }
+}

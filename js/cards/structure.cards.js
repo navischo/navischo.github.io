@@ -1,3 +1,4 @@
+import { DECK_IDS, createSoundInstance, initPlayerDeck, shuffle } from "./playerDeck.js";
 import { CARD_TYPES } from "./const.cards.js";
 import { DNECards, DNESecretCards } from "./data.cards.js";
 import { DEFAULT_OPTIONS } from "../router/const.router.js";
@@ -19,7 +20,7 @@ import { uploadCustomCards } from "../utils/uploadCustomCards.js";
 //=> 1.1. Запуск игры
 const initGame = () => {
     const game = {
-        options: DEFAULT_OPTIONS,
+        options: {...DEFAULT_OPTIONS},
         catalog: {
             [CARD_TYPES.avatar]: new Set(),
             [CARD_TYPES.npc]: new Set(),
@@ -33,7 +34,9 @@ const initGame = () => {
             _secret: DNESecretCards,
             _custom: uploadCustomCards()
         },
+        jackpot: new Set(),
         event: {
+            trends: new Set(),
             settings: {},
             result: {
                 cashOnEnter: 0,
@@ -45,6 +48,7 @@ const initGame = () => {
         },
         calendar: initCalendar(),
         round: 0,
+        turn: 0,
         track: 0,
         currentPlaylist: false,
         alliance: false,
@@ -96,6 +100,9 @@ const initGame = () => {
     // parse cost
     game.catalog.loot.forEach(parseCost);
     game.catalog.sound.forEach(parseCost);
+    game.monsterSound = shuffle(Array.from(game.catalog.sound)
+        .filter(card => !card.deck && card.id !== "demo-dimensional")
+        .map(card => createSoundInstance(card, null)));
 
     // getCardById("i-case", game.catalog.loot).containerIn = new ContainerIn("case", "21х30х10");
     // game.catalog.loot.forEach(parseContainers);
@@ -137,6 +144,15 @@ const initPlayer = (id = null) => {
     // const savedBankroll = +localStorage.getItem("bankroll");
     // console.log(savedBankroll ? `Your bankroll in amount of ${savedBankroll} was restored from LocalStorage. Enjoy!` : `Your starting bankroll is 14000`, savedBankroll); // 970510
 
+    const participants = [win77.game.player, ...win77.lobby].filter(Boolean);
+    if (participants.some(player => player.id === savedLogin)) {
+        throw new Error("Player already has a deck");
+    }
+    const deckId = DECK_IDS.find(deck => !participants.some(player => player.deckId === deck));
+    if (!deckId) {
+        throw new Error("All three digital sound decks are assigned");
+    }
+
     const savedLvl = +localStorage.getItem(`${savedLogin}-lvl`) ? +localStorage.getItem(`${savedLogin}-lvl`) : 0;
     document.querySelector("body").dataset.lvl = `${savedLvl}`;
     // console.log(savedLvl ? `Level ${savedLvl} was restored from LocalStorage. Good luck in your journey!` : `Your start from lvl 0`, savedBankroll);
@@ -150,12 +166,12 @@ const initPlayer = (id = null) => {
             bankroll: 16000, // savedBankroll ? savedBankroll :
             skillPoints: 3
         },
-        hand: new Set(),
         avatar: new Set(),
         npc: new Set(),
         class: new Set(),
         dia: new Set(),
         sound: new Set(),
+        soundUnderDJs: new Map(),
         loot: new Set(),
         cars: new Set(),
         cardsInRentIdSet: new Set(),
@@ -167,6 +183,7 @@ const initPlayer = (id = null) => {
         heat: 0
     };
 
+    initPlayerDeck(player, win77.game.catalog.sound, deckId);
     selectFirstSetup(player);
     console.log(`${player.id} join the game`, player);
     return player;

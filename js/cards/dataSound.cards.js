@@ -1702,6 +1702,10 @@ const initSoundCards = () => {
     // \$$$$$$  | $$$$$$  |\$$$$$$  |$$ | \$$ |$$$$$$$  |      $$$$$$$$\ $$ | \$$ |$$$$$$$  |
     //  \______/  \______/  \______/ \__|  \__|\_______/       \________|\__|  \__|\_______/
 
+    LootArr.push(new DNELootCard("demo-dimensional", "DIMENSIONAL", "",
+        "img/sound/album-dimensional.jpg", 0, 0, "35m of Industrial Dungeon Synthpunk",
+        "", "", true, false, "sound", "https://youtu.be/HkImUUFadls"));
+
     const deckById = new Map(Object.entries(SOUND_DECKS).flatMap(([deck, ids]) => ids.map(id => [id, deck])));
     LootArr.forEach(card => {
         card.deck = deckById.get(card.id) ?? "";
@@ -1710,4 +1714,4 @@ const initSoundCards = () => {
     return LootArr;
 }
 
-export { initSoundCards };
+export { SOUND_DECKS, initSoundCards };
