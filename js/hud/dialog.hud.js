@@ -12,13 +12,15 @@ import { clearTable } from "./table.hud.js";
 import { addOptionalNextBtn, swap } from "../router/addOptionalNextBtn.js";
 import { safeRemove } from "../utils/safeRemove.js";
 
-const abandonLineup = () => {
-    clearTable({failed: true});
+const abandonLineup = (tied = false) => {
+    clearTable({failed: true, tied});
     initScore();
     updScore();
+    win77.updBalanceHUD();
     closePopup();
     if (win77.router.matchmaking) win77.router.advanceToPreparation();
     else finishRoundForPlayer();
+    return true;
 };
 
 const DIALOG_ID = {
@@ -91,7 +93,7 @@ Ready to start event?
         answers: [
             {
                 text: "Give up",
-                action: abandonLineup
+                action: () => abandonLineup()
             },
             {text: "Close", action: closePopup}
         ]
@@ -131,7 +133,7 @@ Ready to start event?
         answers: [
             {
                 text: "Give up",
-                action: abandonLineup
+                action: () => abandonLineup()
             },
             {
                 text: "Call friend",
@@ -241,4 +243,4 @@ const dialog = {
     init: initDialogPopup
 }
 
-export { dialog };
+export { dialog, abandonLineup };

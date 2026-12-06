@@ -1,7 +1,7 @@
 import { HAND_LIMIT } from "../cards/playerDeck.js";
 import { win77 } from "../dne-cli.js";
 
-const collectSoundReward = () => {
+const collectSoundReward = (winningLineupSize = win77.game.table.size) => {
     const { player, table, jackpot, event } = win77.game;
     const openCards = new Set();
     const closedCards = new Set();
@@ -20,10 +20,11 @@ const collectSoundReward = () => {
     }
     const respawnPlayerId = event.respawnPlayerId;
     delete event.respawnPlayerId;
-    return { owner: player, openCards, closedCards, respawnPlayerId, exchanged: 0 };
+    delete event.defeatedLineup;
+    return { owner: player, winningLineupSize, openCards, closedCards, respawnPlayerId, exchanged: 0 };
 };
 
-const bangerChoices = reward => reward.owner.hand.size < HAND_LIMIT
+const bangerChoices = reward => reward.winningLineupSize !== 1 && reward.owner.hand.size < HAND_LIMIT
     ? [...reward.openCards].filter(card => !card.wasBanger)
     : [];
 

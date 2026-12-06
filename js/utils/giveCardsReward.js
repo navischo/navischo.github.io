@@ -1,5 +1,6 @@
 import { win77 } from "../dne-cli.js";
 import { HAND_LIMIT } from "../cards/playerDeck.js";
+import { awardSouls, soulRoom } from "../cards/soulStakes.js";
 import { getCardElement, getSoundBack } from "../cards/template.cards.js";
 import { updHand } from "../cards/dom.cards.js";
 import { finishRoundForPlayer } from "./finishRoundForPlayer.js";
@@ -171,7 +172,7 @@ const drawClosedSound = (screen, reward, finish) => {
         drop.disabled = locked || !open;
         take.disabled = drop.disabled || reward.owner.hand.size >= HAND_LIMIT;
         bottom.disabled = locked || open || !active;
-        bottom.title = reward.owner.balance.skillPoints >= 9 ? "Soul limit reached" : "";
+        bottom.title = soulRoom(reward.owner) ? "" : "Soul limit reached";
     };
 
     function distribute(destination) {
@@ -186,11 +187,11 @@ const drawClosedSound = (screen, reward, finish) => {
             updateControls();
             return;
         }
-        if (destination === "deck" && reward.owner.balance.skillPoints < 9) {
+        if (destination === "deck" && soulRoom(reward.owner)) {
             reward.exchanged++;
             if (reward.exchanged === 3) {
                 reward.exchanged = 0;
-                reward.owner.balance.skillPoints++;
+                awardSouls(reward.owner, 1);
                 win77.updBalanceHUD();
                 progress.textContent = SOUL_ICON;
                 animateSoul(progress);

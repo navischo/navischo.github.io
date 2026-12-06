@@ -1,8 +1,10 @@
 import { win77 } from "../dne-cli.js";
 import { checkDeckExhaustion } from "../cards/playerDeck.js";
+import { ownedSouls, returnSoulStakes } from "../cards/soulStakes.js";
 import { drawCheck } from "./check.theday.js";
 import { closePopup } from "../popup/dom.popup.jquery.js";
 import { clearTable } from "../hud/table.hud.js";
+import { updTable } from "../cards/dom.cards.js";
 
 const countVictoryPoints = (player, game) => {
     const reward = game.event.rave?.reward;
@@ -19,7 +21,7 @@ const countVictoryPoints = (player, game) => {
             if (card.type === "sound" && card.ownerId === player.id) owned.add(card.id);
         }
     }
-    return owned.size + 3 * player.balance.skillPoints;
+    return owned.size + 3 * ownedSouls(player);
 };
 
 const finishIfOutOfSound = (player, afterPlay = false, availableCards) => {
@@ -34,15 +36,19 @@ const finishIfOutOfSound = (player, afterPlay = false, availableCards) => {
 
     if (afterPlay) clearTable({failed: true});
     const points = countVictoryPoints(player, game);
+    const refundedSouls = returnSoulStakes([player]);
     player.finished = {id: player.id, points};
     const remaining = router.matchmaking
         ? [game.player, ...win77.lobby].filter(candidate => !candidate.finished)
         : [];
     game.over = remaining.length <= 1;
     if (game.over) {
+        returnSoulStakes(remaining);
         const winner = remaining[0] ?? player;
         game.final = {result: player.finished, winnerId: winner.id};
     }
+    win77.updSoulStakeHUD();
+    if (!afterPlay && refundedSouls) updTable();
     router.stopTiming?.();
     if (game.over) router.nextBtn?.classList.remove("--visible");
     closePopup();

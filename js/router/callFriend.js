@@ -6,7 +6,8 @@ import { addOptionalNextBtn } from "./addOptionalNextBtn.js";
 import { moveCardById } from "../utils/getCardById.js";
 import { updHand, updTable } from "../cards/dom.cards.js";
 import { updScore, transferScoreFromTo } from "../hud/score.hud.js";
-import { dialog } from "../hud/dialog.hud.js";
+import { dialog, abandonLineup } from "../hud/dialog.hud.js";
+import { getSoundDuration } from "../utils/setSoundStat.js";
 // import { showRoles } from "../hud/inventory.hud.js";
 
 
@@ -115,7 +116,25 @@ const react = () => {
 }
 
 const pass = () => {
-    if (win77.game.player.id === win77.game.invasion.invader) {
+    const {game} = win77;
+    const {invasion, alliance, event} = game;
+    if (!invasion) return;
+    const hostScore = win77.findPlayerObj(invasion.host).score +
+        (alliance ? win77.findPlayerObj(alliance.savior).score : 0);
+    const invaderScore = win77.findPlayerObj(invasion.invader).score;
+    const duration = cards => [...cards].reduce((sum, card) =>
+        sum + (event.defeatedLineup?.has(card) ? 0 : getSoundDuration(card)), 0);
+    const tied = hostScore > game.versusScore && hostScore === invaderScore &&
+        duration(game.table) === duration(invasion.table);
+    const invaderPassed = game.player.id === invasion.invader;
+
+    if (!tied) {
+        event.defeatedLineup ??= new Set();
+        for (const card of invaderPassed ? invasion.table : game.table) event.defeatedLineup.add(card);
+    }
+    if (tied) {
+        if (invaderPassed) win77.switchPlayer(invasion.host);
+    } else if (invaderPassed) {
         win77.switchPlayer(win77.game.invasion.host);
         transferScoreFromTo(win77.game.invasion.invader, win77.game.invasion.host);
         toggleNokiaBtn();
@@ -151,6 +170,10 @@ const pass = () => {
     });
     win77.game.invasion = false;
 
+    if (tied) {
+        abandonLineup(true);
+        return;
+    }
     updTable();
     updScore();
     if (finishIfOutOfSound(win77.game.player, true)) return;

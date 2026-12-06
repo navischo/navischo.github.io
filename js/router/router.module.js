@@ -85,6 +85,7 @@ const goToPage = (name) => {
         body.classList.add("hud-body-background");
     }
 
+    win77.updSoulStakeHUD();
     return name;
 }
 win77.pokeButton.dia.goToPage = goToPage;
@@ -192,6 +193,7 @@ const initNextBtn = () => {
     win77.router.nextBtn.classList.add("--visible");
     win77.router.currentPage = "play";
     win77.router.currentPipe = win77.router.pipeline[0];
+    win77.updSoulStakeHUD();
 
     win77.router.pipeline[1].onInit = () => {
         console.log("onInit is works", win77.router.pipeline[1], win77.game.lobby);
@@ -209,16 +211,17 @@ const initNextBtn = () => {
     }
 
     win77.router.changePage = (setTimingByCallback = null) => {
-        if (win77.router.nextPageIndex === 0) {
-            win77.router.resetDisable();
-        }
         if (win77.router.currentPipe.disableNext) {
             win77.router.nextBtn.setAttribute("disable", "true");
         } else {
+            if (win77.router.nextPageIndex === 0) {
+                win77.router.resetDisable();
+            }
             const nextPipeObj = win77.router.pipeline[win77.router.nextPageIndex];
             win77.pokeButton.dia.goToPage(nextPipeObj.pageId);
 
             win77.router.currentPipe = win77.router.pipeline[win77.router.nextPageIndex];
+            win77.updSoulStakeHUD();
             win77.router.nextPageIndex++;
             if (win77.router.nextPageIndex >= win77.router.pipeline.length) {
                 win77.router.nextPageIndex = 0;

@@ -55,7 +55,10 @@ const openSoundBuy = () => {
         offer.forEach(card => win77.moveSoundToPlayer(card.id, offer, player, "discard"));
         delete player.buyOffer;
         win77.checkDeckAfterAction(player);
-        if (win77.game.player === player) updHand();
+        if (win77.game.player === player) {
+            win77.updSoulStakeHUD();
+            updHand();
+        }
     };
 
     form.addEventListener("submit", event => {

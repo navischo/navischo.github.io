@@ -20,6 +20,7 @@ import { sendInvite } from "../utils/sendInvite.js";
 import { makeWallSprayable } from "../utils/makeWallSprayable.js";
 import { drawableCount } from "./playerDeck.js";
 import { LINEUP_LIMIT, layoutLineup, stakeDue } from "./lineupSlots.js";
+import { canStakeSoul, soulStakeSlots, SOUL_SLOT_COUNT } from "./soulStakes.js";
 import { rentCard } from "../utils/rentCard.js";
 import { PLATFORMS } from "../router/const.router.js";
 import { calculateLineup, recordSoundRoll, updateGenreHighlights } from "../utils/matchGenreBonus.js";
@@ -55,9 +56,12 @@ const playSound = (sound, source, event) => {
     }
     const due = stakeDue(table, player, sound, ownerId);
     if (!win77.stakeSound(due, player)) {
-        writePlayNotice("Not enough cards in your deck to pay for this slot.");
-        if (!drawableCount(player) && ![...player.hand, ...player.sound]
-            .some(card => stakeDue(table, player, card, ownerId) === 0)) {
+        const remaining = drawableCount(player);
+        const extraSlots = canStakeSoul(game, router) ? SOUL_SLOT_COUNT * player.balance.skillPoints : 0;
+        writePlayNotice(extraSlots ? "Not enough cards to pay for this slot. Click your soul balance to stake a soul."
+            : "Not enough cards in your deck to pay for this slot.");
+        if (!remaining && ![...player.hand, ...player.sound]
+            .some(card => stakeDue(table, player, card, ownerId) <= extraSlots)) {
             finishIfOutOfSound(player, true, 0);
         }
         return;
@@ -350,28 +354,33 @@ const drawLineupCombination = (parent, {type, cards, halfSlots}) => {
     positionLineupFaces(combination);
 };
 
-const drawStakedLineup = (node, table, ownerId) => {
+const drawStakedLineup = (node, table, ownerId, partnerId) => {
     for (const element of node.querySelectorAll(".table-lineup-combination .card--sound, .table-lineup-combination .card__sound-info")) {
         lineupResize.unobserve(element);
     }
     node.replaceChildren();
     const groups = new Map([[ownerId, []]]);
+    if (partnerId != null) groups.set(partnerId, []);
     for (const card of table) {
         const id = card.ownerId ?? ownerId;
         if (!groups.has(id)) groups.set(id, []);
         groups.get(id).push(card);
     }
     for (const [id, cards] of groups) {
-        const paid = win77.findPlayerObj(id)?.stakes ?? [];
-        if (!cards.length && !paid.size) continue;
+        const player = win77.findPlayerObj(id);
+        const soundSlots = player?.stakes?.size ?? 0;
+        const soulSlots = player ? soulStakeSlots(player) : 0;
+        if (!cards.length && !soundSlots && !soulSlots) continue;
         const group = document.createElement("div");
         group.className = "table-staked-lineup";
+        group.dataset.owner = id;
         const backs = document.createElement("div");
         backs.className = "table-stakes";
-        backs.setAttribute("aria-label", "Paid slots: " + (paid.size ?? 0));
-        for (const stake of paid) {
+        backs.setAttribute("aria-label", "Paid slots: " + (soundSlots + soulSlots));
+        for (let index = 0; index < soundSlots + soulSlots; index++) {
             const back = getSoundBack();
             back.classList.add("table-stake-back");
+            if (index >= soundSlots) back.classList.add("table-stake-back--soul");
             back.setAttribute("aria-hidden", "true");
             backs.append(back);
         }
@@ -388,9 +397,10 @@ const drawStakedLineup = (node, table, ownerId) => {
 
 const updTable = () => {
     const {game} = win77;
-    drawStakedLineup(document.querySelector("#table"), game.table, tableOwnerId(game));
-    if (game.invasion) {
-        drawStakedLineup(document.querySelector("#table-invader"), game.invasion.table, game.invasion.invader);
+    drawStakedLineup(document.querySelector("#table"), game.table, tableOwnerId(game), game.alliance?.savior);
+    const invaderTable = document.querySelector("#table-invader");
+    if (game.invasion && invaderTable) {
+        drawStakedLineup(invaderTable, game.invasion.table, game.invasion.invader);
     }
 }
 updTable();

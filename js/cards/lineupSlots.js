@@ -1,4 +1,5 @@
 import { normalizeGenre, parseSoundLabels } from "../utils/setSoundStat.js";
+import { soulStakeSlots } from "./soulStakes.js";
 
 const LINEUP_LIMIT = 5;
 const tagsOf = card => new Set((card.soundStat?.tags ?? parseSoundLabels(card.limits).genres)
@@ -62,7 +63,7 @@ const cardsForPlayer = (table, player, tableOwnerId) =>
     [...table].filter(card => (card.ownerId ?? tableOwnerId) === player.id);
 const stakeDue = (table, player, card, tableOwnerId = player.id) => {
     const lineup = [...cardsForPlayer(table, player, tableOwnerId), card];
-    return Math.max(0, layoutLineup(lineup).paidSlots - player.stakes.size);
+    return Math.max(0, layoutLineup(lineup).paidSlots - player.stakes.size - soulStakeSlots(player));
 };
 
 export { LINEUP_LIMIT, layoutLineup, stakeDue };

@@ -32,6 +32,7 @@ const initPlayerDeck = (player, catalog, deckId) => {
     player.deck = cards; // Top at index 0, bottom at the end.
     player.discard = new Set();
     player.stakes = new Set();
+    player.soulStakes = 0;
     player.deckPhase = "first";
     player.lastDraftTurn = null;
     player.deckExhausted = false;

@@ -43,6 +43,7 @@ const setupTheday = (budget = 5000) => {
         interval: null,
         deadlineReached: false
     };
+    win77.updSoulStakeHUD();
     win77.game.event.settings.dungeObj = Array.from(win77.locationsSet).find((dungeObj) => dungeObj.name === win77.game.event.settings.dungeName);
     if (win77.setting) {
         win77.game.event.settings.setting = win77.setting;

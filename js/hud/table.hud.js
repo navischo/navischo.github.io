@@ -1,4 +1,5 @@
 import { win77 } from "../dne-cli.js";
+import { returnSoulStakes } from "../cards/soulStakes.js";
 
 const initTable = () => {
     win77.setTable();
@@ -30,15 +31,24 @@ const updExecutive = () => {
     }
 }
 
-const clearTable = ({failed = false} = {}) => {
+const clearTable = ({failed = false, tied = false} = {}) => {
     const parent = document.querySelector(".table");
     const table = parent.querySelector("#table");
     table.innerHTML = ``;
     if (failed) {
-        for (const card of win77.game.table) {
-            win77.game.table.delete(card);
-            card.ownerId = null;
-            win77.game.jackpot.add(card);
+        const { game } = win77;
+        const sources = [game.table];
+        if (tied) {
+            const players = [game.player, ...win77.lobby];
+            sources.push(game.event.trends, ...players.map(player => player.stakes));
+            returnSoulStakes(players);
+        }
+        for (const source of sources) {
+            for (const card of source) {
+                source.delete(card);
+                card.ownerId = null;
+                game.jackpot.add(card);
+            }
         }
     } else {
         win77.discardLineup();
@@ -56,6 +66,7 @@ const clearTable = ({failed = false} = {}) => {
     if (failed) {
         win77.game.alliance = false;
         delete win77.game.event.respawnPlayerId;
+        delete win77.game.event.defeatedLineup;
         win77.budgetAccepted = false;
         document.querySelector("#savior-score")?.remove();
         document.body.classList.remove("ready-to-start");

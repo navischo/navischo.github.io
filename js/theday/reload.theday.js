@@ -12,17 +12,17 @@ import { matchGenreBonus } from "../utils/matchGenreBonus.js";
 import { giveIncomeTo } from "../utils/giveIncomeTo.js";
 import { updExecutive } from "../hud/table.hud.js";
 import { canFinishRave } from "./rave.theday.js";
-
-const giveRaveSouls = (player, count) => {
-    const amount = Math.max(0, Math.min(count, 9 - player.balance.skillPoints));
-    win77.giveSkillPointsTo(player.id, amount);
-};
+import { awardSouls, returnSoulStakes } from "../cards/soulStakes.js";
 
 const reloadTheday = (rave = win77.game.event.rave) => {
     if (!canFinishRave(win77.game.event, rave)) {
         return false;
     }
     rave.status = "settling";
+    const {player, table, event} = win77.game;
+    const winningLineupSize = [...table].filter(card => card.type === "sound" && !event.defeatedLineup?.has(card)).length;
+    const stakedSouls = returnSoulStakes([player, ...win77.lobby]);
+    awardSouls(player, stakedSouls);
     clearInterval(rave.interval);
     rave.interval = null;
     rave.stopAnimation?.();
@@ -74,16 +74,16 @@ const reloadTheday = (rave = win77.game.event.rave) => {
     if (win77.game.alliance) {
         const saviorReward = Math.round(win77.game.event.result.income / 100 * win77.game.alliance.reward);
         win77.giveIncomeToPlayer(win77.game.event.result.income - saviorReward);
-        giveRaveSouls(win77.game.player, 1);
+        awardSouls(player, 1);
         giveIncomeTo(win77.game.alliance.savior, saviorReward);
-        giveRaveSouls(win77.findPlayerObj(win77.game.alliance.savior), 1);
+        awardSouls(win77.findPlayerObj(win77.game.alliance.savior), 1);
         win77.game.alliance = false;
         document.querySelector("#savior-score").remove();
         document.querySelector(".js-phone").classList.remove("fw-d-none-i");
         updExecutive();
     } else {
         win77.giveIncomeToPlayer(win77.game.event.result.income);
-        giveRaveSouls(win77.game.player, 2);
+        awardSouls(player, 2);
     }
 
     const monsterCards = new Set();
@@ -92,7 +92,7 @@ const reloadTheday = (rave = win77.game.event.rave) => {
         let soundCount = 0;
         win77.game.monsters.forEach((monsterObj) => {
             win77.giveHeatTo(win77.game.player.id, monsterObj.card.level / 10);
-            giveRaveSouls(win77.game.player, monsterObj.card.souls);
+            awardSouls(player, monsterObj.card.souls);
             soulsCount = soulsCount + monsterObj.card.souls;
             for (const card of monsterObj.hand) {
                 monsterObj.hand.delete(card);
@@ -107,7 +107,7 @@ const reloadTheday = (rave = win77.game.event.rave) => {
     }
 
     win77.giveEnergyPointsToPlayer(1);
-    rave.reward = collectSoundReward();
+    rave.reward = collectSoundReward(winningLineupSize);
     rave.reward.monsterCards = monsterCards;
     const result = {...win77.game.event.result};
     initScore();

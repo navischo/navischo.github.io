@@ -429,6 +429,10 @@ body {
     height: 460px;
 }
 
+.table-stake-back--soul {
+    opacity: .5;
+}
+
 .table-lineup-faces {
     position: relative;
     margin-top: -414px;
@@ -451,6 +455,13 @@ body {
     grid-row: 1;
     grid-column-end: span 2;
     pointer-events: auto;
+}
+
+@media (hover: hover) {
+    .table-lineup-combination:has(> :hover),
+    .table-lineup-combination > :hover {
+        z-index: 1;
+    }
 }
 
 .table__cards::before {
@@ -570,6 +581,23 @@ body {
     position: relative;
     display: inline-block;
     padding-left: 40px;
+}
+
+.units-skill {
+    padding-block: 0;
+    padding-right: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+}
+
+.units-skill:enabled {
+    cursor: pointer;
+}
+
+.units-skill:enabled:is(:hover, :focus-visible) {
+    color: yellow;
 }
 
 .units-energy {

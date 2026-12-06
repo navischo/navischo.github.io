@@ -1,6 +1,7 @@
 import { HAND_LIMIT, drawableCount, takeTop, drawToHand, moveSound, checkDeckExhaustion } from "./cards/playerDeck.js";
 import { getCardElement } from "./cards/template.cards.js";
 import { getAchievement } from "./utils/initAchievements.js";
+import { awardSouls, canStakeSoul } from "./cards/soulStakes.js";
 
 class DNECli {
     constructor() {
@@ -82,23 +83,28 @@ class DNECli {
         });
     }
 
+    updSoulStakeHUD() {
+        const souls = document.querySelector(".js-skill-points-balance");
+        if (!souls) return;
+        souls.textContent = this.game.player.balance.skillPoints;
+        souls.disabled = !canStakeSoul(this.game, this.router);
+    }
+
     updBalanceHUD() {
         const body = document.querySelector("body");
-        body.querySelector(".js-skill-points-balance").textContent = win77.game.player.balance.skillPoints;
+        this.updSoulStakeHUD();
         body.querySelector(".js-energy-balance").textContent = win77.game.player.balance.energy;
         body.querySelector(".js-bankroll-balance").textContent = win77.game.player.balance.bankroll;
         this.updDeckHUD();
     }
 
     giveSkillPointsToPlayer(count) {
-        this.game.player.balance.skillPoints = this.game.player.balance.skillPoints + count;
-        return this.game.player.balance.skillPoints;
+        return awardSouls(this.game.player, count);
     }
 
     giveSkillPointsTo(id, count) {
         const playerObj = this.findPlayerObj(id);
-        playerObj.balance.skillPoints = playerObj.balance.skillPoints + count;
-        return playerObj.balance.skillPoints;
+        return awardSouls(playerObj, count);
     }
 
     getSkillPointsFromPlayer(count) {
@@ -143,6 +149,14 @@ class DNECli {
         if (!Number.isSafeInteger(count) || count < 0 || count > drawableCount(player)) return false;
         for (const card of takeTop(player, count)) player.stakes.add(card);
         this.updDeckHUD();
+        return true;
+    }
+
+    stakeSoul() {
+        if (!canStakeSoul(this.game, this.router)) return false;
+        const {player} = this.game;
+        player.balance.skillPoints--;
+        player.soulStakes = (player.soulStakes ?? 0) + 1;
         return true;
     }
 

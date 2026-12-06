@@ -3,6 +3,7 @@ import { drawCard, updHand } from "../cards/dom.cards.js";
 import { getCardElement } from "../cards/template.cards.js";
 import { getRandomInt } from "../utils/getCardById.js";
 import { DECK_IDS } from "../cards/playerDeck.js";
+import { SOUL_LIMIT } from "../cards/soulStakes.js";
 import { initPlayer } from "../cards/structure.cards.js";
 import { updScore } from "../hud/score.hud.js";
 import { updBalanceNode } from "../hud/balance.hud.js";
@@ -173,7 +174,7 @@ const getMatchMakingOptionsMarkup = () => `
     
     <fieldset class="field --dialog">
         <label class="glow text" for="start-souls">Starting souls</label>
-        <input id="start-souls" type="number" placeholder="0">
+        <input id="start-souls" type="number" min="0" max="${SOUL_LIMIT}" placeholder="0">
     </fieldset>
     
 `;
@@ -273,8 +274,9 @@ const initMatchMaking = () => {
                 if (+startBankrollInput?.value > 1000) {
                     options.startBankroll = +startBankrollInput.value;
                 }
-                if (+startSoulsInput?.value >= 0 && startSoulsInput?.value !== "") {
-                    options.startSouls = +startSoulsInput.value;
+                const startSouls = startSoulsInput.valueAsNumber;
+                if (Number.isInteger(startSouls) && startSouls >= 0) {
+                    options.startSouls = Math.min(startSouls, SOUL_LIMIT);
                 }
             }
 
@@ -287,13 +289,9 @@ const initMatchMaking = () => {
             }
 
             win77.game.options = options;
-            win77.game.player.balance.bankroll = win77.game.options.startBankroll;
-            win77.game.player.balance.skillPoints = win77.game.options.startSouls;
-            if (win77.lobby.size > 0) {
-                win77.lobby.forEach((player) => {
-                    player.balance.bankroll = win77.game.options.startBankroll;
-                    player.balance.skillPoints = win77.game.options.startSouls;
-                });
+            for (const player of [win77.game.player, ...win77.lobby]) {
+                player.balance.bankroll = options.startBankroll;
+                player.balance.skillPoints = Math.max(0, options.startSouls - (player.soulStakes ?? 0));
             }
             updBalanceNode();
 
