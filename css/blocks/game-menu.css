@@ -84,7 +84,8 @@
     padding-top: 350px;
 }
 
-.game-menu__list-item {
+.game-menu__list-item,
+.menu-action {
     position: relative;
     z-index: 1;
 
@@ -119,8 +120,9 @@
     margin-top: 2px;
 }
 
-.game-menu__list-item::before {
-    background-color: transparent;
+.game-menu__list-item::before,
+.menu-action::before {
+    background-color: #ad4740;
     bottom: 10px;
     content: "";
     display: block;
@@ -136,6 +138,7 @@
 }
 
 .game-menu__list-item:hover,
+.menu-action:enabled:is(:hover, :focus-visible),
 .js-open-sublist-mod.--visible,
 .js-open-sublist-community.--visible {
     color: yellow;
@@ -144,6 +147,7 @@
 }
 
 .game-menu__list-item:hover::before,
+.menu-action:enabled:is(:hover, :focus-visible)::before,
 .js-open-sublist-mod.--visible::before,
 .js-open-sublist-community.--visible::before {
     background-color: yellow;

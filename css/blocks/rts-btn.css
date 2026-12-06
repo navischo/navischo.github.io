@@ -27,12 +27,15 @@
     padding: 0;
     border: none;
     background: none;
+    font-size: 1.8em;
+    cursor: pointer;
+}
+
+.rts-btn,
+.rts-title {
     font-family: "Press Start 2p", sans-serif;
     color: #07b7d4;
     text-align: center;
-    font-size: 1.8em;
-    cursor: pointer;
-
     animation: title-rotation 2.5s infinite alternate linear, font-shadow-404 10s infinite linear;
 }
 

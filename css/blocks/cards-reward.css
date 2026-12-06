@@ -5,19 +5,27 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: 14px;
+    justify-content: safe center;
+    gap: clamp(6px, 1.5dvh, 14px);
     padding: 16px;
     overflow: auto;
     color: white;
     background: rgba(0, 0, 0, .85);
 }
 
-.swiper.reward-stack {
+.reward-title {
     flex: none;
-    height: auto;
-    width: min(300px, 72vw, 47vh);
-    aspect-ratio: 300 / 460;
+    max-width: calc(100% - 24px);
+    margin: 12px 0 16px;
+    font-size: clamp(12px, 4vw, 24px);
+    line-height: 1.4;
+}
+
+.swiper.reward-stack {
+    --reward-width: min(300px, 72vw, 39dvh);
+    flex: none;
+    width: var(--reward-width);
+    height: calc(var(--reward-width) * 460 / 300);
     overflow: visible;
 }
 
@@ -46,18 +54,6 @@
     border-radius: 12px;
 }
 
-.sound-card-back {
-    display: grid;
-    place-items: center;
-    box-sizing: border-box;
-    border-radius: 12px;
-    color: #d6ff98;
-    font: clamp(22px, 5vw, 42px) "Press Start 2P", sans-serif;
-    background: repeating-linear-gradient(135deg, #101413 0 12px, #1b2320 12px 24px);
-    border: 3px solid #94c75d;
-    box-shadow: inset 0 0 0 5px #101413;
-}
-
 .reward-back {
     width: 100%;
     cursor: pointer;
@@ -69,10 +65,17 @@
     background: #161616;
 }
 
-.reward-face .card,
-.reward-banger-face .card {
+.reward-stack :is(.reward-face, .reward-banger-face) .card {
     width: 100%;
     height: 100%;
+}
+
+@supports (zoom: calc(1px / 1px)) {
+    .reward-stack :is(.reward-face, .reward-banger-face) .card {
+        width: 300px;
+        height: 460px;
+        zoom: calc(var(--reward-width) / 300px);
+    }
 }
 
 .reward-face .card__controls,
@@ -84,9 +87,12 @@
     position: relative;
     z-index: 2;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 12px;
+    flex: none;
+    gap: 8px;
+    min-height: 44px;
 }
 
 .reward-controls[hidden],
@@ -94,17 +100,15 @@
     display: none;
 }
 
-.reward-actions {
-    min-height: 37px;
-}
-
-.reward-controls button button {
-    min-height: 37px;
-    padding: 6px 12px;
-    border: 1px solid #94c75d;
-    color: white;
-    background: #171d18;
-    cursor: pointer;
+.reward-controls .menu-action {
+    width: auto;
+    min-width: 88px;
+    min-height: 44px;
+    padding: 6px 14px;
+    border-color: #a53e37;
+    color: #ffa69e;
+    background-color: #390b09;
+    font-size: clamp(16px, 4vw, 21px);
 }
 
 .reward-controls button:disabled {
@@ -116,7 +120,7 @@
     position: static;
     min-width: 3em;
     padding: 0;
-    font-size: 36px;
+    font-size: clamp(20px, 5vw, 36px);
     color: white;
     transform: none;
 }
@@ -143,6 +147,7 @@ body:has(#cards-reward) .units {
 
 @media (prefers-reduced-motion: reduce) {
     .reward-flip { transition: none; }
+    .reward-title { animation: none; }
 }
 
 .--slide-out-bottom {

@@ -11,12 +11,22 @@ const SOUL_ICON = "💎";
 const makeButton = (parent, label, action) => {
     const button = document.createElement("button");
     button.type = "button";
+    button.className = "menu-action";
     button.textContent = label;
     button.addEventListener("click", event => {
         if (event.detail <= 1) action();
     });
     parent.append(button);
     return button;
+};
+
+const drawRewardTitle = (screen, label) => {
+    const title = document.createElement("h2");
+    title.id = "cards-reward-title";
+    title.className = "reward-title rts-title";
+    title.textContent = label;
+    screen.setAttribute("aria-labelledby", title.id);
+    screen.append(title);
 };
 
 const animateSoul = progress => {
@@ -108,6 +118,7 @@ const drawClosedSound = (screen, reward, finish) => {
         return;
     }
 
+    drawRewardTitle(screen, "Distribute rewards");
     const top = document.createElement("div");
     top.className = "reward-controls";
     screen.append(top);
@@ -219,7 +230,6 @@ const drawCardsReward = rave => {
     screen.className = "cards-reward --visible";
     screen.setAttribute("role", "dialog");
     screen.setAttribute("aria-modal", "true");
-    screen.setAttribute("aria-label", "Rave rewards");
 
     const finish = () => {
         if (game.event.rave !== rave || rave.status !== "reward" || reward.openCards.size || reward.closedCards.size) return;
@@ -254,9 +264,7 @@ const drawCardsReward = rave => {
         showClosed();
         return;
     }
-    const title = document.createElement("h2");
-    title.textContent = "Choose a banger";
-    screen.append(title);
+    drawRewardTitle(screen, "Choose a banger");
     document.body.append(screen);
     const bangers = createRewardStack(screen, "Choose a banger", choices, face => {
         face.classList.add("reward-banger-face");

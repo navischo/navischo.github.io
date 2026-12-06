@@ -36,6 +36,8 @@ const writePlayNotice = (message = "") => {
     if (notice) notice.textContent = message;
 };
 
+const tableOwnerId = game => game.alliance?.host ?? game.invasion?.host ?? game.player.id;
+
 const playSound = (sound, source, event) => {
     const {game, router} = win77;
     const {player, invasion} = game;
@@ -44,16 +46,18 @@ const playSound = (sound, source, event) => {
         !source.has(sound) || (source !== player.hand && source !== player.sound) ||
         (router.matchmaking && !["easy-prepare", "easy-lineup"].includes(step))) return;
 
-    const table = invasion?.invader === player.id ? invasion.table : game.table;
+    const isInvader = invasion?.invader === player.id;
+    const table = isInvader ? invasion.table : game.table;
+    const ownerId = isInvader ? invasion.invader : tableOwnerId(game);
     if (table.size >= LINEUP_LIMIT) {
         writePlayNotice("Lineup limit: 5 cards.");
         return;
     }
-    const due = stakeDue(table, player, sound);
+    const due = stakeDue(table, player, sound, ownerId);
     if (!win77.stakeSound(due, player)) {
         writePlayNotice("Not enough cards in your deck to pay for this slot.");
         if (!drawableCount(player) && ![...player.hand, ...player.sound]
-            .some(card => stakeDue(table, player, card) === 0)) {
+            .some(card => stakeDue(table, player, card, ownerId) === 0)) {
             finishIfOutOfSound(player, true, 0);
         }
         return;
@@ -286,8 +290,14 @@ const updHand = () => {
     initOneMoreBtn();
     const source = win77.game.player.hand;
     for (const [index, sound] of [...source].entries()) {
-        hand.children[index].querySelector("button")
-            .addEventListener("click", event => playSound(sound, source, event));
+        const face = hand.children[index];
+        face.querySelector(".js-card-controls button").addEventListener("click", event => {
+            event.stopPropagation();
+            playSound(sound, source, event);
+        });
+        face.addEventListener("click", event => {
+            if (!event.target.closest(".card__preview, .js-card-controls button")) playSound(sound, source, event);
+        });
     }
 }
 
@@ -295,7 +305,55 @@ const updHand = () => {
 win77.pokeButton.dia.goToPage("hud");
 
 
+const headerDepth = face => {
+    const card = face.querySelector(".card--sound");
+    const header = card?.querySelector(".card__sound-info");
+    if (!header) return 0;
+    const bounds = card.getBoundingClientRect();
+    const scale = bounds.width / card.offsetWidth;
+    return scale ? Math.ceil((header.getBoundingClientRect().bottom - bounds.top) / scale) : 0;
+};
+
+const positionLineupFaces = combination => {
+    const type = combination.dataset.combination;
+    let depth = 0;
+    for (const [index, face] of [...combination.children].entries()) {
+        face.style.marginTop = depth + "px";
+        if (type === "stack" || index === 0) depth += headerDepth(face);
+    }
+};
+
+const lineupResize = new ResizeObserver(entries => {
+    const combinations = new Set(entries.map(({target}) => target.closest(".table-lineup-combination")));
+    for (const combination of combinations) {
+        if (combination?.isConnected) positionLineupFaces(combination);
+    }
+});
+
+const drawLineupCombination = (parent, {type, cards, halfSlots}) => {
+    const combination = document.createElement("div");
+    combination.className = "table-lineup-combination";
+    combination.dataset.combination = type;
+    combination.style.setProperty("--half-slots", halfSlots);
+    parent.append(combination);
+    for (const [index, card] of cards.entries()) {
+        drawCard(combination, getCardElement, card);
+        const face = combination.lastElementChild;
+        const column = type === "bridge" ? [2, 1, 3][index] : type === "pair" ? index + 1 : 1;
+        face.style.gridColumnStart = column;
+        if (type !== "single") {
+            const info = face.querySelector(".card__sound-info");
+            lineupResize.observe(info);
+            lineupResize.observe(info.closest(".card--sound"));
+        }
+    }
+    positionLineupFaces(combination);
+};
+
 const drawStakedLineup = (node, table, ownerId) => {
+    for (const element of node.querySelectorAll(".table-lineup-combination .card--sound, .table-lineup-combination .card__sound-info")) {
+        lineupResize.unobserve(element);
+    }
     node.replaceChildren();
     const groups = new Map([[ownerId, []]]);
     for (const card of table) {
@@ -319,23 +377,18 @@ const drawStakedLineup = (node, table, ownerId) => {
         }
         const faces = document.createElement("div");
         faces.className = "table-lineup-faces";
-        let overlap = 0;
-        for (const {card, cost} of layoutLineup(cards).placements) {
-            drawCard(faces, getCardElement, card);
-            faces.lastElementChild.dataset.slotCost = cost;
-            overlap = cost === 0 ? overlap + 1 : 0;
-            faces.lastElementChild.style.marginTop = overlap * 114 + "px";
-        }
         group.append(backs, faces);
         node.append(group);
+        for (const combination of layoutLineup(cards).combinations) {
+            drawLineupCombination(faces, combination);
+        }
     }
     updateGenreHighlights(node, calculateLineup(table));
 };
 
 const updTable = () => {
     const {game} = win77;
-    drawStakedLineup(document.querySelector("#table"), game.table,
-        game.alliance?.host ?? game.invasion?.host ?? game.player.id);
+    drawStakedLineup(document.querySelector("#table"), game.table, tableOwnerId(game));
     if (game.invasion) {
         drawStakedLineup(document.querySelector("#table-invader"), game.invasion.table, game.invasion.invader);
     }

@@ -49,7 +49,7 @@ const getSoundCardMarkup = (cardData) => {
         <button>+</button>
     </div>
     ${getSoundInfo(cardData, duration, genres, title, deck)}
-    <a class="card__preview" ${cardData.credits ? `href="${cardData.credits}" target="_blank"` : ""}>
+    <a class="card__preview" ${cardData.credits ? `href="${cardData.credits}" target="_blank" rel="noopener noreferrer"` : ""}>
         <img class="card__preview-img" ${cardData.img ? `src="${cardData.img}"` : "hidden"} alt="">
     </a>
     ${getSoundInfo(cardData, duration, genres, title, deck, true)}
@@ -59,7 +59,6 @@ const getSoundCardMarkup = (cardData) => {
 const getSoundBack = (tag = "div") => {
     const back = document.createElement(tag);
     back.className = "sound-card-back";
-    back.textContent = "DNE";
     return back;
 };
 

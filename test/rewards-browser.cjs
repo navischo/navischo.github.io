@@ -1,12 +1,16 @@
 // Open local game.html in an isolated Chrome DevTools profile before running.
+// node test/rewards-browser.cjs [port] [base URL with trailing slash] [screenshot directory]
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
 const { connect, json } = require("./rave-browser.cjs");
 
 async function install() {
-    const { updHand } = await import("/js/cards/dom.cards.js");
-    const { initNextBtn } = await import("/js/router/router.module.js");
-    const { startPlayerTurn } = await import("/js/utils/finishRoundForPlayer.js");
-    const { countVictoryPoints } = await import("/js/theday/finishParticipation.js");
+    const load = file => import(new URL(file, location.href));
+    const { updHand } = await load("js/cards/dom.cards.js");
+    const { initNextBtn } = await load("js/router/router.module.js");
+    const { startPlayerTurn } = await load("js/utils/finishRoundForPlayer.js");
+    const { countVictoryPoints } = await load("js/theday/finishParticipation.js");
     const { game, router } = win77;
     const player = game.player;
     const $ = selector => document.querySelector(selector);
@@ -14,6 +18,10 @@ async function install() {
     const check = (value, label) => { if (!value) throw Error(label); };
     const move = (card, from, owner, zone) => win77.moveSoundToPlayer(card.id, from, owner, zone);
     const frame = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    const setGenres = (card, tags) => {
+        card.soundStat = {...card.soundStat, tags};
+        card.limits = (card.soundStat.duration ?? 0) + "m of " + tags.join(", ");
+    };
     const selectBanger = choose => (choose
         ? $(".swiper-slide-active .reward-banger-face")
         : buttons("#cards-reward button").find(button => button.textContent === "Skip")).click();
@@ -46,7 +54,7 @@ async function install() {
     window.rewardTest = {
         startingDeck: [...player.deck],
         async prepareAutomatic() {
-            const { getSoundDuration } = await import("/js/utils/setSoundStat.js");
+            const { getSoundDuration } = await load("js/utils/setSoundStat.js");
             check(!player.stakes.size && !$("#bottom-hand .js-stake-sound"), "Fresh bank and no separate Stake button");
             const firstStake = player.deck[0];
             const size = player.deck.length;
@@ -107,11 +115,11 @@ async function install() {
         },
 
         async slots() {
-            const { calculateLineup } = await import("/js/utils/matchGenreBonus.js");
+            const { calculateLineup } = await load("js/utils/matchGenreBonus.js");
             const cards = [...player.hand];
             const tags = [["techno", "house", "techno"], ["rock"], ["techno", "rock"], ["house"], ["techno", "house"]];
             cards.forEach((card, index) => { card.soundStat = {...card.soundStat, tags: tags[index]}; });
-            const paid = [1, 2, 3, 3, 3];
+            const paid = [1, 2, 2, 3, 3];
             const deck = [...player.deck];
             game.event.trends.add({...cards[0], id: "test-trend"});
             game.versusScore = 99999;
@@ -122,8 +130,160 @@ async function install() {
                 check(Number($("#player-score").textContent) === calculateLineup(game.table).totalStrength,
                     "Stakes are excluded from the score");
             }
-            check(buttons('#table [data-slot-cost="0"]').length === 1 &&
-                buttons('#table [data-slot-cost="1"]').length === 2, "Half and full overlap follow pair genres");
+            check(buttons("#table .table-lineup-combination").length === 2, "Layout follows the chosen partition");
+        },
+
+        async combinations() {
+            const { layoutLineup } = await load("js/cards/lineupSlots.js");
+            const fixture = (...tags) => tags.map((tags, id) => ({id, soundStat: {tags}}));
+            const checkCost = (halfSlots, ...tags) => {
+                const result = layoutLineup(fixture(...tags));
+                check(result.halfSlots === halfSlots && result.paidSlots === Math.ceil(halfSlots / 2),
+                    "Exact cost for tags " + JSON.stringify(tags));
+                return result;
+            };
+            checkCost(2, ["a"]);
+            checkCost(4, ["a"], ["b"]);
+            checkCost(3, ["a"], ["a"]);
+            checkCost(2, ["a", "b"], ["a", "b"]);
+            for (let count = 3; count <= 5; count++) {
+                check(checkCost(2, ...Array.from({length: count}, () => ["a"])).combinations[0].type === "stack",
+                    "Every card shares the stack genre");
+            }
+            const pairs = checkCost(6, ["a"], ["a"], ["b"], ["b"]);
+            check(pairs.paidSlots === 3 && pairs.combinations.length === 2 &&
+                pairs.combinations.every(combo => combo.type === "pair"),
+                "Two separate pairs round only after summing");
+            const bridge = checkCost(4, ["a"], ["b"], ["a", "b"]).combinations[0];
+            check(bridge.type === "bridge" && bridge.cards[0].id === 2, "Bridge center is determined by links");
+            checkCost(6, ["a"], ["a", "b"], ["b", "c"], ["c"]);
+
+            const { updTable } = await load("js/cards/dom.cards.js");
+            const cards = [...player.hand];
+            const tags = [["techno"], ["house"], ["techno", "house"]];
+            cards.slice(0, 3).forEach((card, index) => setGenres(card, tags[index]));
+            updHand();
+            game.versusScore = 99999;
+            for (const card of cards.slice(0, 3)) $("#bottom-hand #dne-card-" + card.id + " button").click();
+            function checkGeometry(kind, center) {
+                const group = $('#table [data-combination="' + kind + '"]');
+                const faces = [...group.children].map(node => node.querySelector(".card--sound"));
+                const rects = faces.map(face => face.getBoundingClientRect());
+                const headers = faces.map(face => face.querySelector(".card__sound-info").getBoundingClientRect());
+                for (const [i, header] of headers.entries()) {
+                    check(rects.slice(i + 1).every(rect =>
+                        rect.top + .1 >= header.bottom || rect.left >= header.right || rect.right <= header.left),
+                        "Every top header remains exposed");
+                }
+                check(Math.abs(group.getBoundingClientRect().width / rects[0].width - (kind === "bridge" ? 2 : 1)) < .02,
+                    "Visual width agrees with combo cost");
+                if (kind === "bridge") {
+                    check(faces[0].parentElement.id.endsWith(center.id) &&
+                        rects[1].left < rects[0].left && rects[2].left > rects[0].left &&
+                        rects[1].top === rects[2].top, "Two sides cover the center symmetrically below its header");
+                }
+            }
+            checkGeometry("bridge", cards[2]);
+            setGenres(cards[1], ["techno", "house"]);
+            updTable();
+            checkGeometry("stack");
+            for (const card of cards.slice(3)) {
+                setGenres(card, ["techno"]);
+                $("#bottom-hand #dne-card-" + card.id + " button").click();
+                checkGeometry("stack");
+            }
+            const firstHeader = $('#table [data-combination="stack"] .card__sound-info');
+            firstHeader.style.height = firstHeader.offsetHeight + 8 + "px";
+            await frame();
+            checkGeometry("stack");
+        },
+
+        async visual(stage) {
+            await document.fonts.ready;
+            await frame();
+            const title = $(".reward-title");
+            const stack = $(".reward-stack");
+            const rect = element => element.getBoundingClientRect();
+            const controls = buttons(".reward-controls button:not([hidden])")
+                .filter(button => rect(button).height > 0);
+            const active = stack.querySelector(".swiper-slide-active");
+            check(title && rect(title).top >= 0 && rect(title).bottom + 8 <= rect(stack).top,
+                "Animated title and shadows have space above the stack " +
+                JSON.stringify([innerWidth, innerHeight, rect(title).toJSON(), rect(stack).toJSON()]));
+            check(getComputedStyle(title).animationName === "title-rotation, font-shadow-404",
+                "Reward heading uses the start effects");
+            const face = active.querySelector(".card--sound");
+            check(Math.abs(rect(face).width - rect(stack).width) < 2 &&
+                Math.abs(rect(face).height - rect(stack).height) < 2, "The whole face fits inside the reward stack");
+            for (const button of controls) {
+                const bounds = rect(button);
+                check(bounds.height >= 44 && bounds.left >= 0 && bounds.right <= innerWidth &&
+                    bounds.top >= 0 && bounds.bottom <= innerHeight &&
+                    (bounds.top >= rect(stack).bottom || bounds.bottom <= rect(stack).top),
+                    "Visible reward buttons fit and clear the card");
+            }
+            if (stage === "banger") return;
+            const back = active.querySelector(".reward-back");
+            const stake = $(".table-stake-back");
+            const hidden = document.createElement("article");
+            hidden.className = "card card--sound --hide";
+            document.body.append(hidden);
+            try {
+                const style = getComputedStyle(back);
+                const source = new URL("img/sound-bg.jpg", location.href).href;
+                check(style.backgroundImage === 'url("' + source + '")' && style.backgroundSize === "contain" &&
+                    style.backgroundRepeat === "no-repeat" && !back.textContent &&
+                    getComputedStyle(hidden, "::before").backgroundImage === style.backgroundImage &&
+                    (!stake || getComputedStyle(stake).backgroundImage === style.backgroundImage),
+                    "Reward, stakes and hidden cards share one relative image source without tiling");
+                const image = new Image();
+                image.src = source;
+                await image.decode();
+            } finally {
+                hidden.remove();
+            }
+        },
+
+        handClicks() {
+            const [first, second, third, fourth, fifth] = [...player.hand];
+            const baseTags = [["techno"], ["techno", "house"], ["techno", "rock"], ["reggae"], ["jazz"]];
+            [...player.hand].forEach((card, index) => setGenres(card, baseTags[index]));
+            updHand();
+            game.versusScore = 99999;
+            const select = (card, selector) => $("#bottom-hand #dne-card-" + card.id + " " + selector);
+            const openingDeck = [...player.deck];
+            select(first, ".card__sound-genre").click();
+            check(game.table.has(first) && player.stakes.size === 1, "Genre label plays from the hand");
+            select(second, ".card__bonus").click();
+            check(game.table.has(second) && player.stakes.size === 2, "Nominal plays from the hand");
+            const pair = $("#table [data-combination=pair]");
+            const [lower, upper] = [...pair.children].map(face => face.querySelector(".card--sound"));
+            check(pair.offsetWidth === 450 &&
+                upper.getBoundingClientRect().top >= lower.querySelector(".card__sound-info").getBoundingClientRect().bottom,
+                "A half-overlap pair exposes the bottom card's complete header");
+            select(third, ".card--sound").click();
+            check(game.table.has(third) && player.stakes.size === 2 && player.deck[0] === openingDeck[2] &&
+                buttons("#table .table-stake-back").length === 2 &&
+                [...player.stakes].every((card, index) => card === openingDeck[index]),
+                "Pair-to-stack keeps both physical stakes and free card area plays");
+            const stack = $("#table [data-combination=stack]");
+            check(stack.children.length === 3 && Math.abs(stack.offsetWidth - 300) <= 1, "Overpay does not stretch the stack");
+            updHand();
+            updHand();
+            const plus = select(fourth, ".js-card-controls button");
+            plus.click();
+            plus.click();
+            check(game.table.size === 4 && player.stakes.size === 2, "Prepaid excess covers the next play and plus runs once");
+
+            const preview = select(fifth, ".card__preview");
+            check(preview.href && preview.target === "_blank" && preview.relList.contains("noopener") &&
+                preview.relList.contains("noreferrer"), "Album preview keeps a safe new-tab link");
+            const unchanged = [game.table.size, player.stakes.size, player.deck.length, game.totalScore, player.hand.size];
+            preview.href = "game.html?album-preview-test";
+            preview.querySelector("img").click();
+            check(JSON.stringify(unchanged) === JSON.stringify([
+                game.table.size, player.stakes.size, player.deck.length, game.totalScore, player.hand.size
+            ]), "Clicking the cover changes no game state");
         },
 
         shortage() {
@@ -204,7 +364,7 @@ async function install() {
                 "Bank captures the winner's and opponent's actual cards");
             const scoreStyle = getComputedStyle($("#player-score"));
             const progressStyle = getComputedStyle($(".reward-progress"));
-            check(["fontSize", "fontFamily", "textShadow"].every(key => scoreStyle[key] === progressStyle[key]),
+            check(["fontFamily", "textShadow"].every(key => scoreStyle[key] === progressStyle[key]),
                 "Exchange progress reuses the lineup score typography");
             const stack = $(".reward-stack");
             check(stack.swiper.params.effect === "cards" && !$(".reward-flip.--revealed"), "Swiper Cards starts face down");
@@ -318,20 +478,21 @@ async function install() {
 
 async function main() {
     const port = process.argv[2] ?? 9222;
-    const origin = new URL(process.argv[3] ?? "http://localhost:3000").origin;
+    const gameUrl = new URL("game.html", process.argv[3] ?? "http://localhost:3000/").href;
+    const screenshots = process.argv[4];
     const target = (await json("http://127.0.0.1:" + port + "/json/list"))
-        .find(tab => tab.type === "page" && tab.url.startsWith(origin + "/game.html"));
+        .find(tab => tab.type === "page" && tab.url.startsWith(gameUrl));
     assert.ok(target, "Open local game.html in the test profile first");
     const page = await connect(target.webSocketDebuggerUrl);
     const evaluate = async expression => {
-        const result = await page.send("Runtime.evaluate", {expression, awaitPromise: true, returnByValue: true});
+        const result = await page.send("Runtime.evaluate", {expression, awaitPromise: true, returnByValue: true, userGesture: true});
         if (result.exceptionDetails) throw Error(result.exceptionDetails.exception?.description ?? result.exceptionDetails.text);
         return result.result.value;
     };
 
     const loadGame = async () => {
         const query = "?rewards-test=" + Date.now();
-        await page.send("Page.navigate", {url: origin + "/game.html" + query});
+        await page.send("Page.navigate", {url: gameUrl + query});
         for (let attempt = 0; attempt < 150; attempt++) {
             if (await evaluate("location.search === " + JSON.stringify(query) +
                 " && document.readyState === 'complete' && Boolean(window.win77?.mm)").catch(() => false)) {
@@ -343,36 +504,93 @@ async function main() {
         }
         throw Error("The game did not initialize");
     };
+    const setViewport = (width, height, mobile = false) => page.send("Emulation.setDeviceMetricsOverride", {
+        width, height, deviceScaleFactor: 1, mobile
+    });
+    const capture = async name => {
+        if (!screenshots) return;
+        await evaluate("document.fonts.ready.then(() => true)");
+        await new Promise(resolve => setTimeout(resolve, 360));
+        const {data} = await page.send("Page.captureScreenshot", {format: "png", captureBeyondViewport: false});
+        fs.mkdirSync(screenshots, {recursive: true});
+        fs.writeFileSync(path.join(screenshots, name + ".png"), Buffer.from(data, "base64"));
+    };
     try {
         await page.send("Runtime.enable");
-        await page.send("Emulation.setDeviceMetricsOverride", {
-            width: 1280, height: 900, deviceScaleFactor: 1, mobile: false
-        });
+        await page.send("Page.bringToFront");
+        await page.send("Emulation.setFocusEmulationEnabled", {enabled: true});
+        await setViewport(1280, 800);
         await loadGame();
         await evaluate("rewardTest.partial()");
         const swipe = async bounds => {
-        const mouse = (type, x, button, buttons) => page.send("Input.dispatchMouseEvent", {
-            type, x, y: bounds.y, button, buttons, clickCount: 1
-        });
-        await mouse("mousePressed", bounds.x + bounds.width * .22, "left", 1);
-        for (let i = 1; i <= 8; i++) {
-            await mouse("mouseMoved", bounds.x + bounds.width * (.22 - i * .085), "none", 1);
-        }
-        await mouse("mouseReleased", bounds.x - bounds.width * .46, "left", 0);
-        await new Promise(resolve => setTimeout(resolve, 460));
+            const mouse = (type, x, button, buttons) => page.send("Input.dispatchMouseEvent", {
+                type, x, y: bounds.y, button, buttons, clickCount: 1
+            });
+            await mouse("mousePressed", bounds.x + bounds.width * .22, "left", 1);
+            for (let i = 1; i <= 8; i++) {
+                await mouse("mouseMoved", bounds.x + bounds.width * (.22 - i * .085), "none", 1);
+            }
+            await mouse("mouseReleased", bounds.x - bounds.width * .46, "left", 0);
+            await new Promise(resolve => setTimeout(resolve, 460));
         };
         await loadGame();
-        await swipe(await evaluate("rewardTest.prepareAutomatic()"));
+        const banger = await evaluate("rewardTest.prepareAutomatic()");
+        await evaluate('rewardTest.visual("banger")');
+        await capture("laptop-banger");
+        await swipe(banger);
         await evaluate("rewardTest.completeAutomatic()");
         await loadGame();
-        await swipe(await evaluate("rewardTest.prepareStack()"));
+        const closed = await evaluate("rewardTest.prepareStack()");
+        await evaluate('rewardTest.visual("closed")');
+        await capture("laptop-closed");
+        await swipe(closed);
         await evaluate("rewardTest.stack()");
-        for (const scenario of ["slots()", "shortage()", "refill()", "take()", "finish(true)", "finish(false)", "nextWithoutCards()"]) {
+        for (const scenario of ["slots()", "combinations()", "shortage()", "refill()", "take()", "finish(true)", "finish(false)", "nextWithoutCards()"]) {
             await loadGame();
             await evaluate("rewardTest." + scenario);
         }
+        await loadGame();
+        await evaluate("rewardTest.handClicks()");
+        const tabs = await json("http://127.0.0.1:" + port + "/json/list");
+        const album = tabs.find(tab => tab.url === gameUrl + "?album-preview-test");
+        assert.ok(album && album.id !== target.id, "Cover click opens a separate tab");
+        await page.send("Target.closeTarget", {targetId: album.id});
+        await capture("laptop-lineup");
+
+        await setViewport(390, 740, true);
+        await loadGame();
+        await evaluate("rewardTest.prepareAutomatic()");
+        await evaluate('rewardTest.visual("banger")');
+        await capture("phone-banger");
+        await loadGame();
+        await evaluate("rewardTest.prepareStack()");
+        await evaluate('rewardTest.visual("closed")');
+        await capture("phone-closed");
+        await evaluate('document.querySelector(".swiper-slide-active .reward-back").click()');
+        await evaluate('rewardTest.visual("revealed")');
+        await capture("phone-revealed");
+
+        await page.send("Input.dispatchKeyEvent", {type: "keyDown", key: "Tab", code: "Tab", windowsVirtualKeyCode: 9, modifiers: 8});
+        await page.send("Input.dispatchKeyEvent", {type: "keyUp", key: "Tab", code: "Tab", windowsVirtualKeyCode: 9, modifiers: 8});
+        await page.send("Input.dispatchKeyEvent", {type: "keyDown", key: "Tab", code: "Tab", windowsVirtualKeyCode: 9});
+        const drop = await evaluate(`(() => {
+            const drop = document.querySelector(".reward-actions button:nth-child(2)");
+            const take = drop.previousElementSibling;
+            const {x, y, width, height} = drop.getBoundingClientRect();
+            return {x: x + width / 2, y: y + height / 2, focus: drop.matches(":focus-visible"),
+                disabled: take.disabled, active: document.activeElement?.outerHTML.slice(0, 120)};
+        })()`);
+        assert.ok(drop.focus && drop.disabled, "Drop takes visible keyboard focus while Take is disabled " + JSON.stringify(drop));
+        await page.send("Input.dispatchKeyEvent", {type: "keyUp", key: "Tab", code: "Tab", windowsVirtualKeyCode: 9});
+        await page.send("Input.dispatchMouseEvent", {type: "mouseMoved", x: drop.x, y: drop.y});
+        await new Promise(resolve => setTimeout(resolve, 240));
+        assert.ok(await evaluate(`(() => {
+            const drop = document.querySelector(".reward-actions button:nth-child(2)");
+            return drop.matches(":hover") && getComputedStyle(drop).color === "rgb(255, 255, 0)";
+        })()`), "Drop gets the yellow hover accent");
+        await capture("phone-action-focus");
         assert.deepEqual(page.exceptions.map(error => error.exception?.description ?? error.text), []);
-        console.log("Chrome rewards checks passed: automatic stakes, slot discounts, shortage and refill, banger swipe, closed rewards, full hand, souls, and final screens.");
+        console.log("Chrome passed: combinations, hand clicks, album tab, stakes, reward swipes and actions, final screens, and laptop/phone layout.");
     } finally {
         page.close();
     }

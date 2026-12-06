@@ -427,9 +427,6 @@ body {
 .table-stake-back {
     flex: 0 0 300px;
     height: 460px;
-    align-content: start;
-    padding-top: 6px;
-    font-size: 29px;
 }
 
 .table-lineup-faces {
@@ -443,16 +440,17 @@ body {
     margin-top: 0;
 }
 
-.table-lineup-faces > * {
+.table-lineup-combination {
+    display: grid;
+    grid-template-columns: repeat(var(--half-slots), 150px);
+    align-items: start;
+}
+
+.table-lineup-combination > * {
+    isolation: isolate;
+    grid-row: 1;
+    grid-column-end: span 2;
     pointer-events: auto;
-}
-
-.table-lineup-faces > [data-slot-cost="1"] {
-    margin-left: -150px;
-}
-
-.table-lineup-faces > [data-slot-cost="0"] {
-    margin-left: -278px;
 }
 
 .table__cards::before {
