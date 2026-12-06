@@ -1,3 +1,6 @@
+import { initNokiaPopup } from "../hud/nokia.hud.js";
+import { closePopup } from "../popup/dom.popup.jquery.js";
+import { initMatchDJs } from "../cards/matchDJs.js";
 import { win77 } from "../dne-cli.js";
 import { drawCard, updHand } from "../cards/dom.cards.js";
 import { getCardElement } from "../cards/template.cards.js";
@@ -46,7 +49,7 @@ const initDNEPlayersSet = () => {
 win77.players = initDNEPlayersSet();
 
 const invitePlayer = (id) => {
-    if (win77.findPlayerObj(id)) return false;
+    if (win77.router.botMatch || win77.findPlayerObj(id)) return false;
     if (win77.lobby.size + 1 >= DECK_IDS.length) {
         window.alert("Local play supports three players and one sound deck per player.");
         return false;
@@ -234,6 +237,7 @@ const initMatchMaking = () => {
         document.removeEventListener("keydown", closeMatchmakingPageHandler);
     };
     const openMatchmakingPage = () => {
+        if (win77.router.botMatch) return;
         updPlayer(win77.game.player.id);
         parent.classList.add("--visible");
 
@@ -342,4 +346,69 @@ const initMatchMaking = () => {
     openMatchmakingBtn.addEventListener("click", openMatchmakingPage);
 }
 
-export { initMatchMaking, getMatchMakingOptionsMarkup, getEventParamsMarkup };
+const botNames = ["N", "E", "S"];
+const selectedBots = new Set();
+
+const showBotPhone = () => {
+    if (win77.router.matchmaking) return;
+    const phone = document.querySelector("#nokia-popup");
+    phone.replaceChildren();
+    initNokiaPopup({title: "CALL ME()", items: []});
+    const menu = phone.querySelector(".menu");
+    menu.parentElement.classList.add("mm-dial-phone");
+    menu.innerHTML = `
+        <form class="mm-dial">
+            <input id="mm-nickname" aria-label="Nickname" placeholder="N / E / S" maxlength="1" autocomplete="off" required>
+            <button type="submit">CALL</button>
+        </form>
+        <p class="mm-dial-status" aria-live="polite"></p>
+        <button type="button" class="mm-dial-start">START MATCH</button>
+    `;
+    const input = menu.querySelector("input");
+    const status = menu.querySelector(".mm-dial-status");
+    const start = menu.querySelector(".mm-dial-start");
+    const refresh = () => {
+        status.textContent = [...selectedBots].join(" · ");
+        start.disabled = !selectedBots.size || win77.lobby.size > 0 || win77.game.over;
+    };
+    refresh();
+    menu.querySelector("form").addEventListener("submit", event => {
+        event.preventDefault();
+        const nick = input.value.trim().toUpperCase();
+        if (!botNames.includes(nick) || win77.findPlayerObj(nick)) {
+            status.textContent = "Choose N, E or S.";
+            input.select();
+            return;
+        }
+        selectedBots.add(nick);
+        refresh();
+        input.value = "";
+        input.focus();
+    });
+    start.addEventListener("click", () => {
+        const {game, router} = win77;
+        if (router.matchmaking || game.over || win77.lobby.size ||
+            game.table.size || game.player.finished || game.player.buyOffer ||
+            (game.event.rave && game.event.rave.status !== "complete")) {
+            status.textContent = "Fresh table only.";
+            return;
+        }
+        router.botMatch = {humanId: game.player.id};
+        game.options.enableGuestPhase = false;
+        game.player.balance.skillPoints = 0;
+        for (const nick of selectedBots) {
+            const player = initPlayer(nick, nick);
+            player.bot = nick;
+            player.balance.skillPoints = 0;
+            win77.lobby.add(player);
+            router.playersQueue.push(nick);
+        }
+        initMatchDJs([game.player, ...win77.lobby]);
+        closePopup();
+        initNextBtn();
+        updBalanceNode();
+        initInventory();
+    });
+};
+
+export { showBotPhone, initMatchMaking, getMatchMakingOptionsMarkup, getEventParamsMarkup };

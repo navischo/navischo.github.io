@@ -43,8 +43,9 @@ const playSound = (sound, source, event) => {
     const {game, router} = win77;
     const {player, invasion} = game;
     const step = router.currentPipe?.stepId;
-    if (event.detail > 1 || !event.currentTarget.isConnected || !canPlaySound() ||
-        !source.has(sound) || (source !== player.hand && source !== player.sound) ||
+    const storedSound = router.botMatch && [...player.soundUnderDJs.values()].includes(source);
+    if ((event && (player.bot || event.detail > 1 || !event.currentTarget.isConnected)) || !canPlaySound() ||
+        !source.has(sound) || (source !== player.hand && source !== player.sound && !storedSound) ||
         (router.matchmaking && !["easy-prepare", "easy-lineup"].includes(step))) return;
 
     const isInvader = invasion?.invader === player.id;
@@ -79,6 +80,10 @@ const playSound = (sound, source, event) => {
     updHand();
     if (source === player.sound) initInventory();
 
+    if (router.botMatch) {
+        win77.refreshBotControls();
+        return table.has(sound);
+    }
     if (finishIfOutOfSound(player, true)) return;
     if (!game.invasion && game.totalScore <= game.versusScore && !player.hand.size) {
         if (!router.matchmaking || !game.alliance) {
@@ -289,6 +294,7 @@ const updHand = () => {
     const hand = document.querySelector("#bottom-hand");
     hand.innerHTML = ``;
 
+    if (win77.router.botMatch && win77.game.player.bot) return;
     drawLootCards(win77.game.player.hand, "#bottom-hand");
 
     initOneMoreBtn();
@@ -304,6 +310,11 @@ const updHand = () => {
         });
     }
 }
+
+win77.pokeButton.dia.renderMatchHand = updHand;
+win77.pokeButton.dia.playStoredSound = (sound, source) => {
+    if (!win77.game.player.bot) playSound(sound, source);
+};
 
 // preparePlayPage();
 win77.pokeButton.dia.goToPage("hud");
@@ -374,6 +385,12 @@ const drawStakedLineup = (node, table, ownerId, partnerId) => {
         const group = document.createElement("div");
         group.className = "table-staked-lineup";
         group.dataset.owner = id;
+        if (win77.router.botMatch) {
+            const label = document.createElement("span");
+            label.className = "mm-lineup-name";
+            label.textContent = id;
+            group.append(label);
+        }
         const backs = document.createElement("div");
         backs.className = "table-stakes";
         backs.setAttribute("aria-label", "Paid slots: " + (soundSlots + soulSlots));
@@ -405,4 +422,4 @@ const updTable = () => {
 }
 updTable();
 
-export {drawLootCards, drawCard, updHand, updTable};
+export {drawLootCards, drawCard, playSound, updHand, updTable};

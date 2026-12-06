@@ -115,7 +115,7 @@ const initGame = () => {
 win77.setGame(initGame());
 
 //=> 2. Игрок выбрал стартовые карты
-const initPlayer = (id = null) => {
+const initPlayer = (id = null, assignedDeck = null) => {
     // console.log(`
     //       _____                    _____                    _____                    _____                            _____                _____                    _____                    _____                _____                    _____
     //      /\\    \\                  /\\    \\                  /\\    \\                  /\\    \\                          /\\    \\              /\\    \\                  /\\    \\                  /\\    \\              /\\    \\                  /\\    \\
@@ -148,13 +148,13 @@ const initPlayer = (id = null) => {
     if (participants.some(player => player.id === savedLogin)) {
         throw new Error("Player already has a deck");
     }
-    const deckId = DECK_IDS.find(deck => !participants.some(player => player.deckId === deck));
+    const deckId = assignedDeck ?? DECK_IDS.find(deck => !participants.some(player => player.deckId === deck));
     if (!deckId) {
         throw new Error("All three digital sound decks are assigned");
     }
 
     const savedLvl = +localStorage.getItem(`${savedLogin}-lvl`) ? +localStorage.getItem(`${savedLogin}-lvl`) : 0;
-    document.querySelector("body").dataset.lvl = `${savedLvl}`;
+    if (!assignedDeck) document.querySelector("body").dataset.lvl = `${savedLvl}`;
     // console.log(savedLvl ? `Level ${savedLvl} was restored from LocalStorage. Good luck in your journey!` : `Your start from lvl 0`, savedBankroll);
     const playerSpaceId = localStorage.getItem("my-space-id");
 

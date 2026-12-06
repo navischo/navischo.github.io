@@ -32,14 +32,14 @@ const readyToStart = () => {
         body.classList.add(`${className}`);
         console.log(`Please, solve dialog in your HUD`);
         dialog.init(dialog.DIALOG_ID.start);
-        openPopup("#dialog-popup");
+        if (!win77.router.botMatch) openPopup("#dialog-popup");
         document.querySelector("#rts-btn")
             .onclick = () => openPopup("#dialog-popup");
     }
 };
 
 const isItWin = () => {
-    if (win77.game.totalScore > win77.game.versusScore) {
+    if (win77.game.totalScore > win77.game.versusScore && !win77.game.player.bot && !win77.game.invasion) {
         console.log("You can become executive of this event. Just accept dialog");
         readyToStart();
     }
@@ -91,7 +91,10 @@ const updScore = (bonus = 0) => {
     const {table, alliance, invasion, event, player} = win77.game;
     if (event.rave?.status !== "settling") {
         const host = alliance?.host ?? invasion?.host;
-        applyLineupScore(table, host ? win77.findPlayerObj(host) : player);
+        const countedTable = win77.router.botMatch && event.defeatedLineup
+            ? [...table].filter(card => !event.defeatedLineup.has(card))
+            : table;
+        applyLineupScore(countedTable, host ? win77.findPlayerObj(host) : player);
         if (invasion) {
             applyLineupScore(invasion.table, win77.findPlayerObj(invasion.invader));
         }

@@ -4,6 +4,7 @@ import { win77 } from "../dne-cli.js";
 import { updTable, updHand } from "../cards/dom.cards.js";
 import { moveCardBackAfterRent } from "../utils/getCardById.js";
 import { matchEventIncome, matchLootBonus, matchCrewBonus } from "./const.theday.js";
+import { settleMatchDJs } from "../cards/matchDJs.js";
 import { drawCheck } from "./check.theday.js";
 import { collectSoundReward } from "../utils/selectCardToSave.js";
 import { drawCardsReward } from "../utils/giveCardsReward.js";
@@ -107,6 +108,9 @@ const reloadTheday = (rave = win77.game.event.rave) => {
     }
 
     win77.giveEnergyPointsToPlayer(1);
+    if (win77.router.botMatch) {
+        for (const card of settleMatchDJs(player)) monsterCards.add(card);
+    }
     rave.reward = collectSoundReward(winningLineupSize);
     rave.reward.monsterCards = monsterCards;
     const result = {...win77.game.event.result};
@@ -141,7 +145,8 @@ const reloadTheday = (rave = win77.game.event.rave) => {
     win77.resetSetting?.();
     win77.getAchievement("fortune");
     rave.status = "reward";
-    drawCheck(result, "body", {onClose: () => drawCardsReward(rave)});
+    if (win77.router.botMatch) drawCardsReward(rave);
+    else drawCheck(result, "body", {onClose: () => drawCardsReward(rave)});
     return true;
 }
 

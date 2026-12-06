@@ -19,7 +19,11 @@ const setupTheday = (budget = 5000) => {
         return false;
     }
 
-    const lineup = Array.from(win77.game.table, card => ({line: card, time: getSoundDuration(card)}));
+    const {game, router} = win77;
+    const played = router.botMatch
+        ? [...game.table].filter(card => !game.event.defeatedLineup?.has(card))
+        : game.table;
+    const lineup = Array.from(played, card => ({line: card, time: getSoundDuration(card)}));
     let lineupLength = lineup.reduce((total, {time}) => Math.min(total + time, Number.MAX_SAFE_INTEGER), 0);
     const maxTime = Number(win77.game.options?.maxTime);
     if (Number.isFinite(maxTime) && maxTime > 0) {

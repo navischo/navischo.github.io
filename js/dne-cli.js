@@ -78,16 +78,18 @@ class DNECli {
     }
 
     updDeckHUD() {
+        this.updateMatchRoster?.();
         document.querySelectorAll(".js-deck-balance").forEach(node => {
             node.textContent = this.game.player.deck.length;
         });
     }
 
     updSoulStakeHUD() {
+        this.updateMatchRoster?.();
         const souls = document.querySelector(".js-skill-points-balance");
         if (!souls) return;
         souls.textContent = this.game.player.balance.skillPoints;
-        souls.disabled = !canStakeSoul(this.game, this.router);
+        souls.disabled = Boolean(this.game.player.bot) || !canStakeSoul(this.game, this.router);
     }
 
     updBalanceHUD() {

@@ -1,3 +1,4 @@
+import { afterMatchReward } from "../router/botMatch.js";
 import { win77 } from "../dne-cli.js";
 import { HAND_LIMIT } from "../cards/playerDeck.js";
 import { awardSouls, soulRoom } from "../cards/soulStakes.js";
@@ -243,7 +244,10 @@ const drawCardsReward = rave => {
         rave.status = "complete";
         if (reward.respawnPlayerId) win77.fillPlayersHand(reward.respawnPlayerId);
         win77.pokeButton.dia.goToPage(PAGE_NAMES.play);
-        if (win77.router.matchmaking) {
+        if (win77.router.botMatch) {
+            updHand();
+            afterMatchReward();
+        } else if (win77.router.matchmaking) {
             win77.router.enableNext();
             updHand();
             if (!rave.guestPhase) win77.router.nextStep();
@@ -261,6 +265,20 @@ const drawCardsReward = rave => {
     };
 
     const choices = bangerChoices(reward);
+    if (win77.router.botMatch && reward.owner.bot) {
+        const best = choices.sort((a, b) => (Number(b.bonus) || 0) - (Number(a.bonus) || 0))[0];
+        settleOpenSound(reward, best);
+        const exchange = Math.min(Math.floor(reward.closedCards.size / 3), soulRoom(reward.owner)) * 3;
+        let index = 0;
+        for (const card of reward.closedCards) {
+            const destination = index++ < exchange ? "deck" : "hand";
+            win77.moveSoundToPlayer(card.id, reward.closedCards, reward.owner, destination) ||
+                win77.moveSoundToPlayer(card.id, reward.closedCards, reward.owner, "deck");
+        }
+        awardSouls(reward.owner, exchange / 3);
+        finish();
+        return;
+    }
     if (!choices.length) {
         showClosed();
         return;

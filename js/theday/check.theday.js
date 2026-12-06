@@ -8,7 +8,7 @@ const drawCheck = (data, parent = "body", {final = false, onClose} = {}) => {
         const keys = document.createElement("div");
         const points = document.createElement("div");
         points.className = "check-clone__points";
-        Object.entries(data).forEach(([key, value], row) => {
+        (Array.isArray(data) ? data : Object.entries(data)).forEach(([key, value], row) => {
             [final ? key : key.toUpperCase(), value].forEach((text, column) => {
                 const cell = document.createElement("p");
                 cell.className = "check-clone__text-" + index + " fw-ad-" + (row + 1);

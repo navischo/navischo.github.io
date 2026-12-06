@@ -50,7 +50,7 @@ import {dialog} from "./hud/dialog.hud.js";
 import {initCollector} from "./utils/initCollector.js";
 import {initSettingOptionsUpdate} from "./utils/updSettingOptions.js";
 import {initGameBoy} from "./utils/initGameBoy.js";
-import {initMatchMaking} from "./router/initMatchMaking.js";
+import {initMatchMaking, showBotPhone} from "./router/initMatchMaking.js";
 import {initRoller} from "./utils/initTinder.js";
 import {makeWallSprayable} from "./utils/makeWallSprayable.js";
 import {initTerminal} from "./utils/initTerminal.js";
@@ -76,7 +76,9 @@ const initApp = () => {
 
     $('.js-phone').magnificPopup({
         type: 'inline',
-        midClick: true
+        midClick: true,
+        focus: '#mm-nickname',
+        callbacks: { beforeOpen: showBotPhone }
     });
     const fon = document.querySelector(".js-phone");
     fon.addEventListener("click", () => {

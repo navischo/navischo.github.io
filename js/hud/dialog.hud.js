@@ -1,3 +1,4 @@
+import { tryBotInvasion } from "../router/botMatch.js";
 import { canBuySound, openSoundBuy } from "./soundBuy.hud.js";
 import { win77 } from "../dne-cli.js";
 import { updHand } from "../cards/dom.cards.js";
@@ -50,6 +51,7 @@ Ready to start event?
                     if (!canStartRave()) {
                         return;
                     }
+                    if (tryBotInvasion()) return true;
                     // начало второй фазы, вырезать в отдельную функцию и включить, если параметр второй фазы тру
                     // по умолчанию здесь просто даем души и перезапускаем день
                     console.log("Lets Rave");

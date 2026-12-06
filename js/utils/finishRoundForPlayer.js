@@ -1,3 +1,4 @@
+import { resetDJTurn } from "../cards/matchDJs.js";
 import { draftForTurn } from "../cards/playerDeck.js";
 import { win77 } from "../dne-cli.js";
 import { updHand, updTable } from "../cards/dom.cards.js";
@@ -20,6 +21,7 @@ const lightWalkingPlayer = () => {
 const startPlayerTurn = () => {
     const player = win77.findPlayerObj(win77.router.currentPlayerInQueue);
     if (!player || player.finished || win77.game.over) return;
+    resetDJTurn(player);
     draftForTurn(player, win77.game.turn);
     win77.checkDeckAfterAction(player);
     updTable();
@@ -49,7 +51,7 @@ const finishRoundForPlayer = () => {
         game.round++;
     }
     startPlayerTurn();
-    if (router.matchmaking && win77.lobby.size && !game.player.finished) lightWalkingPlayer();
+    if (router.matchmaking && !router.botMatch && win77.lobby.size && !game.player.finished) lightWalkingPlayer();
 };
 
 

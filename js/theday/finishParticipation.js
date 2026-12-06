@@ -1,3 +1,4 @@
+import { discardMatchCrew, DJ_FINISH_SOULS } from "../cards/matchDJs.js";
 import { win77 } from "../dne-cli.js";
 import { checkDeckExhaustion } from "../cards/playerDeck.js";
 import { ownedSouls, returnSoulStakes } from "../cards/soulStakes.js";
@@ -24,6 +25,30 @@ const countVictoryPoints = (player, game) => {
     return owned.size + 3 * ownedSouls(player);
 };
 
+const finishMatchIfReady = () => {
+    const {game, router} = win77;
+    if (!router.botMatch || game.over) return false;
+    const players = router.playersQueue.map(id => win77.findPlayerObj(id));
+    const remaining = players.filter(player => !player.finished);
+    const reachedSoulGoal = players.some(player => ownedSouls(player) >= DJ_FINISH_SOULS);
+    if (remaining.length > 1 && !reachedSoulGoal) return false;
+    const standings = players.map(player => ({
+        id: player.id,
+        points: player.finished?.points ?? countVictoryPoints(player, game)
+    })).sort((a, b) => b.points - a.points);
+    const winners = remaining.length === 1 && !reachedSoulGoal
+        ? [remaining[0].id]
+        : standings.filter(player => player.points === standings[0].points).map(player => player.id);
+    game.over = true;
+    game.final = {standings, winners, winnerId: winners[0]};
+    router.stopTiming?.();
+    router.nextBtn?.classList.remove("--visible");
+    win77.refreshBotControls();
+    closePopup();
+    drawCheck(standings.map(({id, points}) => [id, points]), "body", {final: true});
+    return true;
+};
+
 const finishIfOutOfSound = (player, afterPlay = false, availableCards) => {
     const { game, router } = win77;
     const rave = game.event.rave;
@@ -38,6 +63,14 @@ const finishIfOutOfSound = (player, afterPlay = false, availableCards) => {
     const points = countVictoryPoints(player, game);
     const refundedSouls = returnSoulStakes([player]);
     player.finished = {id: player.id, points};
+    if (router.botMatch) {
+        for (const card of player.stakes) win77.moveSoundToPlayer(card.id, player.stakes, player, "discard");
+        discardMatchCrew(player);
+        win77.updSoulStakeHUD();
+        win77.updateMatchRoster();
+        if (!finishMatchIfReady()) router.advanceToPreparation();
+        return true;
+    }
     const remaining = router.matchmaking
         ? [game.player, ...win77.lobby].filter(candidate => !candidate.finished)
         : [];
@@ -61,4 +94,4 @@ const finishIfOutOfSound = (player, afterPlay = false, availableCards) => {
     return true;
 };
 
-export { countVictoryPoints, finishIfOutOfSound };
+export { countVictoryPoints, finishIfOutOfSound, finishMatchIfReady };

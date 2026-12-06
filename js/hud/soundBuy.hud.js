@@ -6,7 +6,7 @@ import { closePopup, openPopup } from "../popup/dom.popup.jquery.js";
 const canBuySound = () => {
     const { player, table, event, invasion } = win77.game;
     const step = win77.router.currentPipe?.stepId;
-    return !win77.game.over && !player.finished && player.id === win77.router.currentPlayerInQueue && !invasion &&
+    return !win77.game.over && !player.bot && !player.finished && player.id === win77.router.currentPlayerInQueue && !invasion &&
         !player.buyOffer && !table.size &&
         (!event.rave || event.rave.status === "complete") &&
         (!step || step === "easy-prepare" || step === "easy-lineup") &&

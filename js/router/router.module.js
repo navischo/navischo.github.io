@@ -1,3 +1,6 @@
+import { botAction, canHumanInvade, humanInvade } from "./botMatch.js";
+import { finishIfOutOfSound } from "../theday/finishParticipation.js";
+import { abandonLineup } from "../hud/dialog.hud.js";
 import { swiper } from "../swiper/swiper.module.js";
 import { win77 } from "../dne-cli.js";
 import { PAGE_NAMES, PIPELINES } from "./const.router.js";
@@ -106,6 +109,7 @@ win77.router.stopEventTiming = () => {
 
 const setTiming = (pipeObj) => {
     stopTiming();
+    if (win77.router.botMatch) return;
     const rave = pipeObj.stepId === "easy-event" ? win77.game.event.rave : null;
     let sec = Math.ceil(rave ? win77.game.event.lineupLength : pipeObj.sec);
     const parent = document.querySelector("body");
@@ -191,13 +195,16 @@ const initNextBtn = () => {
     // document.querySelector("#one-more").classList.add("fw-d-none-i");
     win77.router.nextBtn = document.querySelector("#next-btn");
     win77.router.nextBtn.classList.add("--visible");
+    if (win77.router.botMatch) goToPage("play");
     win77.router.currentPage = "play";
     win77.router.currentPipe = win77.router.pipeline[0];
     win77.updSoulStakeHUD();
 
     win77.router.pipeline[1].onInit = () => {
         console.log("onInit is works", win77.router.pipeline[1], win77.game.lobby);
-        if (win77.lobby.size > 0) {
+        if (win77.router.botMatch) {
+            refreshBotControls();
+        } else if (win77.lobby.size > 0) {
             addOptionalNextBtn("invade", () => {
                 console.log("Someone want to invade your event");
                 callInvader();
@@ -243,6 +250,8 @@ const initNextBtn = () => {
             } else {
                 hideArrows();
             }
+            refreshBotControls();
+            botAction();
         }
     }
 
@@ -251,9 +260,38 @@ const initNextBtn = () => {
         win77.router.currentPipe.disableNext = false;
         win77.router.changePage(setTiming);
     };
-    win77.router.nextBtn.addEventListener("click", win77.router.nextStep);
+    if (win77.router.botMatch) {
+        win77.router.nextBtn.addEventListener("click", () => {
+            if (!win77.game.player.bot) win77.router.nextStep();
+        });
+    } else win77.router.nextBtn.addEventListener("click", win77.router.nextStep);
     startPlayerTurn();
+    refreshBotControls();
 }
+
+const refreshBotControls = () => {
+    const {game, router} = win77;
+    if (!router.botMatch) return;
+    win77.renderMatchDJs?.();
+    const playerIsBot = Boolean(game.player.bot);
+    const lineup = router.currentPipe?.stepId === "easy-lineup";
+    document.body.classList.toggle("mm-bot-turn", playerIsBot);
+    document.body.classList.toggle("mm-bot-match", true);
+    const controls = [
+        ["invade", !game.over && canHumanInvade(), humanInvade],
+        ["new-match", game.over, () => window.location.reload()],
+        ["skip-turn", !game.over && lineup && !playerIsBot && !game.invasion &&
+            (!game.event.rave || game.event.rave.status === "complete"), () => {
+            if (!finishIfOutOfSound(game.player, true)) abandonLineup();
+        }]
+    ];
+    for (const [id, visible, action] of controls) {
+        const button = document.getElementById(id);
+        if (visible && !button) addOptionalNextBtn(id, action);
+        else if (!visible) button?.remove();
+    }
+};
+win77.refreshBotControls = refreshBotControls;
 
 const hideArrows = () => body.classList.add("hide-arrows");
 const showArrows = () => body.classList.remove("hide-arrows");

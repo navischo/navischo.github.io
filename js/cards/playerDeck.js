@@ -20,13 +20,16 @@ const createSoundInstance = (template, ownerId, id = template.id) => ({
 
 const initPlayerDeck = (player, catalog, deckId) => {
     if (player.deckId) return;
-    if (!DECK_IDS.includes(deckId)) throw new RangeError("Unknown sound deck: " + deckId);
+    if (deckId !== "S" && !DECK_IDS.includes(deckId)) throw new RangeError("Unknown sound deck: " + deckId);
     const templates = [...catalog];
     const zero = templates.find(card => card.id === "demo-dimensional");
     if (!zero) throw new Error("Missing DIMENSIONAL sound template");
-    const cards = templates
-        .filter(card => card.deck === deckId)
-        .map(card => createSoundInstance(card, player.id));
+    const selected = deckId === "S"
+        ? shuffle(templates.filter(card => card !== zero && Number(card.bonus) >= 2 && Number(card.bonus) <= 9))
+            .slice(0, templates.filter(card => card.deck === "D").length)
+        : templates.filter(card => card.deck === deckId);
+    const cards = selected.map(card => createSoundInstance(card, player.id,
+        deckId === "S" ? `${card.id}-S` : card.id));
     shuffle(cards);
     player.deckId = deckId;
     player.deck = cards; // Top at index 0, bottom at the end.

@@ -30,6 +30,7 @@ const switchPlayer = (id) => {
     updHand();
     updExecutive();
     updTable();
+    win77.refreshBotControls?.();
 }
 
 export { switchPlayer };

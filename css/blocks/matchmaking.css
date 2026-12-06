@@ -376,3 +376,81 @@ content: "Start in..";
         border-radius: 0 0 0 0;
     }
 }
+
+#nokia.mm-dial-phone .title {
+    font-size: 11px;
+}
+.mm-dial-phone .menu {
+    padding: 4px 7px;
+    font: 12px/1.2 "JetBrains Mono", monospace;
+}
+.mm-dial {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px;
+}
+.mm-dial input {
+    color: inherit;
+    background: transparent;
+    font: inherit;
+    border: 1px solid currentColor;
+    padding: 3px;
+    width: 100%;
+    box-sizing: border-box;
+}
+.mm-dial-start, .mm-dial button {
+    font: inherit;
+    color: inherit;
+    border: 1px solid currentColor;
+    background: transparent;
+    cursor: pointer;
+    padding: 3px;
+}
+.mm-dial-status {
+    min-height: 1.2em;
+    margin: 4px 0;
+}
+.mm-dial-start:disabled {
+    opacity: .45;
+}
+.mm-bot-match .js-phone, .mm-bot-turn #one-more, .mm-bot-turn #sound-list,
+.mm-bot-turn #next-btn, .mm-bot-turn #rts-btn, .mm-bot-turn #react, .mm-bot-turn #pass {
+    display: none !important;
+}
+.mm-bot-match #matchmaking-list [data-player-id] {
+    display: block;
+    white-space: nowrap;
+}
+.mm-bot-match #matchmaking-list .mm-empty {
+    opacity: .45;
+}
+.mm-lineup-name {
+    display: block;
+    font-weight: bold;
+    margin-bottom: .35em;
+}
+.mm-djs {
+    max-width: 22rem;
+    max-height: min(35vh, 18rem);
+    overflow: auto;
+}
+.mm-djs summary {
+    cursor: pointer;
+}
+.mm-djs form label {
+    display: block;
+}
+.mm-djs label input {
+    margin-right: .45em;
+}
+.mm-bot-match .table__cards::before {
+    content: none;
+}
+.mm-djs [data-dj-type] > summary {
+    border-inline-start: 4px solid var(--dj-color, currentColor);
+    padding-inline-start: .4em;
+}
+.mm-djs [data-dj-type="summon"] { --dj-color: #54387f; }
+.mm-djs [data-dj-type="buff"] { --dj-color: #cc2d7d; }
+.mm-djs [data-dj-type="escape"] { --dj-color: #c32c31; }
+.mm-djs [data-dj-type="counter"] { --dj-color: #344795; }

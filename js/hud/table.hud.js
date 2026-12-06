@@ -25,6 +25,7 @@ const updExecutive = () => {
             table.dataset.owner = `${win77.game.alliance.host}+${win77.game.alliance.savior}`;
         }
         if (isInvasion) {
+            if (!isAlliance) table.dataset.owner = isInvasion.host;
             const invaderTable = document.querySelector("#table-invader");
             invaderTable.dataset.owner = `${win77.game.invasion.invader}`;
         }

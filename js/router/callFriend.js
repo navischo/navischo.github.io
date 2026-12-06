@@ -1,3 +1,4 @@
+import { afterInvasion, botAction } from "./botMatch.js";
 import { finishIfOutOfSound } from "../theday/finishParticipation.js";
 import { win77 } from "../dne-cli.js";
 import { initNokiaPopup } from "../hud/nokia.hud.js";
@@ -12,20 +13,13 @@ import { getSoundDuration } from "../utils/setSoundStat.js";
 
 
 const showRoles = () => {
-    const playerNodes = document.querySelectorAll(".js-player-state");
-    playerNodes.forEach((playerNode) => {
-        const playerId = playerNode.textContent;
-        if (win77.game.alliance) {
-            win77.game.alliance.savior.id === playerId ? playerNode.classList.add("--alliance") : "";
-            console.log("savior", win77.game.alliance.savior.id, playerId, playerNode);
-        }
-        if (win77.game.invasion) {
-            win77.game.invasion.invader.id === playerId ? playerNode.classList.add("--invader") : "";
-            console.log("invader", win77.game.invasion.invader.id, playerId, playerNode);
-        }
-    });
-}
-
+    const {alliance, invasion} = win77.game;
+    for (const node of document.querySelectorAll(".js-player-state")) {
+        const id = node.dataset.playerId ?? node.textContent;
+        node.classList.toggle("--alliance", alliance?.savior === id);
+        node.classList.toggle("--invader", invasion?.invader === id);
+    }
+};
 
 const getFriendItem = (name) => {
     return {
@@ -106,6 +100,7 @@ const callFriend = () => {
 }
 
 const react = () => {
+    if (!win77.game.invasion) return;
     if (win77.game.player.id === win77.game.invasion.invader) {
         win77.switchPlayer(win77.game.invasion.host);
         toggleNokiaBtn();
@@ -113,6 +108,7 @@ const react = () => {
         win77.switchPlayer(win77.game.invasion.invader);
         toggleNokiaBtn();
     }
+    botAction();
 }
 
 const pass = () => {
@@ -136,12 +132,12 @@ const pass = () => {
         if (invaderPassed) win77.switchPlayer(invasion.host);
     } else if (invaderPassed) {
         win77.switchPlayer(win77.game.invasion.host);
-        transferScoreFromTo(win77.game.invasion.invader, win77.game.invasion.host);
+        if (!win77.router.botMatch) transferScoreFromTo(win77.game.invasion.invader, win77.game.invasion.host);
         toggleNokiaBtn();
         console.log("You repelled the invasion");
     } else {
         win77.switchPlayer(win77.game.invasion.invader);
-        transferScoreFromTo(win77.game.invasion.host, win77.game.invasion.invader);
+        if (!win77.router.botMatch) transferScoreFromTo(win77.game.invasion.host, win77.game.invasion.invader);
         const hostTable = document.querySelector("#table");
         hostTable.dataset.owner = `${win77.game.invasion.invader}`;
         toggleNokiaBtn();
@@ -156,7 +152,7 @@ const pass = () => {
         console.log("You invade the event");
     }
 
-    document.querySelector("#invader-score").remove();
+    document.querySelector("#invader-score")?.remove();
     document.querySelector("#table-invader").remove();
     document.querySelector("#react").remove();
     document.querySelector("#pass").remove();
@@ -176,6 +172,11 @@ const pass = () => {
     }
     updTable();
     updScore();
+    if (win77.router.botMatch) {
+        document.querySelector("#nokia-popup").classList.remove("--red");
+        afterInvasion();
+        return;
+    }
     if (finishIfOutOfSound(win77.game.player, true)) return;
     const nokiaContainer = document.querySelector("#nokia-popup");
     nokiaContainer.classList.remove("--red");
@@ -186,44 +187,46 @@ const pass = () => {
     });
 }
 
-const getInvaderItem = (name) => {
-    return {
-        href: "#",
-        text: name,
-        callback: (e) => {
-            e.preventDefault();
-            win77.game.invasion = {
-                host: win77.game.alliance ? win77.game.alliance.host : win77.game.player.id,
-                invader: name,
-                table: new Set()
-            };
+const beginInvasion = name => {
+    const player = win77.findPlayerObj(name);
+    const {game, router} = win77;
+    if (!player || player === game.player || player.finished || game.invasion ||
+        router.currentPipe?.stepId !== "easy-lineup" || game.over ||
+        (game.event.rave && game.event.rave.status !== "complete")) return false;
 
-            const parent = document.querySelector(".table");
-            const tableNode = document.createElement("div");
-            const nextBtn = document.querySelector("#next-btn");
-            tableNode.id = "table-invader";
-            tableNode.classList.add("table__cards");
-            parent.appendChild(tableNode);
+    game.invasion = {
+        host: game.alliance?.host ?? game.player.id,
+        invader: name,
+        table: new Set()
+    };
+    const tableNode = document.createElement("div");
+    tableNode.id = "table-invader";
+    tableNode.classList.add("table__cards");
+    document.querySelector(".table").append(tableNode);
+    win77.switchPlayer(name);
+    showRoles();
+    closePopup();
+    document.querySelector("#invade")?.remove();
+    document.querySelector("#rts-btn").classList.add("fw-d-none-i");
+    toggleNokiaBtn();
+    document.querySelector("#next-btn").classList.add("--disabled");
+    addOptionalNextBtn("react", react);
+    addOptionalNextBtn("pass", pass);
+    document.querySelector("#react").classList.add("--red");
+    document.querySelector("#pass").classList.add("--red");
+    document.querySelector("#nokia-popup").classList.remove("--red");
+    botAction();
+    return true;
+};
 
-            win77.switchPlayer(win77.game.invasion.invader);
-            // win77.fillPlayersHand(); // no new cards for invader
-            updHand();
-            console.log("win77.game.invasion", win77.game.invasion.invader);
-            showRoles();
-            closePopup();
-            document.querySelector("#invade").remove();
-            document.querySelector("#rts-btn").classList.add("fw-d-none-i");
-            toggleNokiaBtn();
-            nextBtn.classList.add("--disabled");
-            addOptionalNextBtn("react", react);
-            addOptionalNextBtn("pass", pass);
-            document.querySelector("#react").classList.add("--red");
-            document.querySelector("#pass").classList.add("--red");
-            document.querySelector("#nokia-popup").classList.remove("--red");
-            console.log(`Invasion by ${win77.game.invasion.invader}`);
-        }
+const getInvaderItem = name => ({
+    href: "#",
+    text: name,
+    callback: event => {
+        event.preventDefault();
+        beginInvasion(name);
     }
-}
+});
 
 const callInvader = () => {
     console.log("Invaders list in your phone");
@@ -246,4 +249,4 @@ const callInvader = () => {
     openPopup("#nokia-popup");
 }
 
-export { callFriend, callInvader, updNokiaLobby, toggleNokiaBtn };
+export { beginInvasion, pass, react, callFriend, callInvader, updNokiaLobby, toggleNokiaBtn };
