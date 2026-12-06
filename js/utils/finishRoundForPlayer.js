@@ -1,6 +1,6 @@
 import { draftForTurn } from "../cards/playerDeck.js";
 import { win77 } from "../dne-cli.js";
-import { updHand } from "../cards/dom.cards.js";
+import { updHand, updTable } from "../cards/dom.cards.js";
 import { finishIfOutOfSound } from "../theday/finishParticipation.js";
 
 const lightWalkingPlayer = () => {
@@ -22,6 +22,7 @@ const startPlayerTurn = () => {
     if (!player || player.finished || win77.game.over) return;
     draftForTurn(player, win77.game.turn);
     win77.checkDeckAfterAction(player);
+    updTable();
     updHand();
     finishIfOutOfSound(player);
 };

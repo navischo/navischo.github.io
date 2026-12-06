@@ -108,7 +108,7 @@ async function run() {
             },
             moveCardById: noop, moveCardBackAfterRent: noop
         },
-        "cards/template.cards.js": {getCardElement: noop},
+        "cards/template.cards.js": {getCardElement: noop, getSoundBack: noop},
         "utils/initAchievements.js": {getAchievement: noop},
         "inInteraction/interface.inInteraction.js": {DUNGE_NAMES: ["test"]},
         "cards/dom.cards.js": {drawLootCards: noop, updTable: noop, updHand: noop},

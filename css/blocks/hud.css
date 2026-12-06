@@ -401,6 +401,60 @@ body {
 
 }
 
+.lineup-notice {
+    position: fixed;
+    top: 48px;
+    left: 50%;
+    z-index: 12;
+    width: max-content;
+    max-width: 95vw;
+    transform: translateX(-50%);
+    background: #151515;
+    color: white;
+}
+
+.table-staked-lineup {
+    position: relative;
+    width: max-content;
+}
+
+.table-stakes,
+.table-lineup-faces {
+    display: flex;
+    align-items: flex-start;
+}
+
+.table-stake-back {
+    flex: 0 0 300px;
+    height: 460px;
+    align-content: start;
+    padding-top: 6px;
+    font-size: 29px;
+}
+
+.table-lineup-faces {
+    position: relative;
+    margin-top: -414px;
+    padding: 0 0 12px 12px;
+    pointer-events: none;
+}
+
+.table-stakes:empty + .table-lineup-faces {
+    margin-top: 0;
+}
+
+.table-lineup-faces > * {
+    pointer-events: auto;
+}
+
+.table-lineup-faces > [data-slot-cost="1"] {
+    margin-left: -150px;
+}
+
+.table-lineup-faces > [data-slot-cost="0"] {
+    margin-left: -278px;
+}
+
 .table__cards::before {
     content: attr(data-owner);
 

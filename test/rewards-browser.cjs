@@ -14,15 +14,16 @@ async function install() {
     const check = (value, label) => { if (!value) throw Error(label); };
     const move = (card, from, owner, zone) => win77.moveSoundToPlayer(card.id, from, owner, zone);
     const frame = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-    const selectBanger = choose => buttons(".reward-bangers button").find(button =>
-        choose ? button.textContent !== "Skip" : button.textContent === "Skip").click();
+    const selectBanger = choose => (choose
+        ? $(".swiper-slide-active .reward-banger-face")
+        : buttons("#cards-reward button").find(button => button.textContent === "Skip")).click();
 
-    function setLastCard({success, hasCard = true}) {
+    function setLastCard({success, hasCard = true, payable = 0}) {
         const card = [...player.hand][0];
         for (const sound of [...player.hand]) {
             if (!hasCard || sound !== card) move(sound, player.hand, player, "discard");
         }
-        for (const sound of [...player.deck]) move(sound, player.deck, player, "discard");
+        for (const sound of player.deck.slice(payable)) move(sound, player.deck, player, "discard");
         player.deckPhase = "final";
         game.versusScore = success ? 0 : 9999;
         player.score = 0;
@@ -43,12 +44,110 @@ async function install() {
     }
 
     window.rewardTest = {
+        startingDeck: [...player.deck],
+        async prepareAutomatic() {
+            const { getSoundDuration } = await import("/js/utils/setSoundStat.js");
+            check(!player.stakes.size && !$("#bottom-hand .js-stake-sound"), "Fresh bank and no separate Stake button");
+            const firstStake = player.deck[0];
+            const size = player.deck.length;
+            const [first, second] = [...player.hand].filter(card => Number(card.bonus) > 0);
+            const click = card => $("#bottom-hand #dne-card-" + card.id + " button").click();
+            game.versusScore = 1000;
+            const firstButton = $("#bottom-hand #dne-card-" + first.id + " button");
+            firstButton.click();
+            firstButton.click();
+            check(game.table.size === 1 && game.table.has(first) && player.stakes.has(firstStake) &&
+                player.stakes.size === 1 && player.hand.size === 4 &&
+                Number($(".js-deck-balance").textContent) === size - 1, "Normal plus pays once with the top card");
+            const back = $("#table .table-stake-back");
+            const face = $("#table #dne-card-" + first.id);
+            check(back && !back.id && back.getBoundingClientRect().top < face.getBoundingClientRect().top,
+                "Real stake has a visible unlabelled back under the face");
+            game.versusScore = 0;
+            click(second);
+            const stakes = [...player.stakes];
+            check(stakes.every((card, i) => card === this.startingDeck[i]), "All stakes come from the top in order");
+            check(game.table.size === 2 && buttons("#table .card--sound").length === 2 &&
+                buttons("#table .table-stake-back").length === stakes.length, "Separate face and back counts");
+            const expectedTurn = game.turn;
+            confirm();
+            check(game.event.lineup.length === 2 && game.event.lineup.every(({line, time}) =>
+                (line === first || line === second) && time === getSoundDuration(line)),
+                "Only two playable faces enter duration calculation");
+            check(game.event.rave.reward.closedCards.size === stakes.length &&
+                stakes.every(card => game.event.rave.reward.closedCards.has(card)), "Receipt captures the actual bank");
+            const root = $(".reward-stack");
+            check(root.swiper.params.effect === "cards" && buttons(".reward-banger-face .card--sound").length === 2 &&
+                !$(".reward-banger-face [href], .reward-banger-face button"), "Banger faces use the card design without gameplay links");
+            this.automatic = {second, stakes, root, expectedTurn};
+            const rect = $(".swiper-slide-active .reward-banger-face").getBoundingClientRect();
+            return {x: rect.left + rect.width / 2, y: rect.top + rect.height / 2, width: rect.width};
+        },
+
+        async completeAutomatic() {
+            const {second, stakes, root, expectedTurn} = this.automatic;
+            const swiper = root.swiper;
+            check(swiper.activeIndex === 1 && !game.event.rave.reward.openSettled && game.turn === expectedTurn,
+                "Swiping a banger face changes the active slide without choosing");
+            const banger = $(".swiper-slide-active .reward-banger-face");
+            banger.click();
+            banger.click();
+            check(swiper.destroyed && player.hand.has(second) && second.wasBanger &&
+                !$(".reward-flip.--revealed"), "Click selects the visible banger and destroys the old Swiper");
+            for (const [index, stake] of stakes.entries()) {
+                check(game.turn === expectedTurn && game.event.rave.status === "reward" &&
+                    game.event.rave.reward.closedCards.has(stake), "Turn is locked while any real stake remains");
+                $(".swiper-slide-active .reward-back").click();
+                $(".reward-actions button:nth-child(2)").click();
+                check(player.discard.has(stake), "Distribution moves the same stake to discard");
+                if (index + 1 < stakes.length) await frame();
+            }
+            check(!$("#cards-reward") && game.event.rave.status === "complete" && game.turn === expectedTurn + 1,
+                "Only the last stake advances the turn");
+        },
+
+        async slots() {
+            const { calculateLineup } = await import("/js/utils/matchGenreBonus.js");
+            const cards = [...player.hand];
+            const tags = [["techno", "house", "techno"], ["rock"], ["techno", "rock"], ["house"], ["techno", "house"]];
+            cards.forEach((card, index) => { card.soundStat = {...card.soundStat, tags: tags[index]}; });
+            const paid = [1, 2, 3, 3, 3];
+            const deck = [...player.deck];
+            game.event.trends.add({...cards[0], id: "test-trend"});
+            game.versusScore = 99999;
+            for (const [index, card] of cards.entries()) {
+                $("#bottom-hand #dne-card-" + card.id + " button").click();
+                check(player.stakes.size === paid[index] && player.deck[0] === deck[paid[index]] &&
+                    buttons("#table .table-stake-back").length === paid[index], "Pay only missing whole slots");
+                check(Number($("#player-score").textContent) === calculateLineup(game.table).totalStrength,
+                    "Stakes are excluded from the score");
+            }
+            check(buttons('#table [data-slot-cost="0"]').length === 1 &&
+                buttons('#table [data-slot-cost="1"]').length === 2, "Half and full overlap follow pair genres");
+        },
+
+        shortage() {
+            const card = setLastCard({success: false});
+            const before = [...player.discard];
+            $("#bottom-hand #dne-card-" + card.id + " button").click();
+            check(player.hand.has(card) && !player.stakes.size && !game.table.size &&
+                before.every(item => player.discard.has(item)) && $(".check-screen--final"),
+                "An unaffordable lineup never partly mutates cards and can finish participation");
+        },
+
+        refill() {
+            const card = setLastCard({success: true});
+            player.deckPhase = "first";
+            const discarded = new Set(player.discard);
+            $("#bottom-hand #dne-card-" + card.id + " button").click();
+            check(player.deckPhase === "final" && player.stakes.size === 1 &&
+                discarded.has([...player.stakes][0]) && !player.discard.size &&
+                Number($(".js-deck-balance").textContent) === discarded.size - 1,
+                "Automatic payment uses the one legal refill and reports its final count");
+        },
         async partial() {
             check(game.options.enableGuestPhase === false, "Guest phase is off by default");
-            const stakeButton = $("#bottom-hand .js-stake-sound");
-            stakeButton.click();
-            check(player.stakes.size === 1 && player.hand.size === 4, "Stake via normal hand UI");
-            win77.stakeSound([...player.hand][0].id);
+            win77.stakeSound(2);
             const stakes = [...player.stakes];
             setLastCard({success: true});
             game.round = 999;
@@ -58,7 +157,7 @@ async function install() {
             $("#bottom-hand .js-card-controls button").click();
             check(!$(".check-screen--final"), "Last successful card can resolve");
             confirm();
-            check(!$(".reward-stack"), "Open reward precedes closed cards");
+            check($(".reward-banger-face") && !$(".reward-back"), "Open reward precedes closed cards");
             selectBanger(false);
             check(player.stakes.size === 0 && game.event.rave.reward.closedCards.has(stakes[0]),
                 "Own real stakes are in the reward");
@@ -85,13 +184,9 @@ async function install() {
             initNextBtn();
             router.nextStep();
             player.balance.skillPoints = 4;
-            const ownStake = [...player.hand][0];
-            win77.stakeSound(ownStake.id, player);
-            win77.giveCardsTo(player.id, 1);
-            for (let i = 0; i < 11; i++) {
-                if (!guest.hand.size) win77.giveCardsTo(guest.id, 5);
-                win77.stakeSound([...guest.hand][0].id, guest);
-            }
+            const ownStake = player.deck[0];
+            win77.stakeSound(1, player);
+            win77.stakeSound(11, guest);
             const expected = [ownStake, ...guest.stakes];
             const open = [...player.hand][0];
             game.versusScore = 0;
@@ -156,8 +251,8 @@ async function install() {
         },
 
         async take() {
-            const stake = [...player.hand][0];
-            win77.stakeSound(stake.id);
+            const stake = player.deck[0];
+            win77.stakeSound(1);
             setLastCard({success: true});
             $("#bottom-hand .js-card-controls button").click();
             confirm();
@@ -171,7 +266,7 @@ async function install() {
         },
 
         finish(success) {
-            const last = setLastCard({success});
+            const last = setLastCard({success, payable: 1});
             const tops = localStorage.getItem("tops");
             const before = countVictoryPoints(player, game);
             const zero = [...player.discard].find(card => card.templateId === "demo-dimensional");
@@ -185,12 +280,14 @@ async function install() {
                 confirm();
                 check(!$(".check-screen--final"), "Banger decision precedes the final");
                 selectBanger(false);
+                $(".swiper-slide-active .reward-back").click();
+                $(".reward-actions button:nth-child(2)").click();
                 check(player.discard.has(last), "Open card is settled before final scoring");
             } else {
                 check(game.jackpot.has(last), "Failed last lineup moves its card to the jackpot");
             }
             const result = $(".check-screen--final");
-            const points = player.discard.size + 3 * player.balance.skillPoints;
+            const points = player.discard.size + player.stakes.size + 3 * player.balance.skillPoints;
             check(result && result.querySelector(".check-clone-0 > div p").textContent === player.id &&
                 Number(result.querySelector(".check-clone-0 .check-clone__points p").textContent) === points,
                 "Final screen shows the finishing nickname and victory points");
@@ -253,8 +350,7 @@ async function main() {
         });
         await loadGame();
         await evaluate("rewardTest.partial()");
-        await loadGame();
-        const bounds = await evaluate("rewardTest.prepareStack()");
+        const swipe = async bounds => {
         const mouse = (type, x, button, buttons) => page.send("Input.dispatchMouseEvent", {
             type, x, y: bounds.y, button, buttons, clickCount: 1
         });
@@ -264,13 +360,19 @@ async function main() {
         }
         await mouse("mouseReleased", bounds.x - bounds.width * .46, "left", 0);
         await new Promise(resolve => setTimeout(resolve, 460));
+        };
+        await loadGame();
+        await swipe(await evaluate("rewardTest.prepareAutomatic()"));
+        await evaluate("rewardTest.completeAutomatic()");
+        await loadGame();
+        await swipe(await evaluate("rewardTest.prepareStack()"));
         await evaluate("rewardTest.stack()");
-        for (const scenario of ["take()", "finish(true)", "finish(false)", "nextWithoutCards()"]) {
+        for (const scenario of ["slots()", "shortage()", "refill()", "take()", "finish(true)", "finish(false)", "nextWithoutCards()"]) {
             await loadGame();
             await evaluate("rewardTest." + scenario);
         }
         assert.deepEqual(page.exceptions.map(error => error.exception?.description ?? error.text), []);
-        console.log("Chrome rewards checks passed: swipe, reveal, drop, take, soul groups, cap, and three final paths.");
+        console.log("Chrome rewards checks passed: automatic stakes, slot discounts, shortage and refill, banger swipe, closed rewards, full hand, souls, and final screens.");
     } finally {
         page.close();
     }

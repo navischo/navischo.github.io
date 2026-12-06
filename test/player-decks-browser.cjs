@@ -99,20 +99,22 @@ async function checkDecks() {
     invaderTable.remove();
     inventoryFixture.remove();
     updTable();
-    check(win77.stakeSound(guestCards[2].id, guest), "stake moves the real card out of the hand");
+    const stakes = [...guest.stakes];
+    check(stakes.length > 0 && stakes[0].ownerId === guest.id, "play stakes real cards from the guest deck");
     win77.switchPlayer(host.id);
     check(move([...host.hand][0], host.hand, host, "discard"), "room for banger");
     game.event.respawnPlayerId = guest.id;
     const hostCount = host.deck.length;
     const reward = collectSoundReward();
     settleOpenSound(reward, guestCards[0]);
-    move(guestCards[2], reward.closedCards, host, "deck");
+    const closedCount = reward.closedCards.size;
+    for (const card of reward.closedCards) move(card, reward.closedCards, host, "deck");
     win77.fillPlayersHand(reward.respawnPlayerId);
     check(host.hand.has(guestCards[0]) && host.discard.has(guestCards[1]), "banger and discard preserve invader cards");
-    check(host.deck.length === hostCount + 1 && host.deck.at(-1) === guestCards[2] && shown() === host.deck.length,
+    check(host.deck.length === hostCount + closedCount && host.deck.at(-1) === stakes.at(-1) && shown() === host.deck.length,
         "stake reward goes under the winner's deck");
-    check(guestCards.every(card => card.ownerId === host.id && card.deck === "N"), "reward updates owner, preserves origin");
-    check(guest.hand.size === 5 && guest.deck.length === guestDeck - 3, "respawn draws from guest's deck");
+    check([...guestCards.slice(0, 2), ...stakes].every(card => card.ownerId === host.id && card.deck === "N"), "reward updates owner, preserves origin");
+    check(guest.hand.size === 5 && guest.deck.length === guestDeck - stakes.length - 2, "respawn draws from guest's deck");
 
     for (const card of [...guest.hand].slice(0, 3)) move(card, guest.hand, guest, "discard");
     router.matchmaking = true;

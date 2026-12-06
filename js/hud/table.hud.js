@@ -62,8 +62,6 @@ const clearTable = ({failed = false} = {}) => {
         return;
     }
     for (const player of [win77.game.player, ...win77.lobby]) {
-        player.stakes.forEach(card => win77.moveSoundToPlayer(card.id, player.stakes, player, "hand") ||
-            win77.moveSoundToPlayer(card.id, player.stakes, player, "deck"));
         win77.checkDeckAfterAction(player);
     }
 }

@@ -1,4 +1,4 @@
-import { HAND_LIMIT, drawToHand, moveSound, checkDeckExhaustion } from "./cards/playerDeck.js";
+import { HAND_LIMIT, drawableCount, takeTop, drawToHand, moveSound, checkDeckExhaustion } from "./cards/playerDeck.js";
 import { getCardElement } from "./cards/template.cards.js";
 import { getAchievement } from "./utils/initAchievements.js";
 
@@ -137,10 +137,13 @@ class DNECli {
         return true;
     }
 
-    stakeSound(id, player = this.game.player) {
+    stakeSound(count, player = this.game.player) {
         const rave = this.game.event.rave;
         if (this.game.over || player.finished || player.buyOffer || (rave && rave.status !== "complete")) return false;
-        return this.moveSoundToPlayer(id, player.hand, player, "stakes");
+        if (!Number.isSafeInteger(count) || count < 0 || count > drawableCount(player)) return false;
+        for (const card of takeTop(player, count)) player.stakes.add(card);
+        this.updDeckHUD();
+        return true;
     }
 
     discardLineup(table = this.game.table, winner) {

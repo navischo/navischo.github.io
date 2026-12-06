@@ -56,6 +56,13 @@ const getSoundCardMarkup = (cardData) => {
 </article>`;
 };
 
+const getSoundBack = (tag = "div") => {
+    const back = document.createElement(tag);
+    back.className = "sound-card-back";
+    back.textContent = "DNE";
+    return back;
+};
+
 const getCardElement = (cardData) => {
     const newCard = document.createElement("div");
     newCard.style.display = "block";
@@ -145,4 +152,4 @@ const getDoorCardElement = (cardData) => {
     return newCard;
 }
 
-export { getCardElement, getDoorCardElement };
+export { getCardElement, getSoundBack, getDoorCardElement };

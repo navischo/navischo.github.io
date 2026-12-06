@@ -48,6 +48,8 @@ const refillDeck = player => {
     }
 };
 
+const drawableCount = player => player.deck.length + (player.deckPhase === "first" ? player.discard.size : 0);
+
 const takeTop = (player, count) => {
     const cards = [];
     if (count <= 0) return cards;
@@ -101,4 +103,4 @@ const checkDeckExhaustion = (player, {requiredCards = 1, pendingReward = false, 
     return player.deckPhase === "final" && resources < requiredCards;
 };
 
-export { DECK_IDS, HAND_LIMIT, shuffle, createSoundInstance, initPlayerDeck, takeTop, drawToHand, draftForTurn, moveSound, checkDeckExhaustion };
+export { DECK_IDS, HAND_LIMIT, shuffle, createSoundInstance, initPlayerDeck, drawableCount, takeTop, drawToHand, draftForTurn, moveSound, checkDeckExhaustion };

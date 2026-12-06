@@ -1,5 +1,5 @@
 import { win77 } from "../dne-cli.js";
-import { getCardElement } from "./template.cards.js";
+import { getCardElement, getSoundBack } from "./template.cards.js";
 import { COMMANDS } from "./const.cards.js";
 import { drawImgLazy } from "../utils/drawImgLazy.js";
 import { createNode } from "../utils/createNode.js";
@@ -18,7 +18,8 @@ import { initOneMoreBtn } from "../utils/initOneMoreBtn.js";
 import { logIncome } from "../utils/logIncome.js";
 import { sendInvite } from "../utils/sendInvite.js";
 import { makeWallSprayable } from "../utils/makeWallSprayable.js";
-import { getEnergyForExtraSound } from "../utils/getEnergyForExtraSound.js";
+import { drawableCount } from "./playerDeck.js";
+import { LINEUP_LIMIT, layoutLineup, stakeDue } from "./lineupSlots.js";
 import { rentCard } from "../utils/rentCard.js";
 import { PLATFORMS } from "../router/const.router.js";
 import { calculateLineup, recordSoundRoll, updateGenreHighlights } from "../utils/matchGenreBonus.js";
@@ -30,9 +31,58 @@ const canPlaySound = () => {
         (!game.event.rave || game.event.rave.status === "complete");
 };
 
+const writePlayNotice = (message = "") => {
+    const notice = document.querySelector(".js-lineup-notice");
+    if (notice) notice.textContent = message;
+};
+
+const playSound = (sound, source, event) => {
+    const {game, router} = win77;
+    const {player, invasion} = game;
+    const step = router.currentPipe?.stepId;
+    if (event.detail > 1 || !event.currentTarget.isConnected || !canPlaySound() ||
+        !source.has(sound) || (source !== player.hand && source !== player.sound) ||
+        (router.matchmaking && !["easy-prepare", "easy-lineup"].includes(step))) return;
+
+    const table = invasion?.invader === player.id ? invasion.table : game.table;
+    if (table.size >= LINEUP_LIMIT) {
+        writePlayNotice("Lineup limit: 5 cards.");
+        return;
+    }
+    const due = stakeDue(table, player, sound);
+    if (!win77.stakeSound(due, player)) {
+        writePlayNotice("Not enough cards in your deck to pay for this slot.");
+        if (!drawableCount(player) && ![...player.hand, ...player.sound]
+            .some(card => stakeDue(table, player, card) === 0)) {
+            finishIfOutOfSound(player, true, 0);
+        }
+        return;
+    }
+
+    writePlayNotice();
+    if (router.matchmaking && step === "easy-prepare") router.nextStep();
+    source.delete(sound);
+    sound.ownerId = player.id;
+    table.add(sound);
+    const bonus = sound.bonus === "d6" ? getRandomInt(6) : Number(sound.bonus);
+    if (sound.bonus === "d6") recordSoundRoll(sound, bonus);
+    updTable();
+    win77.pokeButton.dia.updScore(bonus);
+    updHand();
+    if (source === player.sound) initInventory();
+
+    if (finishIfOutOfSound(player, true)) return;
+    if (!game.invasion && game.totalScore <= game.versusScore && !player.hand.size) {
+        if (!router.matchmaking || !game.alliance) {
+            dialog.init(router.matchmaking ? dialog.DIALOG_ID.callFriend : dialog.DIALOG_ID.oneMore);
+            openPopup("#dialog-popup");
+        }
+    }
+};
+
 const initHandlers = (cardData, controls) => {
     const catalog = win77.game.catalog[cardData.type];
-    const plusButtonHandler = () => {
+    const plusButtonHandler = event => {
         const currentPage = document.querySelector("body").dataset.hash;
         const isItCatalogPage = currentPage === PAGE_NAMES.cards;
         const isItCharacterCard = cardData.type === CARD_TYPES.npc || cardData.type === CARD_TYPES.class;
@@ -84,31 +134,8 @@ const initHandlers = (cardData, controls) => {
         }
 
         if (win77.game.player.sound.has(cardData) && body.dataset.hash === "play") {
-            if (!canPlaySound()) return;
-            if (win77.router.currentPipe?.stepId === "easy-prepare") {
-                win77.router.matchmaking ? win77.router.nextStep() : "";
-            }
-            const id = cardData.id;
-            const bonusString = cardData.bonus;
-            const bonus = bonusString === "d6" ? getRandomInt(6) : +bonusString;
-            if (bonusString === "d6") recordSoundRoll(cardData, bonus);
-            getEnergyForExtraSound(); // experiment // попробуй добавить сюда сканер жанров в лайнапе и плюсануть бонус за метчи в основной счёт
-            const invasion = win77.game.invasion;
-            const table = invasion?.invader === win77.game.player.id ? invasion.table : win77.game.table;
-            moveCardById(id, win77.game.player.sound, table);
-            win77.checkDeckAfterAction();
-            updTable();
-
-            win77.pokeButton.dia.updScore(bonus);
-
-            initInventory();
-            if (finishIfOutOfSound(win77.game.player, true)) return;
-
-            if (win77.game.totalScore > win77.game.versusScore) {
-                dialog.init(dialog.DIALOG_ID.start);
-            }
+            playSound(cardData, win77.game.player.sound, event);
         }
-
     };
 
     const buyButtonHandler = () => {
@@ -256,99 +283,61 @@ const updHand = () => {
 
     drawLootCards(win77.game.player.hand, "#bottom-hand");
 
-    const cardsInYourHand = hand.querySelectorAll("div[id*='dne-card']");
     initOneMoreBtn();
-    cardsInYourHand.forEach(card => {
-        const plusBtn = card.querySelector("button");
-        if (canPlaySound() && !win77.game.table.size && !win77.game.invasion &&
-            (!win77.router.currentPipe || win77.router.currentPipe.stepId === "easy-prepare")) {
-            const stake = document.createElement("button");
-            stake.type = "button";
-            stake.className = "js-stake-sound";
-            stake.textContent = "Stake";
-            plusBtn.after(stake);
-            stake.addEventListener("click", () => {
-                if (!canPlaySound() || win77.game.table.size || win77.game.invasion) return;
-                if (win77.stakeSound(card.id.substring(9))) updHand();
-            });
-        }
-        plusBtn.addEventListener("click", () => {
-            if (!canPlaySound()) return;
-            if (win77.router.currentPipe?.stepId === "easy-prepare") {
-                win77.router.matchmaking ? win77.router.nextStep() : "";
-            }
-            if (win77.router.matchmaking && win77.router.currentPipe?.stepId !== "easy-lineup") {
-                return;
-            }
-
-            const id = card.id.substring(9);
-            const sound = Array.from(win77.game.player.hand).find(sound => sound.id === id);
-            if (!sound) return;
-            const baseBonus = sound.bonus;
-            const bonus = baseBonus === "d6" ? getRandomInt(6) : +baseBonus;
-            if (baseBonus === "d6") recordSoundRoll(sound, bonus);
-            // console.log(win77);
-            // openWithTimer();
-            getEnergyForExtraSound(); // experiment // попробуй добавить сюда сканер жанров в лайнапе и плюсануть бонус за метчи в основной счёт
-
-            if (win77.game.invasion) {
-                if (win77.game.player.id === win77.game.invasion.invader) {
-                    moveCardById(id, win77.game.player.hand, win77.game.invasion.table);
-                } else {
-                    moveCardById(id, win77.game.player.hand, win77.game.table);
-                }
-            } else {
-                moveCardById(id, win77.game.player.hand, win77.game.table);
-            }
-
-            win77.checkDeckAfterAction();
-            updTable();
-
-            win77.pokeButton.dia.updScore(bonus);
-
-            hand.querySelector(`#dne-card-${id}`).remove();
-
-            initOneMoreBtn();
-            if (finishIfOutOfSound(win77.game.player, true)) return;
-
-            if (!win77.game.invasion && win77.game.totalScore <= win77.game.versusScore && win77.game.player.hand.size === 0) {
-                if (win77.router.matchmaking) {
-                    if (!win77.game.alliance) {
-                        dialog.init(dialog.DIALOG_ID.callFriend);
-                        openPopup("#dialog-popup");
-                    }
-                } else {
-                    dialog.init(dialog.DIALOG_ID.oneMore);
-                    openPopup("#dialog-popup");
-                }
-            }
-            if (win77.game.totalScore > win77.game.versusScore) {
-                if (win77.router.matchmaking) {
-                        if (!win77.game.invasion) {
-                            dialog.init(dialog.DIALOG_ID.start);
-                        }
-                } else {
-                    dialog.init(dialog.DIALOG_ID.start);
-                }
-            }
-        });
-    });
+    const source = win77.game.player.hand;
+    for (const [index, sound] of [...source].entries()) {
+        hand.children[index].querySelector("button")
+            .addEventListener("click", event => playSound(sound, source, event));
+    }
 }
 
 // preparePlayPage();
 win77.pokeButton.dia.goToPage("hud");
 
 
-const updTable = () => {
-    const parent = document.querySelector(".table");
-    const table = parent.querySelector("#table");
-    table.innerHTML = ``;
-    drawLootCards(win77.game.table, "#table");
+const drawStakedLineup = (node, table, ownerId) => {
+    node.replaceChildren();
+    const groups = new Map([[ownerId, []]]);
+    for (const card of table) {
+        const id = card.ownerId ?? ownerId;
+        if (!groups.has(id)) groups.set(id, []);
+        groups.get(id).push(card);
+    }
+    for (const [id, cards] of groups) {
+        const paid = win77.findPlayerObj(id)?.stakes ?? [];
+        if (!cards.length && !paid.size) continue;
+        const group = document.createElement("div");
+        group.className = "table-staked-lineup";
+        const backs = document.createElement("div");
+        backs.className = "table-stakes";
+        backs.setAttribute("aria-label", "Paid slots: " + (paid.size ?? 0));
+        for (const stake of paid) {
+            const back = getSoundBack();
+            back.classList.add("table-stake-back");
+            back.setAttribute("aria-hidden", "true");
+            backs.append(back);
+        }
+        const faces = document.createElement("div");
+        faces.className = "table-lineup-faces";
+        let overlap = 0;
+        for (const {card, cost} of layoutLineup(cards).placements) {
+            drawCard(faces, getCardElement, card);
+            faces.lastElementChild.dataset.slotCost = cost;
+            overlap = cost === 0 ? overlap + 1 : 0;
+            faces.lastElementChild.style.marginTop = overlap * 114 + "px";
+        }
+        group.append(backs, faces);
+        node.append(group);
+    }
+    updateGenreHighlights(node, calculateLineup(table));
+};
 
-    if (win77.game.invasion) {
-        const tableInvader = parent.querySelector("#table-invader");
-        tableInvader.innerHTML = ``;
-        drawLootCards(win77.game.invasion.table, "#table-invader");
+const updTable = () => {
+    const {game} = win77;
+    drawStakedLineup(document.querySelector("#table"), game.table,
+        game.alliance?.host ?? game.invasion?.host ?? game.player.id);
+    if (game.invasion) {
+        drawStakedLineup(document.querySelector("#table-invader"), game.invasion.table, game.invasion.invader);
     }
 }
 updTable();

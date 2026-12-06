@@ -1,6 +1,6 @@
 import { win77 } from "../dne-cli.js";
 import { HAND_LIMIT } from "../cards/playerDeck.js";
-import { getCardElement } from "../cards/template.cards.js";
+import { getCardElement, getSoundBack } from "../cards/template.cards.js";
 import { updHand } from "../cards/dom.cards.js";
 import { finishRoundForPlayer } from "./finishRoundForPlayer.js";
 import { bangerChoices, settleOpenSound } from "./selectCardToSave.js";
@@ -39,6 +39,68 @@ const animateSoul = progress => {
     flight.finished.then(() => diamond.remove(), () => diamond.remove());
 };
 
+const createRewardStack = (parent, label, cards, makeFace, onActivate) => {
+    const root = document.createElement("div");
+    root.className = "swiper reward-stack";
+    root.setAttribute("aria-label", label);
+    const wrapper = document.createElement("div");
+    wrapper.className = "swiper-wrapper";
+    root.append(wrapper);
+    parent.append(root);
+
+    const entries = new Map();
+    for (const card of cards) {
+        const slide = document.createElement("div");
+        slide.className = "swiper-slide";
+        const face = getCardElement(card);
+        face.querySelector(".js-card-controls")?.remove();
+        for (const link of face.querySelectorAll("a[href]")) link.removeAttribute("href");
+        const presentation = makeFace(face);
+        slide.append(presentation);
+        wrapper.append(slide);
+        entries.set(slide, card);
+        presentation.tabIndex = -1;
+    }
+
+    const swiper = new Swiper(root, {
+        effect: "cards",
+        grabCursor: true,
+        preventClicks: true,
+        focusableElements: "input, select, option, textarea, video, label"
+    });
+    const activeSlide = () => swiper.slides[swiper.activeIndex];
+    const controller = new AbortController();
+    const activate = event => {
+        const slide = event.target.closest(".swiper-slide");
+        if (slide && slide === activeSlide() && swiper.allowClick && !swiper.animating &&
+            event.detail <= 1) onActivate(entries.get(slide), slide);
+    };
+    const keydown = event => {
+        if (event.key === "ArrowLeft") swiper.slidePrev();
+        if (event.key === "ArrowRight") swiper.slideNext();
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            activate(event);
+        }
+    };
+    root.addEventListener("click", activate, {signal: controller.signal});
+    root.addEventListener("keydown", keydown, {signal: controller.signal});
+
+    const updateTabOrder = () => {
+        for (const slide of swiper.slides) slide.firstElementChild.tabIndex = slide === activeSlide() ? 0 : -1;
+    };
+    swiper.on("slideChange", updateTabOrder);
+    updateTabOrder();
+
+    return {
+        swiper, activeSlide, entries,
+        destroy() {
+            controller.abort();
+            swiper.destroy();
+        }
+    };
+};
+
 const drawClosedSound = (screen, reward, finish) => {
     screen.replaceChildren();
     if (!reward.closedCards.size) {
@@ -55,64 +117,43 @@ const drawClosedSound = (screen, reward, finish) => {
     const bottom = makeButton(top, "Put under deck", () => distribute("deck"));
     top.append(progress);
 
-    const stack = document.createElement("div");
-    stack.className = "swiper reward-stack";
-    stack.setAttribute("aria-label", "Sound rewards");
-    const wrapper = document.createElement("div");
-    wrapper.className = "swiper-wrapper";
-    stack.append(wrapper);
-    screen.append(stack);
+    const revealed = new Set();
+    const stack = createRewardStack(screen, "Sound rewards", reward.closedCards, face => {
+        const flip = document.createElement("div");
+        flip.className = "reward-flip";
+        flip.setAttribute("role", "button");
+        flip.setAttribute("aria-label", "Reveal card");
+        const back = getSoundBack();
+        back.classList.add("reward-back");
+        face.classList.add("reward-face");
+        face.setAttribute("aria-hidden", "true");
+        flip.append(back, face);
+        return flip;
+    }, (card, slide) => {
+        if (!reward.closedCards.has(card) || revealed.has(card)) return;
+        revealed.add(card);
+        const flip = slide.firstElementChild;
+        flip.classList.add("--revealed");
+        flip.removeAttribute("aria-label");
+        flip.removeAttribute("role");
+        flip.querySelector(".reward-face").setAttribute("aria-hidden", "false");
+        updateControls();
+        (take.disabled ? drop : take).focus({preventScroll: true});
+    });
+
+    const {swiper, activeSlide, entries: cards} = stack;
     const controls = document.createElement("div");
     controls.className = "reward-controls reward-actions";
     screen.append(controls);
     const take = makeButton(controls, "Take", () => distribute("hand"));
     const drop = makeButton(controls, "Drop", () => distribute("discard"));
-
-    const cards = new Map();
-    const revealed = new Set();
-    for (const card of reward.closedCards) {
-        const slide = document.createElement("div");
-        slide.className = "swiper-slide";
-        const flip = document.createElement("div");
-        flip.className = "reward-flip";
-        const back = document.createElement("button");
-        back.type = "button";
-        back.className = "reward-back";
-        back.setAttribute("aria-label", "Reveal card");
-        back.textContent = "DNE";
-        const face = getCardElement(card);
-        face.classList.add("reward-face");
-        face.setAttribute("aria-hidden", "true");
-        flip.append(back, face);
-        slide.append(flip);
-        wrapper.append(slide);
-        cards.set(slide, card);
-        back.addEventListener("click", () => {
-            if (!swiper.allowClick || swiper.animating || activeSlide() !== slide ||
-                !reward.closedCards.has(card) || revealed.has(card)) return;
-            revealed.add(card);
-            flip.classList.add("--revealed");
-            face.setAttribute("aria-hidden", "false");
-            back.disabled = true;
-            updateControls();
-            (take.disabled ? drop : take).focus({preventScroll: true});
-        });
-    }
-
-    const swiper = new Swiper(stack, {
-        effect: "cards",
-        grabCursor: true,
-        preventClicks: true,
-        focusableElements: "input, select, option, textarea, video, label"
-    });
-    const activeSlide = () => swiper.slides[swiper.activeIndex];
     let locked = false;
     let clearDiamond;
     const updateControls = () => {
         const active = activeSlide();
         const open = revealed.has(cards.get(active));
         for (const slide of swiper.slides) {
-            slide.querySelector(".reward-back").tabIndex = slide === active && !revealed.has(cards.get(slide)) ? 0 : -1;
+            slide.firstElementChild.tabIndex = slide === active && !revealed.has(cards.get(slide)) ? 0 : -1;
         }
         bottom.hidden = open;
         controls.hidden = !open;
@@ -152,7 +193,7 @@ const drawClosedSound = (screen, reward, finish) => {
         }
         cards.delete(slide);
         if (!reward.closedCards.size) {
-            swiper.destroy();
+            stack.destroy();
             finish();
             return;
         }
@@ -164,10 +205,6 @@ const drawClosedSound = (screen, reward, finish) => {
         });
     }
 
-    stack.addEventListener("keydown", event => {
-        if (event.key === "ArrowLeft") swiper.slidePrev();
-        if (event.key === "ArrowRight") swiper.slideNext();
-    });
     swiper.on("slideChange", updateControls);
     updateControls();
 };
@@ -219,15 +256,23 @@ const drawCardsReward = rave => {
     }
     const title = document.createElement("h2");
     title.textContent = "Choose a banger";
-    const options = document.createElement("div");
-    options.className = "reward-bangers";
-    for (const card of choices) {
-        makeButton(options, card.name.replace(/<[^>]*>/g, ""), () => showClosed(card))
-            .title = card.limits?.replace(/<[^>]*>/g, "") ?? "";
-    }
-    makeButton(options, "Skip", () => showClosed());
-    screen.append(title, options);
+    screen.append(title);
     document.body.append(screen);
+    const bangers = createRewardStack(screen, "Choose a banger", choices, face => {
+        face.classList.add("reward-banger-face");
+        face.setAttribute("role", "button");
+        return face;
+    }, select);
+    const options = document.createElement("div");
+    options.className = "reward-controls";
+    makeButton(options, "Skip", () => select());
+    screen.append(options);
+
+    function select(card) {
+        if (reward.openSettled) return;
+        bangers.destroy();
+        showClosed(card);
+    }
 };
 
 export { drawCardsReward };

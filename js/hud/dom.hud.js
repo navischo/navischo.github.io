@@ -8,6 +8,7 @@ const hudMarkup = (owner = win77.game.player.id ? win77.game.player.id : "navi")
 <h1 class="score">
     <span id="player-score" class="js-score-val" data-advice-id="impact">5</span> vs <span id="versus-score" class="js-score-val" data-advice-id="expectations">12</span>
 </h1>
+<p class="js-lineup-notice lineup-notice" role="status"></p>
 <!--<video class="background-house" src="../../mp4/video-place.mp4" autoplay></video>-->
 <div id="inventory-card-display"></div>
 
