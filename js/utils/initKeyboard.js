@@ -145,7 +145,7 @@ const initKeyMap = () => {
 
 const initKeyboard = () => {
     document.addEventListener("keydown", (e) => {
-        if (e.target.id === "mm-nickname" || document.querySelector("#cards-reward, .check-screen")) return;
+        if (e.target.id === "mm-nickname" || document.querySelector("#cards-reward, .check-screen, .dj-modal[open]")) return;
         const sign = findSign(e.key);
         if (sign) {
             KEYS_CALLBACKS[sign]();

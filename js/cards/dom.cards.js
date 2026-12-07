@@ -23,7 +23,7 @@ import { LINEUP_LIMIT, layoutLineup, stakeDue } from "./lineupSlots.js";
 import { canStakeSoul, soulStakeSlots, SOUL_SLOT_COUNT } from "./soulStakes.js";
 import { rentCard } from "../utils/rentCard.js";
 import { PLATFORMS } from "../router/const.router.js";
-import { calculateLineup, recordSoundRoll, updateGenreHighlights } from "../utils/matchGenreBonus.js";
+import { calculateLineup, matchPlayerLineup, recordSoundRoll, updateGenreHighlights } from "../utils/matchGenreBonus.js";
 
 
 const canPlaySound = () => {
@@ -294,7 +294,18 @@ const updHand = () => {
     const hand = document.querySelector("#bottom-hand");
     hand.innerHTML = ``;
 
-    if (win77.router.botMatch && win77.game.player.bot) return;
+    if (win77.router.botMatch && win77.game.player.bot) {
+        const count = win77.game.player.hand.size;
+        hand.setAttribute("aria-label", `${win77.game.player.id}: ${count} cards`);
+        for (let i = 0; i < count; i++) {
+            const back = getSoundBack();
+            back.classList.add("mm-hand-back");
+            back.setAttribute("aria-hidden", "true");
+            hand.append(back);
+        }
+        return;
+    }
+    hand.removeAttribute("aria-label");
     drawLootCards(win77.game.player.hand, "#bottom-hand");
 
     initOneMoreBtn();
@@ -313,7 +324,7 @@ const updHand = () => {
 
 win77.pokeButton.dia.renderMatchHand = updHand;
 win77.pokeButton.dia.playStoredSound = (sound, source) => {
-    if (!win77.game.player.bot) playSound(sound, source);
+    if (!win77.game.player.bot) return playSound(sound, source);
 };
 
 // preparePlayPage();
@@ -409,7 +420,9 @@ const drawStakedLineup = (node, table, ownerId, partnerId) => {
             drawLineupCombination(faces, combination);
         }
     }
-    updateGenreHighlights(node, calculateLineup(table));
+    const scored = win77.game.event.defeatedLineup
+        ? [...table].filter(card => !win77.game.event.defeatedLineup.has(card)) : table;
+    updateGenreHighlights(node, matchPlayerLineup(scored, win77.findPlayerObj(ownerId)));
 };
 
 const updTable = () => {

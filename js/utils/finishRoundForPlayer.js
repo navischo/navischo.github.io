@@ -1,4 +1,4 @@
-import { resetDJTurn } from "../cards/matchDJs.js";
+import { resetDJTurn, revealTrend } from "../cards/matchDJs.js";
 import { draftForTurn } from "../cards/playerDeck.js";
 import { win77 } from "../dne-cli.js";
 import { updHand, updTable } from "../cards/dom.cards.js";
@@ -23,6 +23,7 @@ const startPlayerTurn = () => {
     if (!player || player.finished || win77.game.over) return;
     resetDJTurn(player);
     draftForTurn(player, win77.game.turn);
+    revealTrend(player);
     win77.checkDeckAfterAction(player);
     updTable();
     updHand();

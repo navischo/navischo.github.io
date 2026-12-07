@@ -1,3 +1,4 @@
+import { expectationFor } from "../cards/matchDJs.js";
 import { win77 } from "../dne-cli.js";
 import { getRandomInt } from "../utils/getCardById.js";
 import { openPopup } from "../popup/dom.popup.jquery.js";
@@ -24,18 +25,15 @@ const initScore = () => {
 }
 
 const readyToStart = () => {
-    const body = document.querySelector("body");
-    const className = "ready-to-start";
-    const isBodyContainsClass = body.classList.contains(className);
-    // console.log(body, className, !isBodyContainsClass);
-    if (!isBodyContainsClass) {
-        body.classList.add(`${className}`);
-        console.log(`Please, solve dialog in your HUD`);
+    const body = document.body;
+    const wasReady = body.classList.contains("ready-to-start");
+    body.classList.add("ready-to-start");
+    const openStart = () => {
         dialog.init(dialog.DIALOG_ID.start);
-        if (!win77.router.botMatch) openPopup("#dialog-popup");
-        document.querySelector("#rts-btn")
-            .onclick = () => openPopup("#dialog-popup");
-    }
+        openPopup("#dialog-popup");
+    };
+    document.querySelector("#rts-btn").onclick = openStart;
+    if (!wasReady && !win77.router.botMatch) openStart();
 };
 
 const isItWin = () => {
@@ -131,6 +129,7 @@ const updScore = (bonus = 0) => {
 
 
 
+    if (win77.router.botMatch) win77.game.versusScore = expectationFor(player);
     versusScoreNode.innerHTML = win77.game.versusScore;
 
     if (!win77.game.invasion) {

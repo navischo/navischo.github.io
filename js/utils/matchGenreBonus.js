@@ -4,11 +4,12 @@ import { normalizeGenre, parseSoundLabels } from "./setSoundStat.js";
 const rolledSoundBonuses = new WeakMap();
 const recordSoundRoll = (card, bonus) => rolledSoundBonuses.set(card, bonus);
 
-const calculateLineup = (lineup) => {
+const calculateLineup = (lineup, trends = [], genresEnabled = true) => {
     const cards = new Map();
     const cardsByGenre = new Map();
 
-    for (const card of lineup) {
+    const played = new Set(lineup);
+    for (const card of new Set([...played, ...trends])) {
         const bonus = card.bonus === "d6" ? rolledSoundBonuses.get(card) : Number(card.bonus);
         const baseBonus = Number.isFinite(bonus) ? bonus : 0;
         const result = {
@@ -18,9 +19,9 @@ const calculateLineup = (lineup) => {
             multiplier: 1,
             matchedGenres: new Set()
         };
-        cards.set(card.id, result);
+        if (played.has(card)) cards.set(card.id, result);
         const tags = card.soundStat?.tags ?? parseSoundLabels(card.limits).genres;
-        for (const tag of tags) {
+        for (const tag of genresEnabled ? tags : []) {
             const genre = normalizeGenre(tag);
             if (!genre) continue;
             if (!cardsByGenre.has(genre)) cardsByGenre.set(genre, []);
@@ -37,6 +38,7 @@ const calculateLineup = (lineup) => {
         const increment = Math.min(group.length - 1, 2);
         const match = {cards: [], increment, sum: 0};
         for (const {card, result} of group) {
+            if (!played.has(card)) continue;
             // The live score rounds each genre contribution separately.
             const bonus = Math.round(result.baseBonus / 2 * increment);
             result.effectiveBonus += bonus;
@@ -91,8 +93,14 @@ const updateGenreHighlights = (container, lineup) => {
 
 const matchGenreBonus = lineup => calculateLineup(lineup).incomeBonus;
 
+const matchPlayerLineup = (lineup, player) => {
+    const {game} = win77;
+    const genresEnabled = !game.matchDJs?.invited.some(visit => visit.player === player && visit.entry.card.name === "GROOFY");
+    return calculateLineup(lineup, game.matchDJs ? game.event.trends : [], genresEnabled);
+};
+
 const getGenreBonus = (lineup, player = win77.game.player) => {
-    const result = calculateLineup(lineup);
+    const result = matchPlayerLineup(lineup, player);
     player.genreBonusObj = result.genres;
     player.genreBonus = result.totalBonus;
     const tableSelector = lineup === win77.game.invasion?.table ? "#table-invader" : "#table";
@@ -105,4 +113,4 @@ win77.resetGenreBonus = () => {
     win77.game.player.genreBonusObj = {};
 };
 
-export { calculateLineup, getGenreBonus, matchGenreBonus, recordSoundRoll, updateGenreHighlights };
+export { calculateLineup, matchPlayerLineup, getGenreBonus, matchGenreBonus, recordSoundRoll, updateGenreHighlights };

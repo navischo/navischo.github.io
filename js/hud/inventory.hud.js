@@ -1,4 +1,5 @@
-import { canPrepare, canUseJimmy, releaseFriend, storeDJSound, summonDJ, useJimmy } from "../cards/matchDJs.js";
+import { expectationFor } from "../cards/matchDJs.js";
+import { renderDJs } from "./matchDJs.hud.js";
 import { ownedSouls } from "../cards/soulStakes.js";
 import { CARD_TYPES } from "../cards/const.cards.js";
 import { win77 } from "../dne-cli.js";
@@ -166,7 +167,7 @@ win77.updateMatchRoster = () => {
     if (!win77.router?.botMatch) return;
     for (const row of document.querySelectorAll("#matchmaking-list [data-player-id]")) {
         const player = win77.findPlayerObj(row.dataset.playerId);
-        row.textContent = `${player.id}  💎 ${ownedSouls(player)}  🃏 ${player.deck.length}`;
+        row.textContent = `${player.id}  💎 ${ownedSouls(player)}  🃏 ${player.deck.length}  🎯 ${expectationFor(player)}`;
         row.classList.toggle("--current", player === win77.game.player);
         row.classList.toggle("mm-empty", !player.deck.length || Boolean(player.finished));
         if (player === win77.game.player) row.setAttribute("aria-current", "true");
@@ -174,119 +175,6 @@ win77.updateMatchRoster = () => {
     }
 };
 
-const renderDJs = () => {
-    const panel = document.querySelector(".mm-djs");
-    if (!panel || !win77.router?.botMatch) return;
-    const {game, router} = win77;
-    const human = win77.findPlayerObj(router.botMatch.humanId);
-    const state = game.matchDJs;
-    const previous = panel.querySelector("details")?.open;
-    panel.hidden = false;
-    panel.replaceChildren();
-    const details = document.createElement("details");
-    details.open = previous ?? true;
-    const summary = document.createElement("summary");
-    summary.textContent = "Діджики";
-    details.append(summary);
-    panel.append(details);
-
-    const active = state.invited.map(({entry, player}) => [entry, player.id]);
-    const crew = human.finished ? [] : human.djs.filter(entry => entry.friend).map(entry => [entry, human.id]);
-    const item = (label, parent = details) => {
-        const node = document.createElement("div");
-        node.textContent = label;
-        parent.append(node);
-        return node;
-    };
-    const preview = document.createElement("details");
-    const previewTitle = document.createElement("summary");
-    previewTitle.textContent = "Коло знайомих";
-    preview.append(previewTitle);
-    for (const stack of [...Object.values(state.stacks), state.used]) {
-        const card = stack.at(-1);
-        if (card) item(`${card.name} · ${card.level} · ${card.type}`, preview);
-    }
-    details.append(preview);
-    const button = (label, parent, action) => {
-        const node = document.createElement("button");
-        node.type = "button";
-        node.textContent = label;
-        node.addEventListener("click", action);
-        parent.append(node);
-    };
-    for (const [entry, id] of [...active, ...crew]) {
-        const card = entry.card;
-        const description = document.createElement("details");
-        details.append(description);
-        description.dataset.djType = card.type;
-        const name = document.createElement("summary");
-        name.textContent = `${card.name} · ${entry.level ?? card.level} · ${entry.friend ? "друг" : id}`;
-        description.append(name);
-        item(card.type, description);
-        item(`${card.ability} — ${card.talent}`, description);
-        if (card.want) item(`Хотілка — ${card.want}`, description);
-        if (card.mishap) item(`Неперелавка — ${card.mishap}`, description);
-        const stored = human.soundUnderDJs.get(card);
-        if (entry.friend && stored?.size) {
-            const [sound] = stored;
-            item(sound.name.replace(/<[^>]*>/g, ""), description);
-            if (game.player === human && ["easy-prepare", "easy-lineup"].includes(router.currentPipe?.stepId)) {
-                button("У лайнап", description, () => win77.pokeButton.dia.playStoredSound(sound, stored));
-            }
-        }
-        if (entry.friend && canPrepare(human)) {
-            if ((!stored?.size || canUseJimmy(human, entry)) && human.hand.size) {
-                const select = document.createElement("select");
-                select.setAttribute("aria-label", "Звук");
-                for (const sound of human.hand) {
-                    select.add(new Option(sound.name.replace(/<[^>]*>/g, ""), sound.id));
-                }
-                description.append(select);
-                const actOnSound = action => {
-                    const sound = [...human.hand].find(candidate => candidate.id === select.value);
-                    if (!sound || !action(sound)) return;
-                    win77.pokeButton.dia.renderMatchHand();
-                    renderDJs();
-                };
-                if (!stored?.size) button("Зберегти звук", description, () =>
-                    actOnSound(sound => storeDJSound(human, entry, sound)));
-                if (canUseJimmy(human, entry)) button(card.ability, description, () =>
-                    actOnSound(sound => useJimmy(human, entry, [sound])));
-            }
-            button("Відпустити", description, () => {
-                releaseFriend(human, entry);
-                renderDJs();
-            });
-        }
-    }
-    const cost = state.summons + 1;
-    if (!canPrepare(human) || human.djs.length >= 3 || human.hand.size <= cost) return;
-    const form = document.createElement("form");
-    details.append(form);
-    for (const sound of human.hand) {
-        const label = document.createElement("label");
-        const choice = document.createElement("input");
-        choice.type = "checkbox";
-        choice.value = sound.id;
-        label.append(choice, sound.name.replace(/<[^>]*>/g, ""));
-        form.append(label);
-    }
-    const submit = document.createElement("button");
-    submit.textContent = `Викликати (🃏 ${cost})`;
-    form.append(submit);
-    form.addEventListener("submit", event => {
-        event.preventDefault();
-        const selected = new Set([...form.querySelectorAll(":checked")].map(choice => choice.value));
-        if (selected.size !== cost) {
-            submit.textContent = `Обери карт: ${cost}`;
-            return;
-        }
-        if (summonDJ(human, [...human.hand].filter(card => selected.has(card.id)))) {
-            win77.pokeButton.dia.renderMatchHand();
-            renderDJs();
-        }
-    });
-};
 win77.renderMatchDJs = renderDJs;
 
 const initInventory = () => {

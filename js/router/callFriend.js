@@ -1,3 +1,4 @@
+import { expectationFor } from "../cards/matchDJs.js";
 import { afterInvasion, botAction } from "./botMatch.js";
 import { finishIfOutOfSound } from "../theday/finishParticipation.js";
 import { win77 } from "../dne-cli.js";
@@ -120,7 +121,9 @@ const pass = () => {
     const invaderScore = win77.findPlayerObj(invasion.invader).score;
     const duration = cards => [...cards].reduce((sum, card) =>
         sum + (event.defeatedLineup?.has(card) ? 0 : getSoundDuration(card)), 0);
-    const tied = hostScore > game.versusScore && hostScore === invaderScore &&
+    const hostFloor = expectationFor(win77.findPlayerObj(invasion.host));
+    const invaderFloor = expectationFor(win77.findPlayerObj(invasion.invader));
+    const tied = hostScore > hostFloor && invaderScore > invaderFloor && hostScore === invaderScore &&
         duration(game.table) === duration(invasion.table);
     const invaderPassed = game.player.id === invasion.invader;
 
