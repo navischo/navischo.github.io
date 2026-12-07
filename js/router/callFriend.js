@@ -1,7 +1,8 @@
 import { helpCaptain, teamScore, requestHelp } from "./helpDeal.js";
 import { hasStake } from "../cards/soulStakes.js";
 import { expectationFor } from "../cards/matchDJs.js";
-import { afterInvasion, botAction } from "./botMatch.js";
+import { contestSides } from "./contest.js";
+import { afterInvasion, botAction, cancelRaveReactions } from "./botMatch.js";
 import { finishIfOutOfSound } from "../theday/finishParticipation.js";
 import { win77 } from "../dne-cli.js";
 import { initNokiaPopup } from "../hud/nokia.hud.js";
@@ -110,6 +111,12 @@ const callFriend = () => {
 
 const react = () => {
     if (!win77.game.invasion || helpCaptain(win77.game.player.id)) return;
+    if (win77.game.invasion.sides) {
+        const ids = [...contestSides(win77.game).keys()];
+        win77.switchPlayer(ids[(ids.indexOf(win77.game.player.id) + 1) % ids.length]);
+        botAction();
+        return;
+    }
     if (win77.game.player.id === win77.game.invasion.invader) {
         win77.switchPlayer(win77.game.invasion.host);
         toggleNokiaBtn();
@@ -124,6 +131,45 @@ const pass = () => {
     const {game} = win77;
     const {invasion, alliance, event} = game;
     if (!invasion || helpCaptain(game.player.id)) return;
+    if (invasion.sides) {
+        const sides = invasion.sides;
+        const loser = game.player.id;
+        const duration = cards => [...cards].reduce((sum, card) => sum + getSoundDuration(card), 0);
+        const score = id => teamScore(win77.findPlayerObj(id));
+        const remaining = [...sides.keys()].filter(id => id !== loser)
+            .sort((a, b) => score(b) - score(a) || duration(sides.get(b)) - duration(sides.get(a)));
+        const winner = remaining[0];
+        const tied = remaining.length === 1 && score(loser) === score(winner) &&
+            score(winner) > expectationFor(game.player) && duration(sides.get(loser)) === duration(sides.get(winner));
+        (invasion.withdrawn ??= new Map()).set(loser, sides.get(loser));
+        sides.delete(loser);
+        win77.switchPlayer(winner);
+        if (remaining.length > 1) {
+            botAction();
+            return;
+        }
+        for (const cards of invasion.withdrawn.values()) {
+            for (const card of cards) {
+                game.table.add(card);
+                (event.defeatedLineup ??= new Set()).add(card);
+            }
+        }
+        for (const card of sides.get(winner)) game.table.add(card);
+        if (winner !== invasion.host && !tied) {
+            win77.getSkillPointsFrom(invasion.host, 2);
+            event.respawnPlayerId = invasion.host;
+        }
+        game.invasion = false;
+        for (const selector of ["#invader-score", "#table-invader", "#react", "#pass"]) document.querySelector(selector)?.remove();
+        document.querySelector("#next-btn").classList.remove("--disabled");
+        document.querySelector("#rts-btn").classList.remove("fw-d-none-i");
+        if (tied) return abandonLineup(true);
+        updTable();
+        updScore();
+        win77.refreshBotControls();
+        afterInvasion();
+        return;
+    }
     const hostScore = teamScore(win77.findPlayerObj(invasion.host)) +
         (alliance ? win77.findPlayerObj(alliance.savior).score : 0);
     const invaderScore = teamScore(win77.findPlayerObj(invasion.invader));
@@ -200,20 +246,32 @@ const pass = () => {
 const beginInvasion = name => {
     const player = win77.findPlayerObj(name);
     const {game, router} = win77;
-    if (!player || player === game.player || player.finished || game.invasion ||
+    if (!player || player === game.player || player.finished || (game.invasion && !game.invasion.sides) ||
+        contestSides(game).has(name) || game.invasion?.withdrawn?.has(name) || helpCaptain(name) ||
         (router.botMatch && !hasStake(player)) ||
         router.currentPipe?.stepId !== "easy-lineup" || game.over ||
         (game.event.rave && game.event.rave.status !== "complete")) return false;
 
+    cancelRaveReactions();
+    if (game.invasion?.sides) {
+        game.invasion.sides.set(name, new Set());
+        win77.switchPlayer(name);
+        closePopup();
+        botAction();
+        return true;
+    }
     game.invasion = {
         host: game.alliance?.host ?? game.player.id,
         invader: name,
         table: new Set()
     };
+    if (router.botMatch) game.invasion.sides = new Map([
+        [game.invasion.host, game.table], [name, game.invasion.table]
+    ]);
     const tableNode = document.createElement("div");
     tableNode.id = "table-invader";
     tableNode.classList.add("table__cards");
-    document.querySelector(".table").append(tableNode);
+    document.querySelector(".table-world").append(tableNode);
     win77.switchPlayer(name);
     showRoles();
     closePopup();

@@ -1,5 +1,5 @@
-import { canAskHelp, requestHelp, helpCaptain, finishHelp } from "./helpDeal.js";
-import { botAction, canHumanInvade, humanInvade, tryVoluntaryBotStake } from "./botMatch.js";
+import { canAskHelp, requestHelp, helpCaptain, finishHelp, canOfferHelp, offerHelp } from "./helpDeal.js";
+import { botAction, canHumanInvade, humanInvade } from "./botMatch.js";
 import { finishIfOutOfSound, finishMatchIfReady, finishOnCompulsoryStake } from "../theday/finishParticipation.js";
 import { drawableCount } from "../cards/playerDeck.js";
 import { hasStake } from "../cards/soulStakes.js";
@@ -207,7 +207,6 @@ const postCompulsoryStakes = () => {
     for (const [offset, player] of next.slice(0, 2).entries()) {
         if (!win77.postPreRaveStake(player, 2 - offset) && player.deckPhase === "final") finishOnCompulsoryStake(player);
     }
-    tryVoluntaryBotStake(next[2]);
     win77.updSoulStakeHUD();
     win77.renderMatchTable();
     finishMatchIfReady();
@@ -311,7 +310,8 @@ const refreshBotControls = () => {
     if (reactButton) reactButton.disabled = helping;
     if (passButton) passButton.disabled = helping;
     const controls = [
-        ["help-rave", !playerIsBot && canAskHelp(game.player), requestHelp],
+        ["help-rave", !playerIsBot && canAskHelp(game.player), () => requestHelp()],
+        ["offer-help", !game.over && canOfferHelp(), offerHelp],
         ["help-done", helping && !playerIsBot, finishHelp],
         ["invade", !game.over && canHumanInvade(), humanInvade],
         ["stake-rave", !game.over && playerIsBot && !game.invasion && !game.table.size && human && !human.finished &&
@@ -325,6 +325,7 @@ const refreshBotControls = () => {
         }],
         ["new-match", game.over, () => window.location.reload()],
         ["skip-turn", !game.over && lineup && !playerIsBot && !helping && !game.invasion &&
+            !router.rewardAdvancePending &&
             (!game.event.rave || game.event.rave.status === "complete"), () => {
             if (!finishIfOutOfSound(game.player, true)) abandonLineup();
         }]
@@ -333,7 +334,13 @@ const refreshBotControls = () => {
         const button = document.getElementById(id);
         if (visible && !button) {
             addOptionalNextBtn(id, action);
-            const label = {"skip-turn": "PASS", "help-rave": "HELP", "help-done": "DONE HELPING", "stake-rave": "STAKE"}[id];
+            if (id === "invade") {
+                const invade = document.getElementById(id);
+                invade.title = "Invade (I)";
+                invade.setAttribute("aria-keyshortcuts", "I");
+            }
+            const label = {"skip-turn": "PASS", "help-rave": "HELP", "offer-help": "OFFER HELP",
+                "help-done": "DONE HELPING", "stake-rave": "STAKE"}[id];
             if (label) document.getElementById(id).textContent = label;
         }
         else if (!visible) button?.remove();

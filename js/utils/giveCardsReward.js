@@ -4,6 +4,8 @@ import { win77 } from "../dne-cli.js";
 import { HAND_LIMIT } from "../cards/playerDeck.js";
 import { awardSouls, soulRoom } from "../cards/soulStakes.js";
 import { getCardElement, getSoundBack } from "../cards/template.cards.js";
+import { chooseLineupTarget } from "../hud/lineupTargets.hud.js";
+import { rewardSummonTarget, summonCost, summonFromReward } from "../cards/matchDJs.js";
 import { updHand } from "../cards/dom.cards.js";
 import { finishRoundForPlayer } from "./finishRoundForPlayer.js";
 import { bangerChoices, settleOpenSound } from "./selectCardToSave.js";
@@ -77,6 +79,7 @@ const createRewardStack = (parent, label, cards, makeFace, onActivate) => {
 
     const swiper = new Swiper(root, {
         effect: "cards",
+        rewind: true,
         grabCursor: true,
         preventClicks: true,
         focusableElements: "input, select, option, textarea, video, label"
@@ -122,15 +125,33 @@ const drawClosedSound = (screen, reward, finish, mainReward = reward) => {
 
     drawRewardTitle(screen, "Distribute rewards");
     const top = document.createElement("div");
-    top.className = "reward-controls";
+    top.className = "reward-controls reward-deck-controls";
     screen.append(top);
     const progress = document.createElement("span");
     progress.className = "score reward-progress";
     progress.setAttribute("role", "status");
     const bottom = makeButton(top, "Put under deck", () => distribute("deck"));
+    const bottomAll = makeButton(top, ">>", () => {
+        if (!canDistribute()) return;
+        locked = true;
+        for (const card of [...reward.closedCards]) moveReward(card, "deck");
+        complete();
+    });
+    bottomAll.classList.add("reward-deck-all");
+    bottomAll.setAttribute("aria-label", "Put all remaining cards under deck");
+    const cancelPayment = makeButton(top, "Cancel summon", () => {
+        paymentMode = false;
+        selected.clear();
+        updateControls();
+    });
+    const paymentStatus = document.createElement("span");
+    paymentStatus.setAttribute("role", "status");
+    top.append(paymentStatus);
     top.append(progress);
 
     const revealed = new Set();
+    const selected = new Set();
+    let paymentMode = false;
     const stack = createRewardStack(screen, "Sound rewards", reward.closedCards, face => {
         const flip = document.createElement("div");
         flip.className = "reward-flip";
@@ -144,6 +165,14 @@ const drawClosedSound = (screen, reward, finish, mainReward = reward) => {
         return flip;
     }, (card, slide) => {
         if (!reward.closedCards.has(card)) return;
+        if (paymentMode) {
+            if (swiper.animating || locked) return;
+            if (selected.has(card)) selected.delete(card);
+            else selected.add(card);
+            if (selected.size === paymentCost()) finishPayment();
+            else updateControls();
+            return;
+        }
         if (revealed.has(card)) {
             distribute(reward.owner.hand.size < HAND_LIMIT ? "hand" : "discard");
             return;
@@ -164,20 +193,65 @@ const drawClosedSound = (screen, reward, finish, mainReward = reward) => {
     screen.insertBefore(controls, swiper.el);
     const take = makeButton(controls, "Take", () => distribute("hand"));
     const drop = makeButton(controls, "Drop", () => distribute("discard"));
+    const replace = makeButton(controls, "Replace", () => {
+        if (!canDistribute()) return;
+        const rewardCard = cards.get(activeSlide());
+        if (!revealed.has(rewardCard)) return;
+        chooseLineupTarget("Choose a hand card to discard", [...reward.owner.hand], handCard => {
+            if (cards.get(activeSlide()) === rewardCard) distribute("hand", handCard);
+        });
+    });
     let locked = false;
     let clearDiamond;
+    const target = win77.router.botMatch && rewardSummonTarget();
+    const paymentCost = () => target ? summonCost(reward.owner, target) : Infinity;
+    const context = {
+        owner: reward.owner, target,
+        cost: paymentCost,
+        canStart: () => !paymentMode && canDistribute() && !!target && reward.closedCards.size >= paymentCost() &&
+            [...Object.values(win77.game.matchDJs.stacks), win77.game.matchDJs.used].some(cards => cards.length),
+        start: () => {
+            if (!context.canStart()) return;
+            paymentMode = true;
+            updateControls();
+            activeSlide()?.firstElementChild.focus();
+        }
+    };
+    const panel = win77.router.botMatch && document.querySelector(".mm-djs");
+    const panelAnchor = panel && document.createComment("DJ menu");
+    if (panel && reward.owner.id === win77.router.botMatch.humanId) {
+        panel.before(panelAnchor);
+        screen.append(panel);
+        panel.classList.add("reward-dj-menu");
+        win77.rewardDJPayment = context;
+    }
     const updateControls = () => {
         const active = activeSlide();
         const open = revealed.has(cards.get(active));
         for (const slide of swiper.slides) {
             slide.firstElementChild.tabIndex = slide === active ? 0 : -1;
+            slide.classList.toggle("reward-payment-selected", selected.has(cards.get(slide)));
+            const flip = slide.firstElementChild;
+            if (paymentMode) {
+                flip.setAttribute("aria-pressed", String(selected.has(cards.get(slide))));
+                flip.setAttribute("aria-label", selected.has(cards.get(slide)) ? "Remove from summon payment" : "Select for summon payment");
+            } else {
+                flip.removeAttribute("aria-pressed");
+                flip.setAttribute("aria-label", revealed.has(cards.get(slide)) ? "Take or discard card" : "Reveal card");
+            }
         }
-        bottom.hidden = open;
-        controls.hidden = !open;
+        bottom.hidden = paymentMode;
+        bottomAll.hidden = paymentMode;
+        bottomAll.disabled = locked;
+        controls.hidden = paymentMode || !open;
+        cancelPayment.hidden = !paymentMode;
+        paymentStatus.textContent = paymentMode ? `Select sound for ${target.id} · ${selected.size}/${paymentCost()}` : "";
         drop.disabled = locked || !open;
         take.disabled = drop.disabled || reward.owner.hand.size >= HAND_LIMIT;
+        replace.disabled = drop.disabled || !reward.owner.hand.size;
         bottom.disabled = locked || open || !active;
         bottom.title = soulRoom(reward.owner) ? "" : "Soul limit reached";
+        win77.renderMatchDJs?.();
     };
 
     const canDistribute = () => !locked && !swiper.animating && screen.isConnected &&
@@ -206,7 +280,7 @@ const drawClosedSound = (screen, reward, finish, mainReward = reward) => {
     };
 
     const onBackdrop = event => {
-        if (event.target !== screen || !canDistribute()) return;
+        if (event.target !== screen || paymentMode || !canDistribute()) return;
         locked = true;
         for (const card of [...reward.closedCards]) {
             const destination = !revealed.has(card) ? "deck" : reward.owner.hand.size < HAND_LIMIT ? "hand" : "discard";
@@ -218,17 +292,48 @@ const drawClosedSound = (screen, reward, finish, mainReward = reward) => {
 
     const complete = () => {
         screen.removeEventListener("click", onBackdrop);
+        if (win77.rewardDJPayment === context) {
+            delete win77.rewardDJPayment;
+            panel.classList.remove("reward-dj-menu");
+            panelAnchor.replaceWith(panel);
+            win77.renderMatchDJs?.();
+        }
         clearTimeout(clearDiamond);
         stack.destroy();
         finish();
     };
 
-    function distribute(destination) {
-        if (!canDistribute()) return;
+    function finishPayment() {
+        if (!summonFromReward(reward.owner, reward, mainReward, [...selected])) {
+            selected.clear();
+            paymentMode = false;
+            updateControls();
+            return;
+        }
+        const paidSlides = [];
+        [...swiper.slides].forEach((slide, index) => {
+            if (!selected.has(cards.get(slide))) return;
+            cards.delete(slide);
+            paidSlides.push(index);
+        });
+        selected.clear();
+        paymentMode = false;
+        win77.updDeckHUD();
+        if (!reward.closedCards.size) complete();
+        else {
+            swiper.removeSlide(paidSlides);
+            updateControls();
+        }
+    }
+
+    function distribute(destination, handCard) {
+        if (paymentMode || !canDistribute()) return;
         const slide = activeSlide();
         const card = cards.get(slide);
-        if (!card || (destination === "deck") === revealed.has(card)) return;
+        if (!card || !reward.closedCards.has(card) || (destination === "deck") === revealed.has(card)) return;
+        if (handCard && (!reward.owner.hand.has(handCard) || reward.owner.hand.size > HAND_LIMIT)) return;
         locked = true;
+        if (handCard) moveSound(handCard, reward.owner.hand, reward.owner, "discard");
         if (!moveReward(card, destination)) {
             locked = false;
             updateControls();
@@ -268,9 +373,8 @@ const draftHelpSound = (screen, reward, helper, done) => {
     let helperTurn = true;
 
     const take = (player, card) => {
-        if (!moveSound(card, openCards, player, "hand")) moveSound(card, openCards, player, "discard");
+        moveSound(card, openCards, player, "discard");
         if (player === helper) helperPicks--;
-        if (player === win77.game.player) updHand();
         win77.updDeckHUD();
         helperTurn = !helperTurn;
     };
@@ -289,8 +393,8 @@ const draftHelpSound = (screen, reward, helper, done) => {
             }
             if (!screen.isConnected) document.body.append(screen);
             screen.replaceChildren();
-            drawRewardTitle(screen, `${player.id} · Choose open sound`);
-            const stack = createRewardStack(screen, "Open sound", openCards, face => {
+            drawRewardTitle(screen, `${player.id} · Choose sound for discard`);
+            const stack = createRewardStack(screen, "Open sound for discard", openCards, face => {
                 face.classList.add("reward-banger-face");
                 return face;
             }, card => {

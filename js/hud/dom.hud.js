@@ -13,7 +13,9 @@ const hudMarkup = (owner = win77.game.player.id ? win77.game.player.id : "navi")
 <div id="inventory-card-display"></div>
 
 <div  class="table custom-scrollbar --y">
+<div class="table-world">
 <div id="table" class="table__cards" data-owner="${owner}"></div>
+</div>
 </div>
 <!-- <div id="top-hand" class="hand"></div> -->
 

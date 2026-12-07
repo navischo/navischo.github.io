@@ -57,6 +57,7 @@ const initMySwiper = (cardType, nodeObj) => {
     });
     win77.soundSwiper = new Swiper(`.js-my-${cardType}-swiper`, {
         effect: "cards",
+        rewind: true,
         grabCursor: true,
         navigation: {
             nextEl: ".swiper-button-next",

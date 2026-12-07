@@ -68,7 +68,7 @@ const calculateLineup = (lineup, trends = [], genresEnabled = true) => {
 
 const updateGenreHighlights = (container, lineup) => {
     if (!container) return;
-    container.querySelectorAll(".card.card--sound").forEach(card => {
+    container.querySelectorAll(".card.card--sound:not(.zero-cover .card)").forEach(card => {
         const wrapper = card.closest("[id^='dne-card-']");
         const result = lineup.cards.get(wrapper.id.slice("dne-card-".length));
         const multiplier = result?.multiplier ?? 1;

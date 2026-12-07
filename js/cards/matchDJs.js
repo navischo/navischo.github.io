@@ -1,34 +1,39 @@
 import { win77 } from "../dne-cli.js";
-import { awardSouls } from "./soulStakes.js";
+import { awardSouls, ownedSouls } from "./soulStakes.js";
 import { calculateLineup } from "../utils/matchGenreBonus.js";
 import { DJS } from "./dataDJs.js";
-import { drawToHand, drawableCount, moveSound, takeTop } from "./playerDeck.js";
+import { drawToHand, drawableCount, moveSound, shuffle, takeTop } from "./playerDeck.js";
+import { contestSides } from "../router/contest.js";
 
 const TYPES = ["problem", "summon", "buff", "escape", "counter"];
 const CREW_LIMIT = 3;
+const STARTING_CREW = 2;
 const DJ_FINISH_SOULS = 10;
 const roll = sides => 1 + Math.floor(Math.random() * sides);
 
 const drawDJ = state => {
     const sectors = TYPES.map(type => state.stacks[type]).concat([state.used]);
-    if (!sectors.some(stack => stack.length)) return;
+    const available = sectors.flatMap((stack, index) => stack.length ? [index] : []);
+    if (!available.length) return;
     let index = roll(6) - 1;
-    while (!sectors[index].length) index = roll(6) - 1;
-    return {card: sectors[index].pop(), sector: (TYPES[index] ?? "used")};
+    if (!sectors[index].length) index = available[roll(available.length) - 1];
+    return {card: sectors[index].pop(), sector: (TYPES[index] ?? "used"), roll: index + 1};
 };
-const takeDJ = state => drawDJ(state)?.card;
 
-const expectationFor = player => {
+const expectationFor = (player, base = win77.game.matchDJs?.base, invited = win77.game.matchDJs?.invited) => {
     const state = win77.game.matchDJs;
     if (!state || state.base == null) return win77.game.versusScore;
-    const guests = state.invited.filter(visit => visit.player === player);
+    const shared = Boolean(win77.router.botMatch);
+    const guests = shared ? invited : invited.filter(visit => visit.player === player);
     const strongest = Math.max(0, ...guests.map(({entry}) => entry.level));
     const relative = guests.filter(({entry}) => entry.level <= 20 && entry.card.level !== "5d20")
         .reduce((sum, {entry}) => sum + (entry.card.name === "PROXY" && !entry.noCopy ? strongest : entry.level), 0);
     const absolute = guests.filter(({entry}) => entry.level > 20 || entry.card.level === "5d20")
         .map(({entry}) => entry.level);
     if (guests.length === 1 && guests[0].entry.card.name === "STONER") absolute.push(30);
-    return Math.max(0, state.base + (state.adjustments?.get(player) ?? 0) + relative, ...absolute);
+    const adjustment = shared ? [...(state.adjustments?.values() ?? [])].reduce((sum, value) => sum + value, 0)
+        : state.adjustments?.get(player) ?? 0;
+    return Math.max(0, base + adjustment + relative, ...absolute);
 };
 
 const refreshExpectations = () => {
@@ -38,13 +43,18 @@ const refreshExpectations = () => {
 };
 
 const initMatchDJs = players => {
-    const level = card => card.level === "5d20" ? Infinity : card.level;
+    const available = DJS.filter(card => Object.hasOwn(talentActions, card.name));
     const stacks = Object.fromEntries(TYPES.map(type =>
-        [type, DJS.filter(card => card.type === type).sort((a, b) => level(b) - level(a))]));
+        [type, shuffle(available.filter(card => card.type === type))]));
     const state = {stacks, used: [], invited: [], turn: null, summons: 0};
+    const startingPool = shuffle(available);
     win77.game.matchDJs = state;
     for (const player of players) {
-        player.djs = Array.from({length: CREW_LIMIT}, () => ({card: takeDJ(state), friend: true}));
+        player.djs = startingPool.splice(0, STARTING_CREW).map(card => {
+            const stack = stacks[card.type];
+            stack.splice(stack.indexOf(card), 1);
+            return {card, friend: true};
+        });
     }
 };
 
@@ -155,7 +165,7 @@ const resetDJTurn = player => {
     state.expectationRoll = roll(20);
     state.rerolledExpectations = new Map();
     state.base = state.expectationRoll;
-    for (const visit of arriving) admitGuest(visit);
+    for (const visit of arriving) admitGuest(visit, undefined, true);
 };
 
 const expireTrends = () => {
@@ -172,6 +182,7 @@ const revealTrend = player => {
     const state = game.matchDJs;
     if (!state) return;
     const {trends} = game.event;
+    let newCard;
     if (state.trendRound !== game.round) {
         const queue = router.playersQueue;
         const previous = queue.indexOf(state.trendSetterId);
@@ -184,9 +195,25 @@ const revealTrend = player => {
         if (trend) {
             trend.ownerId = setter.id;
             trends.add(trend);
+            newCard = trend;
         }
     }
-    state.base = state.expectationRoll + calculateLineup(trends).totalStrength;
+    const trendScore = calculateLineup(trends);
+    state.base = state.expectationRoll + trendScore.totalStrength;
+    if (router.botMatch && state.presentedTurn !== game.turn) {
+        state.presentedTurn = game.turn;
+        let subtotal = state.expectationRoll;
+        const stages = [...trendScore.cards.values()].map(result => {
+            subtotal += result.effectiveBonus;
+            return {card: result.cardId === newCard?.id ? newCard : undefined, value: subtotal};
+        });
+        const arriving = [];
+        for (const visit of state.invited) {
+            arriving.push(visit);
+            stages.push({visit, value: expectationFor(player, state.base, arriving)});
+        }
+        win77.presentMatchTurn?.(player, state.expectationRoll, stages);
+    }
     refreshExpectations();
 };
 
@@ -265,10 +292,33 @@ const summonDJ = (player, payment, target = player) => {
     const drawn = drawDJ(state);
     if (!drawn) return false;
     for (const sound of payment) win77.moveSoundToPlayer(sound.id, player.hand, player, "discard");
-    admitGuest({entry: makeGuest(drawn.card), player: target});
+    admitRolledGuest(player, target, drawn);
     state.summons++;
     refreshExpectations();
     return drawn;
+};
+
+const rewardSummonTarget = () => {
+    const {router} = win77;
+    const queue = router.playersQueue;
+    const current = queue.indexOf(router.currentPlayerInQueue);
+    return [...queue.slice(current + 1), ...queue.slice(0, current)]
+        .map(id => win77.findPlayerObj(id)).find(player => player && !player.finished);
+};
+
+const summonFromReward = (player, reward, mainReward, payment) => {
+    const {game} = win77;
+    const target = rewardSummonTarget();
+    if (!target || game.over || player.finished || reward.owner !== player || game.event.rave?.status !== "reward" ||
+        game.event.rave.reward !== mainReward || payment.length !== summonCost(player, target) ||
+        new Set(payment).size !== payment.length || payment.some(card => !reward.closedCards.has(card))) return false;
+    const drawn = drawDJ(game.matchDJs);
+    if (!drawn) return false;
+    for (const card of payment) moveSound(card, reward.closedCards, player, "discard");
+    (target.pendingDJs ??= []).push({entry: makeGuest(drawn.card), player: target});
+    game.matchDJs.summons++;
+    win77.presentPendingDJ?.(drawn);
+    return true;
 };
 
 const inviteAcquaintance = (player, entry, target) => {
@@ -280,7 +330,7 @@ const inviteAcquaintance = (player, entry, target) => {
     removeEntry(player, entry);
     const hostId = game.invasion?.host ?? router.currentPlayerInQueue;
     const visit = {entry: makeGuest(entry.card), player: target};
-    if (target.id === hostId || target.id === game.invasion?.invader) admitGuest(visit);
+    if (target.id === hostId || contestSides(game).has(target.id)) admitGuest(visit);
     else (target.pendingDJs ??= []).push(visit);
     refreshExpectations();
     return true;
@@ -292,21 +342,32 @@ const consumeTalent = (player, entry) => {
 };
 
 const prepareBotDJ = player => {
-    if (player.hand.size < (player.balance.skillPoints >= 8 ? 3 : 4)) return;
     const {game} = win77;
+    const atSoulLimit = ownedSouls(player) >= DJ_FINISH_SOULS - 1;
+    if (atSoulLimit && game.matchDJs.invited.some(visit => visit.player === player && !visit.entry.noSouls)) return;
+    const needsGuest = atSoulLimit;
+    if (needsGuest) {
+        const acquaintance = player.djs.filter(entry => !entry.friend)
+            .sort((a, b) => Number(a.card.level) - Number(b.card.level))[0];
+        if (acquaintance && inviteAcquaintance(player, acquaintance, player)) return;
+        const cico = player.djs.find(entry => entry.friend && entry.card.name === "CICO");
+        if (cico && player.hand.size && runTalent(player, cico, player)) return;
+    }
+    const cost = summonCost(player, player);
+    if (player.hand.size < (needsGuest ? cost + 1 : player.balance.skillPoints >= 8 ? 3 : 4)) return;
     const jimmy = player.djs.find(entry => canUseJimmy(player, entry));
     const weakest = [...player.hand].sort(lowSoundFirst)[0];
     if (jimmy && Number(weakest.bonus) <= 3) useJimmy(player, jimmy, [weakest]);
     const payment = [...player.hand].sort(lowSoundFirst);
-    const remainingStrength = payment.slice(1).reduce((total, card) => total + (Number(card.bonus) || 0), 0);
+    const remainingStrength = payment.slice(cost).reduce((total, card) => total + (Number(card.bonus) || 0), 0);
     const available = Object.values(game.matchDJs.stacks)
         .concat([game.matchDJs.used]).filter(stack => stack.length)
         .map(stack => stack.at(-1));
     const estimatedThreshold = available.reduce((sum, card) => sum +
         (card.level === "5d20" ? 52 : card.level > 20 ? Math.max(game.versusScore, card.level) : game.versusScore + card.level), 0) /
         available.length;
-    if (remainingStrength * 1.5 <= estimatedThreshold) return;
-    summonDJ(player, payment.slice(0, 1));
+    if (!available.length || (!needsGuest && remainingStrength * 1.5 <= estimatedThreshold)) return;
+    summonDJ(player, payment.slice(0, cost));
 };
 
 const djSoundReward = card => ({PROXY: 5, GOODZILLA: 7, "MONSTER TRUCK": 8}[card.name] ??
@@ -322,9 +383,13 @@ const takeDJReward = (player, count) => {
     return available > 0;
 };
 
-const admitGuest = visit => {
+const admitGuest = (visit, drawn, duringTurnIntro = false) => {
     const {game} = win77;
     game.matchDJs.invited.push(visit);
+    if (win77.router.botMatch && win77.presentMatchDJ) {
+        visit.presenting = true;
+        if (!duringTurnIntro) win77.presentMatchDJ(visit, drawn, expectationFor(visit.player));
+    }
     if (visit.entry.card.name === "JOHANSON") {
         for (const participant of [game.player, ...win77.lobby]) {
             if (!participant.finished) takeDJReward(participant, 1);
@@ -334,6 +399,13 @@ const admitGuest = visit => {
 };
 
 const currentVisits = player => win77.game.matchDJs.invited.filter(visit => visit.player === player);
+
+const admitRolledGuest = (summoner, target, drawn) => {
+    const {game} = win77;
+    const visit = {entry: makeGuest(drawn.card), player: target};
+    (game.matchDJs.lastSummons ??= new Map()).set(summoner, {turn: game.turn, drawn, visit});
+    admitGuest(visit, drawn);
+};
 
 const exposedDJs = () => {
     const state = win77.game.matchDJs;
@@ -345,6 +417,22 @@ const knownStack = sector => sector === "used" ? win77.game.matchDJs.used : win7
 
 const isExposed = ({sector, card}) => knownStack(sector)?.at(-1) === card;
 
+const canBefriendDJ = (player, choice) => {
+    const {game, router} = win77;
+    return router.botMatch && !game.over && !player.finished && player.balance.skillPoints > 0 &&
+        player.djs.length < CREW_LIMIT && player.befriendedDJTurn !== game.turn && choice && isExposed(choice) &&
+        (canVisit(player, player) || (game.event.rave?.status === "reward" && win77.rewardDJPayment?.owner === player));
+};
+
+const befriendDJ = (player, choice) => {
+    if (!canBefriendDJ(player, choice)) return false;
+    loseSouls(player, 1);
+    player.befriendedDJTurn = win77.game.turn;
+    player.djs.push({card: knownStack(choice.sector).pop(), friend: true});
+    win77.updBalanceHUD();
+    return true;
+};
+
 const visitKnown = (choices, player) => {
     for (const choice of choices) {
         knownStack(choice.sector).pop();
@@ -353,11 +441,69 @@ const visitKnown = (choices, player) => {
 };
 
 const raveParticipant = player => player?.id === win77.router.currentPlayerInQueue ||
-    player?.id === win77.game.invasion?.invader;
+    contestSides(win77.game).has(player?.id);
 
 const atRave = () => win77.router.currentPipe?.stepId === "easy-lineup";
 
 const talentActions = {
+    RODNEY: (player, entry, selection) => {
+        if (!atRave() || !selection || !raveParticipant(selection.target) || !player.balance.skillPoints) return false;
+        const {sector, card} = selection.choice;
+        const stack = knownStack(sector);
+        const index = stack?.indexOf(card) ?? -1;
+        if (index < 0) return false;
+        loseSouls(player, 1);
+        stack.splice(index, 1);
+        admitGuest({entry: makeGuest(card), player: selection.target});
+        return true;
+    },
+    MELTER: (player, entry, selection) => {
+        if (!atRave() || !selection || !isExposed(selection.choice) ||
+            !win77.game.matchDJs.invited.includes(selection.visit)) return false;
+        const {visit, choice} = selection;
+        knownStack(choice.sector).pop();
+        sendToUsed(visit);
+        admitGuest({entry: makeGuest(choice.card), player: visit.player});
+        return true;
+    },
+    CICO: (player, entry, target) => {
+        const {game} = win77;
+        if (!raveParticipant(target) || !player.balance.skillPoints || entry.summonedTurn === game.turn) return false;
+        const drawn = drawDJ(game.matchDJs);
+        if (!drawn) return false;
+        loseSouls(player, 1);
+        entry.summonedTurn = game.turn;
+        admitRolledGuest(player, target, drawn);
+        return true;
+    },
+    "CRAZY BEEEE": () => {
+        const host = win77.findPlayerObj(win77.router.currentPlayerInQueue);
+        if (!host || !win77.game.matchDJs.rerolledExpectations) return false;
+        return rerollExpectation(host);
+    },
+    "BLUE BOY": (player, entry) => {
+        const {game, router} = win77;
+        const state = game.matchDJs;
+        if (entry.rerolledTurn === game.turn) return false;
+        const summon = state.lastSummons?.get(player);
+        let result;
+        if (summon?.turn === game.turn) {
+            const index = state.invited.indexOf(summon.visit);
+            if (index < 0) return false;
+            state.invited.splice(index, 1);
+            knownStack(summon.drawn.sector).unshift(summon.drawn.card);
+            const drawn = drawDJ(state);
+            admitRolledGuest(player, summon.visit.player, drawn);
+            result = drawn.roll;
+        } else {
+            if (player.id !== router.currentPlayerInQueue) return false;
+            rerollExpectation(player);
+            result = state.rerolledExpectations.get(player);
+        }
+        entry.rerolledTurn = game.turn;
+        if (result === 1) releaseFriend(player, entry, true);
+        return true;
+    },
     MOLOTOV: (player, entry, selection) => {
         if (!atRave() || !selection || !isExposed(selection.choice) || !raveParticipant(selection.target)) return false;
         const level = selection.choice.card.level === "5d20" ? Infinity : selection.choice.card.level;
@@ -405,7 +551,7 @@ const talentActions = {
     },
     MIMIC: player => {
         const {game} = win77;
-        const table = game.invasion?.invader === player.id ? game.invasion.table : game.table;
+        const table = contestSides(game).get(player.id) ?? game.table;
         const count = [...table].filter(card => card.ownerId === player.id && !game.event.defeatedLineup?.has(card)).length;
         return count > 0 && takeDJReward(player, count);
     },
@@ -417,7 +563,7 @@ const talentActions = {
     }
 };
 
-const persistentTalents = new Set(["JIMMY", "STONER", "GROOFY"]);
+const persistentTalents = new Set(["JIMMY", "STONER", "GROOFY", "BLUE BOY", "CICO"]);
 
 const runTalent = (player, entry, selection) => {
     const {game} = win77;
@@ -437,6 +583,71 @@ const sendToUsed = visit => {
     state.invited.splice(index, 1);
     state.used.push(visit.entry.card);
     return true;
+};
+
+const useBotDJTalent = player => {
+    const {game} = win77;
+    for (const entry of [...player.djs]) {
+        if (!entry.friend || entry.botTalentTurn === game.turn) continue;
+        let selection;
+        switch (entry.card.name) {
+            case "RODNEY": {
+                if (!player.balance.skillPoints || player.score <= expectationFor(player)) continue;
+                const choice = knownDJs().filter(({card}) => card.level !== "5d20" &&
+                    player.score > (card.level > 20 ? card.level : expectationFor(player) + card.level))
+                    .sort((a,b) => b.card.level - a.card.level)[0];
+                if (!choice) continue;
+                selection = {target: player, choice};
+                break;
+            }
+            case "MELTER": {
+                const visit = [...game.matchDJs.invited].filter(item => item.entry.card.name !== "PROXY")
+                    .sort((a,b) => b.entry.level - a.entry.level)[0];
+                const choice = exposedDJs().filter(item => item.card.level !== "5d20")
+                    .sort((a,b) => a.card.level - b.card.level)[0];
+                if (!visit || !choice || visit.entry.level - choice.card.level < 10 || player.score > expectationFor(player)) continue;
+                selection = {visit, choice};
+                break;
+            }
+            case "CICO": {
+                if (player.id !== win77.router.currentPlayerInQueue || !player.balance.skillPoints) continue;
+                const guests = exposedDJs();
+                if (!guests.length || guests.some(({card}) => card.level === "5d20" ||
+                    player.score <= (card.level > 20 ? card.level : expectationFor(player) + card.level))) continue;
+                selection = player;
+                break;
+            }
+            case "CRAZY BEEEE": {
+                const host = win77.findPlayerObj(win77.router.currentPlayerInQueue);
+                const state = game.matchDJs;
+                const roll = state.rerolledExpectations?.get(host) ?? state.expectationRoll;
+                if (player.score <= expectationFor(player) || roll < 15) continue;
+                break;
+            }
+            case "BLUE BOY":
+                if (game.matchDJs.lastSummons?.get(player)?.turn === game.turn) continue;
+                if (game.player !== player || player.score <= expectationFor(player) ||
+                    (game.matchDJs.rerolledExpectations.get(player) ?? game.matchDJs.expectationRoll) < 14) continue;
+                break;
+            case "TAYA":
+                selection = [...game.matchDJs.invited].filter(visit => visit.player !== player && visit.entry.level >= 16)
+                    .sort((a, b) => b.entry.level - a.entry.level)[0];
+                if (!selection) continue;
+                break;
+            case "MIMIC":
+                if (player.hand.size >= 5) continue;
+                break;
+            case "LIZARD WIZARD":
+                if (!currentVisits(player).length || player.score > expectationFor(player)) continue;
+                break;
+            default: continue;
+        }
+        if (runTalent(player, entry, selection)) {
+            entry.botTalentTurn = game.turn;
+            return true;
+        }
+    }
+    return false;
 };
 
 const rerollExpectation = player => {
@@ -536,4 +747,8 @@ const settleMatchDJs = winner => {
 
 export { initMatchDJs, resetDJTurn, canPrepare, releaseFriend, summonDJ, prepareBotDJ, settleMatchDJs,
     storeDJSound, canUseJimmy, useJimmy, discardMatchCrew, DJ_FINISH_SOULS, expectationFor, expireTrends, revealTrend,
-    canVisit, summonCost, inviteAcquaintance, runTalent, runWant, talentActions, wantActions, exposedDJs };
+    canVisit, summonCost, inviteAcquaintance, runTalent, runWant, talentActions, wantActions, exposedDJs, useBotDJTalent, knownDJs,
+    rewardSummonTarget, summonFromReward, canBefriendDJ, befriendDJ };
+
+const knownDJs = () => Object.entries(win77.game.matchDJs.stacks)
+    .flatMap(([sector, stack]) => stack.map(card => ({sector, card})));

@@ -46,7 +46,9 @@ const openSoundBuy = () => {
         stack?.destroy();
         screen.replaceChildren();
         const title = document.createElement("h2");
-        title.textContent = showHand ? "Make room in hand" : "Buy sound";
+        title.textContent = showHand
+            ? player.hand.size >= HAND_LIMIT ? "Make room in hand" : `Hand · ${player.hand.size}/${HAND_LIMIT}`
+            : "Buy sound";
         screen.append(title);
         const cards = showHand ? player.hand : offer;
         const controls = document.createElement("div");
@@ -64,6 +66,7 @@ const openSoundBuy = () => {
             if (!card || !moveSound(card, cards, player, destination)) return;
             win77.updDeckHUD();
             updHand();
+            if (showHand && player.hand.size < HAND_LIMIT) showHand = false;
             if (!offer.size) finish();
             else render();
         };

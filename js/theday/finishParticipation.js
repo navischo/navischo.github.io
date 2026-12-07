@@ -6,6 +6,7 @@ import { drawCheck } from "./check.theday.js";
 import { closePopup } from "../popup/dom.popup.jquery.js";
 import { clearTable } from "../hud/table.hud.js";
 import { updTable } from "../cards/dom.cards.js";
+import { contestSides } from "../router/contest.js";
 
 const countVictoryPoints = (player, game) => {
     const reward = game.event.rave?.reward;
@@ -16,7 +17,7 @@ const countVictoryPoints = (player, game) => {
             if (card.type === "sound" && (card.ownerId == null || card.ownerId === player.id)) owned.add(card.id);
         }
     }
-    for (const zone of [game.table, game.invasion?.table, game.jackpot, game.event.trends,
+    for (const zone of [game.table, ...contestSides(game).values(), ...(game.invasion?.withdrawn?.values() ?? []), game.jackpot, game.event.trends,
         reward?.openCards, reward?.closedCards, reward?.monsterCards, player.buyOffer]) {
         for (const card of zone ?? []) {
             if (card.type === "sound" && card.ownerId === player.id) owned.add(card.id);

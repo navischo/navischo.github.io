@@ -11,7 +11,7 @@ async function playMatch(nicks, seed) {
         return seed / 2 ** 32;
     };
     window.setTimeout = (callback, ms, ...args) => nativeTimeout(callback,
-        ms >= 650 && ms <= 3650 ? 30 : ms, ...args);
+        ms === 5000 || (ms >= 650 && ms <= 3650) ? 30 : ms, ...args);
     const {game, router} = window.win77;
 
     document.querySelector(".js-phone").click();
@@ -67,7 +67,7 @@ async function playMatch(nicks, seed) {
                 document.querySelector("#cards-reward .menu-action:not([hidden]):not(:disabled)")?.click();
             } else if (game.totalScore > game.versusScore && game.table.size) {
                 document.querySelector("#rts-btn").click();
-                if (game.event.rave?.status !== "reward" && !game.invasion) {
+                if (game.event.rave?.status !== "reward" && !game.invasion && !router.raveCountdown && !router.rewardAdvancePending) {
                     document.querySelector("#skip-turn")?.click();
                 }
             } else {
@@ -141,6 +141,9 @@ async function humanTenthSoul() {
     document.querySelector("#bottom-hand").children[cardIndex].querySelector(".card__preview").click();
     const expected = [strongest, ...human.stakes, ...bot.stakes, ...game.monsterSound.slice(0, 1)];
     click("#rts-btn");
+    for (let step = 0; step < 150 && !game.over; step++) {
+        await new Promise(resolve => setTimeout(resolve, 100));
+    }
     if (!game.over || human.balance.skillPoints !== 10 || game.turn !== 0 ||
         !document.querySelector(".check-screen--final") || document.querySelector("#cards-reward")) {
         throw Error("final standings must open immediately after the tenth soul");
@@ -159,7 +162,7 @@ async function resolveAfterBotPass() {
         ms >= 650 && ms <= 3650 ? 30 : ms, ...args);
     const click = selector => document.querySelector(selector).click();
     const waitFor = async (predicate, description) => {
-        for (let step = 0; step < 150; step++) {
+        for (let step = 0; step < 750; step++) {
             if (predicate()) return;
             await sleep(20);
         }
@@ -207,7 +210,7 @@ async function resolveAfterBotPass() {
     click("#react");
     await waitFor(() => !game.invasion && game.player === human, "bot did not pass after REACT");
     click("#rts-btn");
-    if (game.event.rave?.status !== "reward") throw Error("host could not resolve after the bot passed");
+    await waitFor(() => game.event.rave?.status === "reward", "host could not resolve after the bot passed");
 }
 
 async function djCardPresentation() {
@@ -352,8 +355,11 @@ async function raveFeedback() {
         "bankroll should show the signed change");
 
     click("#rts-btn");
+    for (let step = 0; step < 100 && game.event.rave?.status !== "reward"; step++) {
+        await new Promise(resolve => setTimeout(resolve, 100));
+    }
     check(!document.querySelector(".check-screen, .mfp-content #dialog-popup") &&
-        game.event.rave?.status === "reward", "start should go straight to rewards");
+        game.event.rave?.status === "reward", "start should show rewards after the reaction window");
     click("#cards-reward .swiper-slide-active .reward-banger-face");
     check(player.hand.has(second) && document.querySelector("#bottom-hand #dne-card-feedback-second"),
         "chosen banger should appear immediately in the hand");
@@ -513,6 +519,10 @@ async function lineupActions() {
     if (screen) screen.click();
     check(closedPrize.ownerId === helper.id && openPrizes.some(card => card.ownerId === helper.id),
         "helper should receive their contracted open and closed rewards");
+    const bangers = openPrizes.filter(card => host.hand.has(card));
+    check(bangers.length === 1 && bangers[0].wasBanger && openPrizes.every(card =>
+        card === bangers[0] || host.discard.has(card) || helper.discard.has(card)),
+        "only the banger can go to hand and all other open rewards go to their owner's discard");
 }
 
 async function main() {

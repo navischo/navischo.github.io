@@ -13,6 +13,7 @@ import { useTempo } from "./tempo.js";
 // }
 
 const KEYS = [
+    {sign: "I", descr: "Invade"},
     {
         sign: `Escape`,
         descr: `Main menu`
@@ -146,6 +147,13 @@ const initKeyMap = () => {
 const initKeyboard = () => {
     document.addEventListener("keydown", (e) => {
         if (e.target.id === "mm-nickname" || document.querySelector("#cards-reward, .check-screen, .dj-modal[open]")) return;
+        if (e.target.closest?.(".help-offer, .help-trade-form")) return;
+        if (e.code === "KeyI" && !e.repeat && !e.ctrlKey && !e.altKey && !e.metaKey &&
+            !e.target.closest?.("input, textarea, select, [contenteditable], .mfp-wrap") && canHumanInvade()) {
+            e.preventDefault();
+            humanInvade();
+            return;
+        }
         const sign = findSign(e.key);
         if (sign) {
             KEYS_CALLBACKS[sign]();
@@ -158,3 +166,4 @@ const initKeyboard = () => {
 }
 
 export { initKeyboard, KEYS_CALLBACKS };
+import { canHumanInvade, humanInvade } from "../router/botMatch.js";

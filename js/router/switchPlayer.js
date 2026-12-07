@@ -18,6 +18,7 @@ const switchPlayer = (id) => {
 
     win77.lobby.delete(playerById);
     win77.lobby.add(prevPlayer);
+    win77.router.botAction = null;
     win77.game.player = playerById;
     win77.router.currentPlayer = win77.game.player.id;
     console.log("win77.game.player", win77.game.player, win77.lobby, win77.router.currentPlayer);

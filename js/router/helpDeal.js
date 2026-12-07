@@ -1,16 +1,19 @@
 import { win77 } from "../dne-cli.js";
 import { expectationFor } from "../cards/matchDJs.js";
+import { contestSides } from "./contest.js";
 import { drawableCount } from "../cards/playerDeck.js";
 import { LINEUP_LIMIT, stakeDue } from "../cards/lineupSlots.js";
 import { matchPlayerLineup, zeroEffect } from "../utils/matchGenreBonus.js";
 import { playSound, updHand } from "../cards/dom.cards.js";
 import { openPopup, closePopup } from "../popup/dom.popup.jquery.js";
 import { dialog } from "../hud/dialog.hud.js";
+import { holdMatchClock } from "./matchTempo.js";
 
 const helpDeal = id => win77.game.event.helpDeals?.get(id);
 const helpCaptain = id => [...(win77.game.event.helpDeals?.values() ?? [])].find(deal => deal.helper === id)?.captain;
+const helpPartner = id => win77.findPlayerObj(helpCaptain(id) ?? helpDeal(id)?.helper);
 const teamScore = player => player.score + (win77.findPlayerObj(helpDeal(player.id)?.helper)?.score ?? 0);
-const sideTable = id => win77.game.invasion?.invader === id ? win77.game.invasion.table : win77.game.table;
+const sideTable = id => contestSides(win77.game).get(id) ?? win77.game.table;
 
 const canAskHelp = captain => {
     const {game, router} = win77;
@@ -23,19 +26,20 @@ const canAskHelp = captain => {
     if (![...sideTable(captain.id)].some(card =>
         (card.ownerId ?? captain.id) === captain.id && !event.defeatedLineup?.has(card))) return false;
     if (captain.id === host) return true;
-    return captain.id === invasion?.invader && activePlayers >= 4 && Boolean(helpDeal(host));
+    return contestSides(game).has(captain.id) && activePlayers >= 4 && Boolean(helpDeal(host));
 };
 
 const eligibleHelper = (captain, helper) => {
     const {game, router} = win77;
     return helper && helper !== captain && !helper.finished && helper.id !== router.currentPlayerInQueue &&
-        helper.id !== game.invasion?.host && helper.id !== game.invasion?.invader &&
+        !contestSides(game).has(helper.id) && !game.invasion?.withdrawn?.has(helper.id) &&
         !helpCaptain(helper.id) && !helpDeal(helper.id);
 };
 
 const availableReward = () => {
     const {game} = win77;
-    const open = [...game.table, ...(game.invasion?.table ?? []), ...game.jackpot, ...(game.event.playedZeros ?? [])]
+    const open = [...new Set([...game.table, ...[...contestSides(game).values()].flatMap(cards => [...cards]),
+        ...game.jackpot, ...(game.event.playedZeros ?? [])])]
         .filter(card => zeroEffect(card)?.boost !== false).length;
     const closed = [game.player, ...win77.lobby].reduce((total, player) => total + player.stakes.size, 0);
     return {open, closed};
@@ -51,10 +55,8 @@ const candidateLineup = (captain, helper) => {
     const {game} = win77;
     const table = [...sideTable(captain.id)].filter(card => zeroEffect(card)?.boost !== false);
     const current = matchPlayerLineup(table, captain).totalStrength;
-    const opponentId = game.invasion &&
-        (game.invasion.host === captain.id ? game.invasion.invader : game.invasion.host);
-    const opponent = opponentId && win77.findPlayerObj(opponentId);
-    const target = Math.max(expectationFor(captain), opponent ? teamScore(opponent) : 0);
+    const opponents = [...contestSides(game).keys()].filter(id => id !== captain.id);
+    const target = Math.max(expectationFor(captain), ...opponents.map(id => teamScore(win77.findPlayerObj(id))));
     const deficit = target - teamScore(captain) + 1;
     if (deficit <= 0 || table.length >= LINEUP_LIMIT) return;
     const hand = [...helper.hand].filter(card => Number(card.bonus) > 0);
@@ -65,7 +67,7 @@ const candidateLineup = (captain, helper) => {
         const lineup = new Set(table);
         let peakStake = 0;
         for (const card of cards) {
-            peakStake = Math.max(peakStake, stakeDue(lineup, helper, card, captain.id));
+            peakStake = Math.max(peakStake, stakeDue(lineup, helper, card, captain.id, captain));
             lineup.add({...card, ownerId: helper.id});
         }
         const gain = matchPlayerLineup(lineup, captain).totalStrength - current;
@@ -102,25 +104,23 @@ const acceptOffer = (negotiation, terms) => {
     } else updHand();
 };
 
-const showOffer = (negotiation, sender, recipient, terms) => {
-    const question = document.createElement("div");
-    const title = document.createElement("p");
-    title.textContent = `${sender.id} → ${recipient.id} · ${negotiation.helper.id}'s share`;
-    question.append(title);
-    const fields = {};
+const rewardFields = (parent, terms, onChange = () => {}) => {
     const limits = availableReward();
-    for (const [key, label] of [["open", "Open sound"], ["closed", "Closed sound"]]) {
-        const row = document.createElement("div");
-        row.className = "help-offer-term";
-        const text = document.createElement("span");
-        text.textContent = label;
+    const controls = [["open", "Open sound", "Face-up cards go to discard."],
+        ["closed", "Closed sound", "Face-down cards from the stakes."]].map(([key, label, description]) => {
+        const group = document.createElement("fieldset");
+        group.className = "help-offer-term";
+        const legend = document.createElement("legend");
+        legend.textContent = label;
+        const detail = document.createElement("small");
+        detail.id = `help-${key}-description`;
+        detail.textContent = `${description} ${limits[key]} available.`;
         const input = document.createElement("input");
-        input.type = "number";
-        input.min = 0;
-        input.max = limits[key];
-        input.value = terms[key];
+        Object.assign(input, {type: "number", min: "0", max: String(limits[key]), step: "1", value: String(terms[key]), required: true});
         input.setAttribute("aria-label", label);
-        fields[key] = input;
+        input.setAttribute("aria-describedby", detail.id);
+        const row = document.createElement("div");
+        row.className = "help-offer-stepper";
         const step = (symbol, direction) => {
             const button = document.createElement("button");
             button.type = "button";
@@ -128,15 +128,40 @@ const showOffer = (negotiation, sender, recipient, terms) => {
             button.setAttribute("aria-label", `${direction < 0 ? "Decrease" : "Increase"} ${label}`);
             button.addEventListener("click", () => {
                 input.value = Math.max(0, Math.min(limits[key], (input.valueAsNumber || 0) + direction));
-                updateActions();
+                update();
             });
             return button;
         };
-        row.append(text, step("−", -1), input, step("+", 1));
-        question.append(row);
-        input.addEventListener("input", () => updateActions());
-    }
-    const draft = () => ({open: fields.open.valueAsNumber, closed: fields.closed.valueAsNumber});
+        const minus = step("−", -1);
+        const plus = step("+", 1);
+        function update() {
+            const value = input.valueAsNumber;
+            minus.disabled = value <= 0;
+            plus.disabled = value >= limits[key];
+            input.setAttribute("aria-invalid", String(!input.validity.valid));
+            onChange();
+        }
+        input.addEventListener("input", update);
+        minus.disabled = terms[key] <= 0;
+        plus.disabled = terms[key] >= limits[key];
+        row.append(minus, input, plus);
+        group.append(legend, detail, row);
+        parent.append(group);
+        return input;
+    });
+    return {inputs: controls, read: () => ({open: controls[0].valueAsNumber, closed: controls[1].valueAsNumber})};
+};
+
+const showOffer = (negotiation, sender, recipient, terms) => {
+    const question = document.createElement("div");
+    const title = document.createElement("p");
+    title.textContent = `${sender.id} → ${recipient.id} · ${negotiation.helper.id}'s share`;
+    question.append(title);
+    const {read: draft} = rewardFields(question, terms, updateActions);
+    const status = document.createElement("p");
+    status.className = "help-trade-status";
+    status.setAttribute("role", "status");
+    question.append(status);
     const changed = () => draft().open !== terms.open || draft().closed !== terms.closed;
     const isOpen = document.querySelector(".mfp-content .help-offer");
     if (!isOpen) closePopup();
@@ -151,7 +176,10 @@ const showOffer = (negotiation, sender, recipient, terms) => {
     function updateActions() {
         accept.disabled = changed();
         trade.hidden = !changed();
-        trade.disabled = !legalTerms(draft());
+        const valid = legalTerms(draft());
+        trade.disabled = !valid;
+        status.textContent = !valid ? "Choose whole numbers within the available amounts. Offer at least one card."
+            : changed() ? "Trade sends these amounts as a counteroffer." : "";
     }
     updateActions();
     if (!isOpen) openPopup("#dialog-popup", {afterClose: () => win77.resumeBotTurn?.()});
@@ -193,42 +221,56 @@ const finishHelp = () => {
     win77.resumeBotTurn?.();
 };
 
-const requestHelp = () => {
+const canOfferHelp = () => {
+    const {game, router} = win77;
+    const human = win77.findPlayerObj(router.botMatch?.humanId);
+    return Boolean(game.player.bot && canAskHelp(game.player) && eligibleHelper(game.player, human));
+};
+
+const requestHelp = (offering = false) => {
     const captain = win77.game.player;
-    if (!canAskHelp(captain)) return;
+    if (offering ? !canOfferHelp() : !canAskHelp(captain)) return;
+    const human = offering && win77.findPlayerObj(win77.router.botMatch.humanId);
     const form = document.createElement("form");
-    form.className = "mm-dial";
+    form.className = "help-trade-form";
     const heading = document.createElement("p");
-    heading.textContent = "HELP";
+    heading.textContent = offering ? `OFFER HELP · ${captain.id}` : "HELP";
     form.append(heading);
-    const fields = [["Player", "text"], ["Open sound", "number"], ["Closed sound", "number"]].map(([label, type]) => {
-        const input = document.createElement("input");
-        input.type = type;
-        input.placeholder = label;
-        input.setAttribute("aria-label", label);
-        input.required = true;
-        if (type === "number") {
-            input.min = "0";
-            input.value = "0";
-        }
-        form.append(input);
-        return input;
-    });
+    let playerField;
+    if (!offering) {
+        const label = document.createElement("label");
+        label.textContent = "Player";
+        playerField = document.createElement("input");
+        playerField.required = true;
+        label.append(playerField);
+        form.append(label);
+    }
     const status = document.createElement("div");
     status.setAttribute("role", "status");
     const submit = document.createElement("button");
     submit.textContent = "Send";
+    const reward = rewardFields(form, {open: 0, closed: 0}, () => {
+        submit.disabled = !legalTerms(reward.read());
+        status.textContent = "";
+    });
+    submit.disabled = true;
     form.append(submit, status);
     form.addEventListener("submit", event => {
         event.preventDefault();
-        const helper = [...win77.lobby].find(player => player.id.toLowerCase() === fields[0].value.trim().toLowerCase());
-        if (!inviteHelper(captain, helper, fields[1].valueAsNumber, fields[2].valueAsNumber)) {
+        const {open, closed} = reward.read();
+        const {turn, invasion} = win77.game;
+        const accepted = offering
+            ? sendOffer({captain, helper: human, turn, invasion}, human, captain, {open, closed})
+            : inviteHelper(captain, [...win77.lobby].find(player =>
+                player.id.toLowerCase() === playerField.value.trim().toLowerCase()), open, closed);
+        if (!accepted) {
             status.textContent = "Offer declined or unavailable.";
         }
     });
     dialog.init({question: form, answers: []});
-    openPopup("#dialog-popup");
-    fields[0].focus();
+    const release = offering ? holdMatchClock() : undefined;
+    openPopup("#dialog-popup", release ? {afterClose: release} : undefined);
+    (playerField ?? reward.inputs[0]).focus();
 };
 
 const tryBotHelp = captain => {
@@ -243,4 +285,7 @@ const tryBotHelp = captain => {
     return !!offer && inviteHelper(captain, offer.helper, offer.terms.open, offer.terms.closed);
 };
 
-export { helpDeal, helpCaptain, teamScore, canAskHelp, requestHelp, inviteHelper, finishHelp, tryBotHelp };
+const offerHelp = () => requestHelp(true);
+
+export { helpDeal, helpCaptain, helpPartner, teamScore, canAskHelp, requestHelp, inviteHelper, finishHelp, tryBotHelp,
+    canOfferHelp, offerHelp };

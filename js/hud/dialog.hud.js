@@ -1,4 +1,4 @@
-import { tryBotInvasion } from "../router/botMatch.js";
+import { cancelRaveReactions, tryBotInvasion, waitForRaveReactions } from "../router/botMatch.js";
 import { canBuySound, openSoundBuy } from "./soundBuy.hud.js";
 import { win77 } from "../dne-cli.js";
 import { updHand } from "../cards/dom.cards.js";
@@ -14,6 +14,7 @@ import { addOptionalNextBtn, swap } from "../router/addOptionalNextBtn.js";
 import { safeRemove } from "../utils/safeRemove.js";
 
 const abandonLineup = (tied = false) => {
+    cancelRaveReactions();
     clearTable({failed: true, tied});
     initScore();
     updScore();
@@ -24,7 +25,7 @@ const abandonLineup = (tied = false) => {
     return true;
 };
 
-const startRave = () => {
+const startRaveNow = () => {
     if (!canStartRave() || win77.game.player.bot) return false;
     if (tryBotInvasion()) return true;
     const {game, router} = win77;
@@ -43,6 +44,11 @@ const startRave = () => {
     if (router.matchmaking) router.nextStep();
     else if (!game.event.rave.guestPhase) win77.reloadTheday();
     return true;
+};
+
+const startRave = () => {
+    if (!canStartRave() || win77.game.player.bot) return false;
+    return win77.router.botMatch ? waitForRaveReactions(startRaveNow) : startRaveNow();
 };
 
 const DIALOG_ID = {

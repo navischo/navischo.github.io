@@ -1,9 +1,12 @@
 import { djArtPath } from "../cards/djArt.js";
+import { contestSides } from "../router/contest.js";
 import { win77 } from "../dne-cli.js";
 import { getCardElement, getSoundBack } from "../cards/template.cards.js";
 import { calculateLineup, updateGenreHighlights } from "../utils/matchGenreBonus.js";
+import { arrivingTrends, presentMatchDJ, presentMatchTurn, presentPendingDJ, renderMatchExpectation } from "./matchEffects.hud.js";
 import { canPrepare, canVisit, releaseFriend, storeDJSound, summonDJ, summonCost,
-    inviteAcquaintance, exposedDJs, talentActions, wantActions, runTalent, runWant } from "../cards/matchDJs.js";
+    inviteAcquaintance, exposedDJs, talentActions, wantActions, runTalent, runWant, knownDJs,
+    befriendDJ, canBefriendDJ } from "../cards/matchDJs.js";
 
 const el = (tag, text, parent, className) => {
     const node = document.createElement(tag);
@@ -156,7 +159,8 @@ const showArt = (image, card, friend, fallback) => {
     image.src = path;
 };
 
-const openCards = (list, start, kind, human) => {
+const openCards = (list, start, kind, human, onChoose) => {
+    if (!list.length) return;
     const {game} = win77;
     const dialog = modal("dj-browser");
     const swiperNode = el("div", "", dialog, "swiper dj-swiper");
@@ -204,7 +208,7 @@ const openCards = (list, start, kind, human) => {
         drawSide();
     }
     dialog.showModal();
-    const swiper = new Swiper(swiperNode, {effect: "cards", initialSlide: start, grabCursor: true,
+    const swiper = new Swiper(swiperNode, {effect: "cards", rewind: true, initialSlide: start, grabCursor: true,
         preventClicks: true, keyboard: {enabled: true}});
     button("‹", controls, () => swiper.slidePrev());
     button("›", controls, () => swiper.slideNext());
@@ -219,6 +223,19 @@ const openCards = (list, start, kind, human) => {
         const entry = item.entry ?? item;
         const card = entry.card;
         views.forEach((view, index) => { view.tabIndex = index === swiper.activeIndex ? 0 : -1; });
+        if (onChoose) button("Обрати", actions, () => {
+            dialog.close();
+            onChoose(item);
+        });
+        if (kind === "known") {
+            const meet = button("Познакомиться 💎", actions, () => {
+                if (!befriendDJ(human, item)) return;
+                dialog.close();
+                refresh();
+            });
+            meet.setAttribute("aria-label", "Познакомиться за одну душу");
+            meet.disabled = !canBefriendDJ(human, item);
+        }
         if (kind === "crew") {
             const stored = human.soundUnderDJs.get(card);
             if (entry.friend) {
@@ -228,11 +245,29 @@ const openCards = (list, start, kind, human) => {
                     if (card.name === "JIMMY") selectSound(human.hand, human.hand.size, commit, true);
                     else if (card.name === "STONER") selectTarget([game.player, ...win77.lobby]
                         .filter(player => player !== human && !player.finished), commit);
-                    else if (["MOLOTOV", "GROOFY", "BAM"].includes(card.name)) {
-                        const ids = new Set([win77.router.currentPlayerInQueue, game.invasion?.invader]);
+                    else if (card.name === "CICO") {
+                        const ids = new Set([win77.router.currentPlayerInQueue, ...contestSides(game).keys()]);
+                        selectTarget([game.player, ...win77.lobby].filter(player => ids.has(player.id)), commit);
+                    }
+                    else if (card.name === "MELTER") {
+                        openCards([...game.matchDJs.invited], 0, "choose", human, visit =>
+                            openCards(exposedDJs(), 0, "choose", human, choice => commit({visit, choice})));
+                    }
+                    else if (["MOLOTOV", "GROOFY", "BAM", "RODNEY"].includes(card.name)) {
+                        const ids = new Set([win77.router.currentPlayerInQueue, ...contestSides(game).keys()]);
                         const targets = [game.player, ...win77.lobby].filter(player => ids.has(player.id));
                         selectTarget(targets, target => {
+                            if (card.name === "RODNEY") {
+                                openCards(knownDJs(), 0, "choose", human, choice => commit({target, choice}));
+                                return;
+                            }
                             const exposed = exposedDJs();
+                            if (card.name === "MOLOTOV") {
+                                const strongest = Math.max(0, ...game.matchDJs.invited.map(visit => visit.entry.level));
+                                openCards(exposed.filter(({card: guest}) => guest.level === "5d20" || guest.level > strongest),
+                                    0, "choose", human, choice => commit({target, choice}));
+                                return;
+                            }
                             const multiple = card.name === "BAM";
                             const limit = multiple ? Math.min(3, exposed.length) : 1;
                             select("талант", exposed, limit, "DJ", (node, choice) => {
@@ -332,11 +367,22 @@ const renderTrends = () => {
             return slot;
         }));
     }
+    trends.forEach((card, index) => { row.children[index].style.visibility = arrivingTrends.has(card) ? "hidden" : ""; });
     updateGenreHighlights(row, calculateLineup(trends));
 };
 
 let flashingSector;
 let flashTimer;
+Object.assign(win77, {presentMatchTurn, presentMatchDJ, presentPendingDJ, renderMatchExpectation});
+win77.flashMatchDJSector = drawn => {
+    flashingSector = {...drawn, turn: win77.game.turn};
+    clearTimeout(flashTimer);
+    flashTimer = setTimeout(() => {
+        flashingSector = null;
+        renderDJs();
+    }, 700);
+    renderDJs();
+};
 const renderDJs = () => {
     const panel = document.querySelector(".mm-djs");
     const {game, router} = win77;
@@ -351,20 +397,19 @@ const renderDJs = () => {
         button(entry.card.name, crew, () => openCards([...human.djs], index, "crew", human)));
     const summon = el("div", "} else (", panel, "dj-summon");
     const host = win77.findPlayerObj(game.invasion?.host ?? router.currentPlayerInQueue);
-    const target = host ?? human;
-    const cost = summonCost(human, target);
-    const pay = button(`${cost} sound`, summon, () => selectSound(human.hand, cost, payment => {
-        const drawn = summonDJ(human, payment, target);
-        if (!drawn) return;
-        flashingSector = {...drawn, turn: game.turn};
-        clearTimeout(flashTimer);
-        flashTimer = setTimeout(() => {
-            flashingSector = null;
-            renderDJs();
-        }, 700);
-        refresh();
-    }));
-    pay.disabled = cost > 5 || !canVisit(human, target) || human.hand.size < cost ||
+    const reward = win77.rewardDJPayment;
+    const target = reward ? reward.target : host ?? human;
+    const cost = target ? summonCost(human, target) : null;
+    const payLabel = cost === null ? "Invite DJ" : `${reward ? "Invite DJ · " : ""}${cost} sound`;
+    const pay = button(payLabel, summon, () => {
+        if (reward) return reward.start();
+        selectSound(human.hand, cost, payment => {
+            if (summonDJ(human, payment, target)) refresh();
+        });
+    });
+    if (reward) pay.title = target ? `Invite a DJ to ${target.id}'s next rave using reward cards` : "No next player";
+    pay.disabled = reward ? reward.owner !== human || !reward.canStart() :
+        cost > 5 || !canVisit(human, target) || human.hand.size < cost ||
         (human === target && (!canPrepare(human) || game.table.size > 0));
     summon.append(") => {");
     const known = Object.entries({...state.stacks, used: state.used}).flatMap(([sector, cards]) => {
@@ -390,11 +435,13 @@ const drawTableGuests = (parent, player, visits) => {
     const stack = el("div", "", carousel, "table-dj-stack");
     const nav = el("div", "", carousel, "table-dj-nav");
     const human = win77.findPlayerObj(win77.router.botMatch.humanId);
-    let index = Math.min(tableGuestIndex.get(player) ?? 0, visits.length - 1);
-    const faces = visits.map(({entry}, position) => {
+    const arriving = visits.findIndex(visit => visit.presenting);
+    let index = arriving < 0 ? Math.min(tableGuestIndex.get(player) ?? 0, visits.length - 1) : arriving;
+    const faces = visits.map(({entry, presenting}, position) => {
         const face = button("", stack, () => openCards(visits, position, "rave", human));
         face.classList.add("table-dj-face");
         face.setAttribute("aria-label", entry.card.name);
+        if (presenting) face.dataset.arriving = entry.card.name;
         const image = el("img", "", face);
         image.alt = entry.card.name;
         image.hidden = true;

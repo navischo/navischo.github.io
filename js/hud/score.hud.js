@@ -1,6 +1,7 @@
 import { helpCaptain, teamScore } from "../router/helpDeal.js";
 import { updateCounter } from "./counter.hud.js";
 import { expectationFor } from "../cards/matchDJs.js";
+import { contestSides } from "../router/contest.js";
 import { win77 } from "../dne-cli.js";
 import { getRandomInt } from "../utils/getCardById.js";
 import { startRave } from "./dialog.hud.js";
@@ -77,7 +78,8 @@ const applyMatchLineupScore = (table, captain) => {
 const updScore = (bonus = 0, {lineupPlay = false} = {}) => {
     const playerScoreNode = document.querySelector("#player-score");
     const versusScoreNode = document.querySelector("#versus-score");
-    const {table, alliance, invasion, event, player} = win77.game;
+    const {game} = win77;
+    const {table, alliance, invasion, event, player} = game;
     const botMatch = win77.router.botMatch;
     if (botMatch) {
         if (!lineupPlay) player.lineupExtra = Math.max(0, (player.lineupExtra ?? 0) + Number(bonus));
@@ -95,15 +97,24 @@ const updScore = (bonus = 0, {lineupPlay = false} = {}) => {
                 participant.genreBonus = 0;
                 participant.genreBonusObj = {};
             }
-            applyMatchLineupScore(table, hostPlayer);
-            if (invader) applyMatchLineupScore(invasion.table, invader);
+            if (invasion) for (const [id, cards] of contestSides(game)) {
+                applyMatchLineupScore(cards, win77.findPlayerObj(id));
+            }
+            else applyMatchLineupScore(table, hostPlayer);
         } else {
             applyLineupScore(table, hostPlayer);
             if (invader) applyLineupScore(invasion.table, invader);
         }
     }
 
-    if (event.helpDeals?.size) {
+    if (botMatch && invasion?.sides) {
+        const active = win77.findPlayerObj(helpCaptain(player.id)) ?? player;
+        game.totalScore = teamScore(active);
+        updateHost(teamScore(hostPlayer));
+        const rivals = [...invasion.sides.keys()].filter(id => id !== invasion.host).map(id => win77.findPlayerObj(id));
+        const shown = active === hostPlayer ? rivals.sort((a,b) => teamScore(b)-teamScore(a))[0] : active;
+        if (shown) updInvaderScore(teamScore(shown), shown.id, lineupPlay);
+    } else if (event.helpDeals?.size || botMatch && invasion) {
         const hostScore = teamScore(hostPlayer);
         const invader = invasion && win77.findPlayerObj(invasion.invader);
         win77.game.totalScore = invader && (player === invader || helpCaptain(player.id) === invader.id)
@@ -141,8 +152,12 @@ const updScore = (bonus = 0, {lineupPlay = false} = {}) => {
 
 
 
-    if (win77.router.botMatch) win77.game.versusScore = expectationFor(win77.findPlayerObj(helpCaptain(player.id)) ?? player);
-    versusScoreNode.innerHTML = win77.game.versusScore;
+    if (botMatch) {
+        const owner = win77.findPlayerObj(helpCaptain(player.id)) ?? player;
+        game.versusScore = expectationFor(owner);
+        if (win77.renderMatchExpectation) win77.renderMatchExpectation(versusScoreNode, game.versusScore, owner);
+        else versusScoreNode.textContent = game.versusScore;
+    } else versusScoreNode.innerHTML = game.versusScore;
 
     updateStartButton();
 }

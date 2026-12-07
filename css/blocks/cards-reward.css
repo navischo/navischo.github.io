@@ -232,3 +232,22 @@ body:has(#cards-reward) #bottom-hand * { pointer-events: none; }
     padding: .15rem .3rem;
     pointer-events: none;
 }
+.reward-dj-menu {
+    position: absolute;
+    z-index: 5;
+    left: 0;
+    top: 38%;
+    width: min(25vw, 22rem);
+    padding: .5rem;
+    background: #101c20ed;
+    max-height: 45vh;
+    overflow: auto;
+}
+body:has(#cards-reward) .match-die { z-index: 76; }
+.reward-controls.reward-deck-controls { flex-direction: row; flex-wrap: wrap; }
+.reward-deck-controls .menu-action.reward-deck-all { width: 44px; min-width: 44px; padding: 0; }
+.reward-deck-controls > span:empty { display: none; }
+.reward-payment-selected .reward-flip {
+    outline: 3px solid #5ff3d0;
+    outline-offset: -4px;
+}

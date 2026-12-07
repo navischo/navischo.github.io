@@ -61,9 +61,10 @@ const layoutLineup = cards => {
 
 const cardsForPlayer = (table, player, tableOwnerId) =>
     [...table].filter(card => (card.ownerId ?? tableOwnerId) === player.id);
-const stakeDue = (table, player, card, tableOwnerId = player.id) => {
-    const lineup = [...cardsForPlayer(table, player, tableOwnerId), card];
-    return Math.max(0, layoutLineup(lineup).paidSlots - player.stakes.size - soulStakeSlots(player));
+const stakeDue = (table, player, card, tableOwnerId = player.id, partner) => {
+    const lineup = partner ? [...table] : cardsForPlayer(table, player, tableOwnerId);
+    const partnerSlots = partner ? partner.stakes.size + soulStakeSlots(partner) : 0;
+    return Math.max(0, layoutLineup([...lineup, card]).paidSlots - player.stakes.size - soulStakeSlots(player) - partnerSlots);
 };
 
 export { LINEUP_LIMIT, layoutLineup, stakeDue };

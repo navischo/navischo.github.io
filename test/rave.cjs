@@ -132,7 +132,7 @@ async function run() {
         "popup/dom.popup.jquery.js": {openPopup: noop, closePopup: noop},
         "utils/finishRoundForPlayer.js": {finishRoundForPlayer: noop, startPlayerTurn: noop},
         "router/callFriend.js": {callInvader: noop, updNokiaLobby: noop},
-        "router/botMatch.js": {botAction: noop, canHumanInvade: noop, humanInvade: noop, afterMatchReward: noop, tryVoluntaryBotStake: noop},
+        "router/botMatch.js": {botAction: noop, canHumanInvade: noop, humanInvade: noop, afterMatchReward: noop},
         "hud/dialog.hud.js": {abandonLineup: noop, dialog: {}},
         "theday/finishParticipation.js": {finishIfOutOfSound: noop, finishMatchIfReady: noop, finishOnCompulsoryStake: noop},
         "router/addOptionalNextBtn.js": {addOptionalNextBtn: noop},
