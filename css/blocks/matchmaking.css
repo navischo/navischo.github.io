@@ -500,6 +500,10 @@ content: "Start in..";
     cursor: pointer;
 }
 .table-camera-controls button:disabled { opacity: .45; }
+.table-camera-controls button[aria-label="Reaction timer"][aria-pressed="true"] {
+    background: #174a44;
+    border-color: #5ff3d0;
+}
 .match-reaction-progress {
     position: fixed;
     inset: 0 0 auto;

@@ -316,7 +316,7 @@ const refreshBotControls = () => {
         ["invade", !game.over && canHumanInvade(), humanInvade],
         ["stake-rave", !game.over && playerIsBot && !game.invasion && !game.table.size && human && !human.finished &&
             (lineup || router.currentPipe?.stepId === "easy-prepare") &&
-            playersAfterHost()[2] === human &&
+            playersAfterHost().slice(2).includes(human) &&
             !hasStake(human) && (drawableCount(human) > 0 || human.balance.skillPoints > 0) &&
             (!game.event.rave || game.event.rave.status === "complete"), () => {
             if (!win77.postPreRaveStake(human)) return;

@@ -52,7 +52,7 @@ const getSoundCardMarkup = (cardData) => {
     <a class="card__preview" ${cardData.credits ? `href="${cardData.credits}" target="_blank" rel="noopener noreferrer"` : ""}>
         <img class="card__preview-img" ${cardData.img ? `src="${cardData.img}"` : "hidden"} alt="">
     </a>
-    ${getSoundInfo(cardData, duration, genres, title, deck, true)}
+    ${getSoundInfo(cardData, duration, genres, title, cardData.lowerDeck ?? deck, true)}
 </article>`;
 };
 

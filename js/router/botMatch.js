@@ -12,7 +12,7 @@ import { beginInvasion, pass, react } from "./callFriend.js";
 import { finishIfOutOfSound, finishMatchIfReady } from "../theday/finishParticipation.js";
 import { closePopup } from "../popup/dom.popup.jquery.js";
 import { prepareBotDJ, expectationFor, useBotDJTalent } from "../cards/matchDJs.js";
-import { cancelMatchStep, scheduleMatchStep } from "./matchTempo.js";
+import { cancelMatchStep, scheduleMatchStep, scheduleRaveReaction } from "./matchTempo.js";
 import { contestSides } from "./contest.js";
 
 const botDelay = () => 650 + Math.round(((Math.random() + Math.random()) / 2) * 3000);
@@ -123,11 +123,11 @@ const waitForRaveReactions = proceed => {
     const token = {player: game.player, turn: game.turn};
     router.raveCountdown = token;
     router.botAction = null;
-    scheduleMatchStep(() => {
+    scheduleRaveReaction(() => {
         if (router.raveCountdown !== token) return;
         delete router.raveCountdown;
         if (!game.over && game.player === token.player && game.turn === token.turn && !game.invasion) proceed();
-    }, 3000, true);
+    });
     return true;
 };
 

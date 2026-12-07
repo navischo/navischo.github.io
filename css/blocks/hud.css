@@ -10,6 +10,27 @@ body {
     display: flex;
 }
 
+.visually-hidden {
+    visibility: hidden;
+    opacity: 0;
+    position: absolute;
+    clip: rect(0, 0, 0, 0);
+}
+
+.units-deck {
+    position: relative;
+    padding-left: 30px;
+}
+
+.units-deck .j {
+    position: absolute;
+    left: -5px;
+    bottom: 5px;
+    font-style: normal;
+    font-size: 25px;
+    line-height: 10px;
+}
+
 .dialog {
     position: fixed;
     bottom: 90px;
@@ -1080,6 +1101,4 @@ button.next-btn.--visible {
     place-items: center;
 }
 .table-dj-face:enabled:hover { background: transparent; color: inherit; }
-.table-dj-face img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.table-dj-face[hidden], .table-dj-face img[hidden], .table-dj-fallback[hidden], .table-dj-nav[hidden] { display: none; }
-.table-dj-nav { display: flex; justify-content: center; align-items: center; gap: .5em; }
+.table-dj-face img { display: block; width: 100%; height: 100%; object-fit: cont

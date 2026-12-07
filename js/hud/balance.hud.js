@@ -6,7 +6,7 @@ const body = document.querySelector("body");
 const markup = `
 <div class="js-balance">
     <button type="button" class="js-skill-points-balance units-skill" title="Stake one soul for three lineup slots" disabled>3</button>
-    <a class="js-bankroll-balance units-bankroll" data-advice-id="bankroll">12000</a>
+    <a class="js-bankroll-balance units-bankroll visually-hidden" data-advice-id="bankroll">12000</a>
     <span class="units-deck" title="Cards in deck"><i class="j">🃏</i> <span class="js-deck-balance"></span></span>
     <a class="js-energy-balance units-energy fw-d-none" data-advice-id="energy">7</a>
  </div>

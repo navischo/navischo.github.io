@@ -115,7 +115,7 @@ const initGame = () => {
 win77.setGame(initGame());
 
 //=> 2. Игрок выбрал стартовые карты
-const initPlayer = (id = null, assignedDeck = null) => {
+const initPlayer = (id = null, assignedDeck = null, dollarMatch = false) => {
     // console.log(`
     //       _____                    _____                    _____                    _____                            _____                _____                    _____                    _____                _____                    _____
     //      /\\    \\                  /\\    \\                  /\\    \\                  /\\    \\                          /\\    \\              /\\    \\                  /\\    \\                  /\\    \\              /\\    \\                  /\\    \\
@@ -183,7 +183,7 @@ const initPlayer = (id = null, assignedDeck = null) => {
         heat: 0
     };
 
-    initPlayerDeck(player, win77.game.catalog.sound, deckId);
+    initPlayerDeck(player, win77.game.catalog.sound, deckId, dollarMatch || deckId === "$");
     selectFirstSetup(player);
     console.log(`${player.id} join the game`, player);
     return player;

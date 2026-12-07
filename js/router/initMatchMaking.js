@@ -5,7 +5,7 @@ import { win77 } from "../dne-cli.js";
 import { drawCard, updHand } from "../cards/dom.cards.js";
 import { getCardElement } from "../cards/template.cards.js";
 import { getRandomInt } from "../utils/getCardById.js";
-import { DECK_IDS } from "../cards/playerDeck.js";
+import { DECK_IDS, initPlayerDeck } from "../cards/playerDeck.js";
 import { SOUL_LIMIT } from "../cards/soulStakes.js";
 import { initPlayer } from "../cards/structure.cards.js";
 import { updScore } from "../hud/score.hud.js";
@@ -339,7 +339,7 @@ const initMatchMaking = () => {
     openMatchmakingBtn.addEventListener("click", openMatchmakingPage);
 }
 
-const botNames = ["N", "E", "S"];
+const botNames = ["N", "E", "$", "S"];
 const selectedBots = new Set();
 
 const showBotPhone = () => {
@@ -351,7 +351,7 @@ const showBotPhone = () => {
     menu.parentElement.classList.add("mm-dial-phone");
     menu.innerHTML = `
         <form class="mm-dial">
-            <input id="mm-nickname" aria-label="Nickname" placeholder="N / E / S" maxlength="1" autocomplete="off" required>
+            <input id="mm-nickname" aria-label="Nickname" placeholder="N / E / $ / S" maxlength="1" autocomplete="off" required>
             <button type="submit">CALL</button>
         </form>
         <p class="mm-dial-status" aria-live="polite"></p>
@@ -369,7 +369,7 @@ const showBotPhone = () => {
         event.preventDefault();
         const nick = input.value.trim().toUpperCase();
         if (!botNames.includes(nick) || win77.findPlayerObj(nick)) {
-            status.textContent = "Choose N, E or S.";
+            status.textContent = "Choose N, E, $ or S.";
             input.select();
             return;
         }
@@ -389,8 +389,10 @@ const showBotPhone = () => {
         router.botMatch = {humanId: game.player.id};
         game.options.enableGuestPhase = false;
         game.player.balance.skillPoints = 0;
+        const dollarMatch = selectedBots.has("$");
+        if (dollarMatch) initPlayerDeck(game.player, game.catalog.sound, game.player.deckId, true);
         for (const nick of selectedBots) {
-            const player = initPlayer(nick, nick);
+            const player = initPlayer(nick, nick, dollarMatch);
             player.bot = nick;
             player.balance.skillPoints = 0;
             win77.lobby.add(player);

@@ -1,5 +1,7 @@
 ﻿import { SOUND_DECKS } from "./dataSound.cards.js";
 
+import { DOLLAR_MATCH_DECKS } from "./dollarDecks.js";
+
 const HAND_LIMIT = 5;
 const DECK_IDS = Object.keys(SOUND_DECKS);
 
@@ -18,20 +20,32 @@ const createSoundInstance = (template, ownerId, id = template.id) => ({
     ownerId
 });
 
-const initPlayerDeck = (player, catalog, deckId) => {
-    if (player.deckId) return;
-    if (deckId !== "S" && !DECK_IDS.includes(deckId)) throw new RangeError("Unknown sound deck: " + deckId);
+const initPlayerDeck = (player, catalog, deckId, dollarMatch = deckId === "$") => {
+    if (player.deckId && (!dollarMatch || player.dollarMatchDeck)) return;
+    if (deckId !== "S" && deckId !== "$" && !DECK_IDS.includes(deckId)) throw new RangeError("Unknown sound deck: " + deckId);
     const templates = [...catalog];
     const zero = templates.find(card => card.id === "demo-dimensional");
     if (!zero) throw new Error("Missing DIMENSIONAL sound template");
-    const selected = deckId === "S"
-        ? shuffle(templates.filter(card => card !== zero && Number(card.bonus) >= 2 && Number(card.bonus) <= 9))
-            .slice(0, templates.filter(card => card.deck === "D").length)
-        : templates.filter(card => card.deck === deckId);
+    let selected;
+    if (deckId === "S") {
+        const assigned = new Set(dollarMatch ? Object.values(DOLLAR_MATCH_DECKS).flat().map(([id]) => id) : []);
+        selected = shuffle(templates.filter(card => card !== zero && !card.deck && !assigned.has(card.id) &&
+            Number(card.bonus) >= 2 && Number(card.bonus) <= 9)).slice(0, 24);
+    } else if (dollarMatch) {
+        const byId = new Map(templates.map(card => [card.id, card]));
+        selected = DOLLAR_MATCH_DECKS[deckId].map(([id, bonus, printedDeck]) => {
+            const card = byId.get(id);
+            if (!card) throw new Error("Missing printed sound card: " + id);
+            return {...card, bonus, deck: printedDeck ?? deckId, lowerDeck: deckId};
+        });
+    } else {
+        selected = templates.filter(card => card.deck === deckId);
+    }
     const cards = selected.map(card => createSoundInstance(card, player.id,
         deckId === "S" ? `${card.id}-S` : card.id));
     shuffle(cards);
     player.deckId = deckId;
+    player.dollarMatchDeck = dollarMatch && deckId !== "S";
     player.deck = cards; // Top at index 0, bottom at the end.
     player.discard = new Set();
     player.stakes = new Set();
