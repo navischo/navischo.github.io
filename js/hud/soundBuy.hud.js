@@ -1,7 +1,7 @@
-﻿import { win77 } from "../dne-cli.js";
-import { HAND_LIMIT, takeTop } from "../cards/playerDeck.js";
+import { win77 } from "../dne-cli.js";
+import { HAND_LIMIT, drawableCount, moveSound, takeTop } from "../cards/playerDeck.js";
 import { updHand } from "../cards/dom.cards.js";
-import { closePopup, openPopup } from "../popup/dom.popup.jquery.js";
+import { createRewardStack } from "../utils/giveCardsReward.js";
 
 const canBuySound = () => {
     const { player, table, event, invasion } = win77.game;
@@ -11,7 +11,7 @@ const canBuySound = () => {
         (!event.rave || event.rave.status === "complete") &&
         (!step || step === "easy-prepare" || step === "easy-lineup") &&
         player.soundBuyTurn !== win77.game.turn && player.balance.skillPoints >= 1 &&
-        (player.deck.length > 0 || (player.deckPhase === "first" && player.discard.size > 0));
+        drawableCount(player) >= 3;
 };
 
 const openSoundBuy = () => {
@@ -23,60 +23,65 @@ const openSoundBuy = () => {
     win77.getSkillPointsFromPlayer(1);
     win77.updBalanceHUD();
 
-    const parent = document.querySelector("#dialog-popup");
-    const form = document.createElement("form");
-    form.className = "win77-dialog";
-    const addChoices = (heading, cards) => {
-        const group = document.createElement("fieldset");
-        const legend = document.createElement("legend");
-        legend.textContent = heading;
-        group.append(legend);
-        form.append(group);
-        return [...cards].map(card => {
-            const label = document.createElement("label");
-            const checkbox = document.createElement("input");
-            checkbox.type = "checkbox";
-            label.append(checkbox, document.createTextNode(" " + card.name.replace(/<[^>]*>/g, "")));
-            group.append(label, document.createElement("br"));
-            return { card, checkbox };
-        });
-    };
-    const kept = addChoices("Keep from the deck", offer);
-    const discarded = addChoices("Discard from your hand", player.hand);
-    const status = document.createElement("p");
-    status.setAttribute("role", "status");
-    const submit = document.createElement("button");
-    submit.textContent = "Confirm";
-    form.append(status, submit);
-    parent.replaceChildren(form);
+    const screen = document.createElement("dialog");
+    screen.className = "dj-modal sound-buy-screen";
+    screen.setAttribute("aria-label", "Buy sound");
+    document.body.append(screen);
+    let stack;
+    let showHand = false;
 
     const finish = () => {
-        if (!player.buyOffer) return;
-        offer.forEach(card => win77.moveSoundToPlayer(card.id, offer, player, "discard"));
+        if (player.buyOffer !== offer) return;
+        stack?.destroy();
+        for (const card of offer) moveSound(card, offer, player, "discard");
         delete player.buyOffer;
+        screen.remove();
         win77.checkDeckAfterAction(player);
-        if (win77.game.player === player) {
-            win77.updSoulStakeHUD();
-            updHand();
-        }
+        win77.updBalanceHUD();
+        updHand();
     };
+    screen.addEventListener("close", finish, {once: true});
 
-    form.addEventListener("submit", event => {
-        event.preventDefault();
-        if (!player.buyOffer || player !== win77.game.player) return;
-        const toDiscard = discarded.filter(({card, checkbox}) => checkbox.checked && player.hand.has(card));
-        const toKeep = kept.filter(({checkbox}) => checkbox.checked);
-        if (player.hand.size - toDiscard.length + toKeep.length > HAND_LIMIT) {
-            status.textContent = "You can keep up to five cards in your hand.";
-            return;
-        }
-        toDiscard.forEach(({card}) => win77.moveSoundToPlayer(card.id, player.hand, player, "discard"));
-        toKeep.forEach(({card}) => win77.moveSoundToPlayer(card.id, offer, player, "hand"));
-        finish();
-        closePopup();
-    });
-
-    openPopup("#dialog-popup", {close: finish});
+    const render = () => {
+        stack?.destroy();
+        screen.replaceChildren();
+        const title = document.createElement("h2");
+        title.textContent = showHand ? "Make room in hand" : "Buy sound";
+        screen.append(title);
+        const cards = showHand ? player.hand : offer;
+        const controls = document.createElement("div");
+        controls.className = "reward-controls reward-actions";
+        const button = (label, action) => {
+            const node = document.createElement("button");
+            node.type = "button";
+            node.className = "menu-action";
+            node.textContent = label;
+            node.addEventListener("click", action);
+            controls.append(node);
+            return node;
+        };
+        const distribute = (card, destination) => {
+            if (!card || !moveSound(card, cards, player, destination)) return;
+            win77.updDeckHUD();
+            updHand();
+            if (!offer.size) finish();
+            else render();
+        };
+        stack = createRewardStack(screen, title.textContent, cards, face => {
+            face.classList.add("reward-banger-face");
+            return face;
+        }, card => distribute(card, showHand ? "discard" : "hand"));
+        const activeCard = () => stack.entries.get(stack.activeSlide());
+        if (!showHand) button("Take", () => distribute(activeCard(), "hand")).disabled = player.hand.size >= HAND_LIMIT;
+        button("Drop", () => distribute(activeCard(), "discard"));
+        button("‹", () => stack.swiper.slidePrev());
+        button("›", () => stack.swiper.slideNext());
+        if (showHand || player.hand.size) button(showHand ? "Offer" : "Hand", () => { showHand = !showHand; render(); });
+        button("Done", finish);
+        screen.append(controls);
+    };
+    screen.showModal();
+    render();
 };
 
 export { canBuySound, openSoundBuy };

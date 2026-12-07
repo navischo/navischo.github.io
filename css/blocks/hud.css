@@ -1013,7 +1013,7 @@ button.next-btn.--visible {
     18%, 56%, 100% { opacity: 0; }
 }
 
-.table-lineup-with-djs { --table-dj-width: 180px; }
+.table-lineup-with-djs { --table-dj-width: 300px; }
 .table-lineup-with-djs .table-stakes:not(:empty) { padding-inline-start: var(--table-dj-width); }
 .table-dj-carousel {
     width: var(--table-dj-width);

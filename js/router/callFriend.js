@@ -1,3 +1,4 @@
+import { helpCaptain, teamScore, requestHelp } from "./helpDeal.js";
 import { expectationFor } from "../cards/matchDJs.js";
 import { afterInvasion, botAction } from "./botMatch.js";
 import { finishIfOutOfSound } from "../theday/finishParticipation.js";
@@ -28,6 +29,11 @@ const getFriendItem = (name) => {
                 text: name,
                 callback: (e) => {
                     e.preventDefault();
+                    if (win77.router.botMatch) {
+                        closePopup();
+                        requestHelp();
+                        return;
+                    }
                     if (win77.router.currentPipe.stepId !== "easy-lineup") {
                         return;
                     }
@@ -92,6 +98,7 @@ const toggleNokiaBtn = () => {
 }
 
 const callFriend = () => {
+    if (win77.router.botMatch) return requestHelp();
     console.log("Lets try to draw a friend phone");
     updNokiaLobby();
     closePopup();
@@ -101,7 +108,7 @@ const callFriend = () => {
 }
 
 const react = () => {
-    if (!win77.game.invasion) return;
+    if (!win77.game.invasion || helpCaptain(win77.game.player.id)) return;
     if (win77.game.player.id === win77.game.invasion.invader) {
         win77.switchPlayer(win77.game.invasion.host);
         toggleNokiaBtn();
@@ -115,10 +122,10 @@ const react = () => {
 const pass = () => {
     const {game} = win77;
     const {invasion, alliance, event} = game;
-    if (!invasion) return;
-    const hostScore = win77.findPlayerObj(invasion.host).score +
+    if (!invasion || helpCaptain(game.player.id)) return;
+    const hostScore = teamScore(win77.findPlayerObj(invasion.host)) +
         (alliance ? win77.findPlayerObj(alliance.savior).score : 0);
-    const invaderScore = win77.findPlayerObj(invasion.invader).score;
+    const invaderScore = teamScore(win77.findPlayerObj(invasion.invader));
     const duration = cards => [...cards].reduce((sum, card) =>
         sum + (event.defeatedLineup?.has(card) ? 0 : getSoundDuration(card)), 0);
     const hostFloor = expectationFor(win77.findPlayerObj(invasion.host));
@@ -161,7 +168,6 @@ const pass = () => {
     document.querySelector("#pass").remove();
     document.querySelector("#next-btn").classList.remove("--disabled");
     document.querySelector("#rts-btn").classList.remove("fw-d-none-i");
-    document.querySelector("#one-more").classList.remove("fw-d-none-i");
     document.querySelector(".js-phone").classList.remove("fw-d-none-i");
 
     win77.game.invasion.table.forEach((card) => {

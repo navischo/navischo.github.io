@@ -4,14 +4,22 @@ import { normalizeGenre, parseSoundLabels } from "./setSoundStat.js";
 const rolledSoundBonuses = new WeakMap();
 const recordSoundRoll = (card, bonus) => rolledSoundBonuses.set(card, bonus);
 
+const zeroEffect = card => win77.game?.event?.zeroEffects?.get(card);
+const soundPoints = card => {
+    const effect = zeroEffect(card);
+    if (effect) return effect.boost ? 20 : 0;
+    const bonus = card.bonus === "d6" ? rolledSoundBonuses.get(card) : Number(card.bonus);
+    return Number.isFinite(bonus) ? bonus : 0;
+};
+
 const calculateLineup = (lineup, trends = [], genresEnabled = true) => {
     const cards = new Map();
     const cardsByGenre = new Map();
 
     const played = new Set(lineup);
     for (const card of new Set([...played, ...trends])) {
-        const bonus = card.bonus === "d6" ? rolledSoundBonuses.get(card) : Number(card.bonus);
-        const baseBonus = Number.isFinite(bonus) ? bonus : 0;
+        const effect = zeroEffect(card);
+        const baseBonus = soundPoints(card);
         const result = {
             cardId: card.id,
             baseBonus,
@@ -20,7 +28,8 @@ const calculateLineup = (lineup, trends = [], genresEnabled = true) => {
             matchedGenres: new Set()
         };
         if (played.has(card)) cards.set(card.id, result);
-        const tags = card.soundStat?.tags ?? parseSoundLabels(card.limits).genres;
+        const genreCard = effect?.boost ? effect.sound : card;
+        const tags = effect && !effect.boost ? [] : genreCard.soundStat?.tags ?? parseSoundLabels(genreCard.limits).genres;
         for (const genre of new Set(genresEnabled ? tags.map(normalizeGenre) : [])) {
             if (!genre) continue;
             if (!cardsByGenre.has(genre)) cardsByGenre.set(genre, []);
@@ -40,12 +49,13 @@ const calculateLineup = (lineup, trends = [], genresEnabled = true) => {
             if (!played.has(card)) continue;
             // The live score rounds each genre contribution separately.
             const bonus = Math.round(result.baseBonus / 2 * increment);
-            result.effectiveBonus += bonus;
+            const applied = zeroEffect(card)?.boost ? Math.min(bonus, 40 - result.effectiveBonus) : bonus;
+            result.effectiveBonus += applied;
             // The card has two visual tiers. Effective strength can exceed the printed x2 value.
             result.multiplier = Math.min(2, result.multiplier + increment / 2);
             result.matchedGenres.add(genre);
             match.cards.push(card);
-            match.sum += bonus;
+            match.sum += applied;
             // The existing payout uses the global repeat count and rounds only the total.
             incomeBonus += result.baseBonus / 2 * Math.min(repeatedTags, 2);
         }
@@ -112,4 +122,4 @@ win77.resetGenreBonus = () => {
     win77.game.player.genreBonusObj = {};
 };
 
-export { calculateLineup, matchPlayerLineup, getGenreBonus, matchGenreBonus, recordSoundRoll, updateGenreHighlights };
+export { soundPoints, zeroEffect, calculateLineup, matchPlayerLineup, getGenreBonus, matchGenreBonus, recordSoundRoll, updateGenreHighlights };

@@ -1,3 +1,5 @@
+import { helpCaptain, helpDeal } from "../router/helpDeal.js";
+import { chooseLineupTarget } from "../hud/lineupTargets.hud.js";
 import { drawTableGuests } from "../hud/matchDJs.hud.js";
 import { win77 } from "../dne-cli.js";
 import { getCardElement, getSoundBack } from "./template.cards.js";
@@ -19,12 +21,12 @@ import { initOneMoreBtn } from "../utils/initOneMoreBtn.js";
 import { logIncome } from "../utils/logIncome.js";
 import { sendInvite } from "../utils/sendInvite.js";
 import { makeWallSprayable } from "../utils/makeWallSprayable.js";
-import { drawableCount } from "./playerDeck.js";
+import { drawableCount, moveSound } from "./playerDeck.js";
 import { LINEUP_LIMIT, layoutLineup, stakeDue } from "./lineupSlots.js";
 import { canStakeSoul, soulStakeSlots, SOUL_SLOT_COUNT } from "./soulStakes.js";
 import { rentCard } from "../utils/rentCard.js";
 import { PLATFORMS } from "../router/const.router.js";
-import { calculateLineup, matchPlayerLineup, recordSoundRoll, updateGenreHighlights } from "../utils/matchGenreBonus.js";
+import { calculateLineup, soundPoints, zeroEffect, matchPlayerLineup, recordSoundRoll, updateGenreHighlights } from "../utils/matchGenreBonus.js";
 
 
 const canPlaySound = () => {
@@ -38,9 +40,45 @@ const writePlayNotice = (message = "") => {
     if (notice) notice.textContent = message;
 };
 
-const tableOwnerId = game => game.alliance?.host ?? game.invasion?.host ?? game.player.id;
+const tableOwnerId = game => game.alliance?.host ?? game.invasion?.host ?? helpCaptain(game.player.id) ?? game.player.id;
 
-const playSound = (sound, source, event) => {
+const isZeroSound = card => (card.templateId ?? card.id) === "demo-dimensional";
+
+const playZero = (player, sound, source) => {
+    const {game} = win77;
+    const {event, invasion} = game;
+    const played = [...game.table, ...(invasion?.table ?? [])];
+    const visits = game.matchDJs?.invited ?? [];
+    const leader = helpCaptain(player.id) ?? player.id;
+    const targets = played.filter(card => !zeroEffect(card) && !event.defeatedLineup?.has(card) &&
+        (card.ownerId === player.id ? Number(card.bonus) === 2 :
+            (helpCaptain(card.ownerId) ?? card.ownerId) !== leader));
+    if (!chooseLineupTarget("DIMENSIONAL", [...targets, ...visits], target => {
+        if (!canPlaySound() || game.player !== player || !source.delete(sound)) return;
+        (event.playedZeros ??= new Set()).add(sound);
+        sound.ownerId = player.id;
+        if (target.entry) {
+            game.matchDJs.invited = visits.filter(visit => visit !== target);
+            for (const holder of [game.player, ...win77.lobby]) {
+                const stored = holder.soundUnderDJs?.get(target.entry.card);
+                for (const card of stored ?? []) moveSound(card, stored, holder, "discard");
+                holder.soundUnderDJs?.delete(target.entry.card);
+            }
+        } else {
+            const owner = win77.findPlayerObj(target.ownerId);
+            const before = soundPoints(target);
+            const boost = target.ownerId === player.id;
+            (event.zeroEffects ??= new Map()).set(target, {boost, sound});
+            if (owner) owner.score += soundPoints(target) - before;
+        }
+        updTable();
+        updHand();
+        win77.pokeButton.dia.updScore(0, {lineupPlay: true});
+        win77.refreshBotControls?.();
+    })) writePlayNotice("No target for DIMENSIONAL.");
+};
+
+const playSound = (sound, source, event, replaced) => {
     const {game, router} = win77;
     const {player, invasion} = game;
     const step = router.currentPipe?.stepId;
@@ -49,14 +87,24 @@ const playSound = (sound, source, event) => {
         !source.has(sound) || (source !== player.hand && source !== player.sound && !storedSound) ||
         (router.matchmaking && !["easy-prepare", "easy-lineup"].includes(step))) return;
 
-    const isInvader = invasion?.invader === player.id;
+    const leader = helpCaptain(player.id) ?? player.id;
+    const isInvader = invasion?.invader === leader;
     const table = isInvader ? invasion.table : game.table;
     const ownerId = isInvader ? invasion.invader : tableOwnerId(game);
-    if (table.size >= LINEUP_LIMIT) {
-        writePlayNotice("Lineup limit: 5 cards.");
+    if (isZeroSound(sound)) {
+        if (!player.bot) playZero(player, sound, source);
         return;
     }
-    const due = stakeDue(table, player, sound, ownerId);
+    const activeCards = [...table].filter(card => !game.event.defeatedLineup?.has(card) &&
+        (!zeroEffect(card) || zeroEffect(card).boost));
+    if (activeCards.length >= LINEUP_LIMIT && !replaced) {
+        if (!player.bot) chooseLineupTarget("Replace sound", activeCards, card =>
+            playSound(sound, source, undefined, card));
+        return;
+    }
+    if (replaced && !activeCards.includes(replaced)) return;
+    const lineup = new Set(activeCards.filter(card => card !== replaced));
+    const due = stakeDue(lineup, player, sound, ownerId);
     if (!win77.stakeSound(due, player)) {
         const remaining = drawableCount(player);
         const extraSlots = canStakeSoul(game, router) ? SOUL_SLOT_COUNT * player.balance.skillPoints : 0;
@@ -71,6 +119,13 @@ const playSound = (sound, source, event) => {
 
     writePlayNotice();
     if (router.matchmaking && step === "easy-prepare") router.nextStep();
+    if (replaced) {
+        const owner = win77.findPlayerObj(replaced.ownerId) ?? player;
+        const removed = soundPoints(replaced);
+        moveSound(replaced, table, owner, "discard");
+        game.event.zeroEffects?.delete(replaced);
+        owner.score -= removed;
+    }
     source.delete(sound);
     sound.ownerId = player.id;
     table.add(sound);
@@ -293,6 +348,7 @@ const drawLootCards = (cardData, parentSelector = "#dne-page") => {
 
 const updHand = () => {
     win77.updateMatchRoster?.();
+    initOneMoreBtn();
     const hand = document.querySelector("#bottom-hand");
     hand.innerHTML = ``;
 
@@ -310,7 +366,6 @@ const updHand = () => {
     hand.removeAttribute("aria-label");
     drawLootCards(win77.game.player.hand, "#bottom-hand");
 
-    initOneMoreBtn();
     const source = win77.game.player.hand;
     for (const [index, sound] of [...source].entries()) {
         const face = hand.children[index];
@@ -373,6 +428,14 @@ const drawLineupCombination = (parent, {type, cards, halfSlots}) => {
         drawCard(combination, getCardElement, card);
         const face = combination.lastElementChild;
         face.querySelector(".js-card-controls")?.remove();
+        const effect = zeroEffect(card);
+        if (effect) {
+            const cover = document.createElement("span");
+            cover.className = effect.boost ? "zero-cover zero-cover--boost" : "zero-cover";
+            cover.setAttribute("aria-label", "DIMENSIONAL");
+            face.classList.add("zero-covered");
+            face.append(cover);
+        }
         const column = type === "bridge" ? [2, 1, 3][index] : type === "pair" ? index + 1 : 1;
         face.style.gridColumnStart = column;
         if (type !== "single") {
@@ -440,10 +503,10 @@ const drawStakedLineup = (node, table, ownerId, partnerId) => {
 
 const updTable = () => {
     const {game} = win77;
-    drawStakedLineup(document.querySelector("#table"), game.table, tableOwnerId(game), game.alliance?.savior);
+    drawStakedLineup(document.querySelector("#table"), game.table, tableOwnerId(game), game.alliance?.savior ?? helpDeal(tableOwnerId(game))?.helper);
     const invaderTable = document.querySelector("#table-invader");
     if (game.invasion && invaderTable) {
-        drawStakedLineup(invaderTable, game.invasion.table, game.invasion.invader);
+        drawStakedLineup(invaderTable, game.invasion.table, game.invasion.invader, helpDeal(game.invasion.invader)?.helper);
     }
 }
 win77.renderMatchTable = updTable;

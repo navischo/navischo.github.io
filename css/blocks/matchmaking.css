@@ -586,3 +586,31 @@ dialog.dj-hand-select {
 .mm-rave { padding-inline-start: 2ch; }
 .mm-rave .dj-menu-items { padding-inline-start: 2ch; }
 .mm-rave .dj-action { display: block; padding: 0; border: 0; text-align: left; }
+
+.sound-buy-screen { text-align: center; padding: .8rem; }
+.sound-buy-screen .reward-actions { flex-flow: row wrap; }
+.table-dj-carousel .table-dj-face:enabled:is(:hover, :focus-visible) {
+    background: transparent;
+    color: inherit;
+}
+
+.lineup-target-dialog { max-height: 95vh; overflow: auto; text-align: center; }
+.lineup-targets { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.lineup-targets > button {
+    width: min(220px, 38vw);
+    aspect-ratio: 56 / 86;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    overflow: hidden;
+    cursor: pointer;
+}
+.lineup-targets > button img { width: 100%; height: 100%; object-fit: contain; }
+.lineup-targets > button .card { width: 100%; height: 100%; }
+.zero-covered { position: relative; }
+.zero-cover { position: absolute; inset: 0; z-index: 4; background: #000; pointer-events: none; }
+.zero-cover--boost { inset-block: 24%; }
+
+#nokia.help-phone .menu { max-height: 90px; overflow: auto; }
+#nokia.help-phone .mm-dial { display: grid; grid-template-columns: 1fr; gap: 3px; }
+#nokia.help-phone input { padding: 1px 3px; }

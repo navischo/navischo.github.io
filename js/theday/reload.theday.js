@@ -20,7 +20,8 @@ const reloadTheday = (rave = win77.game.event.rave) => {
     }
     rave.status = "settling";
     const {player, table, event} = win77.game;
-    const winningLineupSize = [...table].filter(card => card.type === "sound" && !event.defeatedLineup?.has(card)).length;
+    const winningLineupSize = [...table].filter(card => card.type === "sound" && !event.defeatedLineup?.has(card) &&
+        (!event.zeroEffects?.has(card) || event.zeroEffects.get(card).boost)).length;
     const stakedSouls = returnSoulStakes([player, ...win77.lobby]);
     awardSouls(player, stakedSouls);
     clearInterval(rave.interval);

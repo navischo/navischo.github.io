@@ -1,3 +1,4 @@
+import { canAskHelp, requestHelp, helpCaptain, finishHelp } from "./helpDeal.js";
 import { botAction, canHumanInvade, humanInvade } from "./botMatch.js";
 import { finishIfOutOfSound } from "../theday/finishParticipation.js";
 import { abandonLineup } from "../hud/dialog.hud.js";
@@ -192,7 +193,7 @@ const initNextBtn = () => {
 
     win77.router.matchmaking = true;
     // temporary посмотрим как докупка будет работать в мм
-    // document.querySelector("#one-more").classList.add("fw-d-none-i");
+    // document.querySelector("#one-more")?.classList.add("fw-d-none-i");
     win77.router.nextBtn = document.querySelector("#next-btn");
     win77.router.nextBtn.classList.add("--visible");
     if (win77.router.botMatch) goToPage("play");
@@ -277,17 +278,28 @@ const refreshBotControls = () => {
     const lineup = router.currentPipe?.stepId === "easy-lineup";
     document.body.classList.toggle("mm-bot-turn", playerIsBot);
     document.body.classList.toggle("mm-bot-match", true);
+    const helping = Boolean(helpCaptain(game.player.id));
+    const reactButton = document.getElementById("react");
+    const passButton = document.getElementById("pass");
+    if (reactButton) reactButton.disabled = helping;
+    if (passButton) passButton.disabled = helping;
     const controls = [
+        ["help-rave", !playerIsBot && canAskHelp(game.player), requestHelp],
+        ["help-done", helping && !playerIsBot, finishHelp],
         ["invade", !game.over && canHumanInvade(), humanInvade],
         ["new-match", game.over, () => window.location.reload()],
-        ["skip-turn", !game.over && lineup && !playerIsBot && !game.invasion &&
+        ["skip-turn", !game.over && lineup && !playerIsBot && !helping && !game.invasion &&
             (!game.event.rave || game.event.rave.status === "complete"), () => {
             if (!finishIfOutOfSound(game.player, true)) abandonLineup();
         }]
     ];
     for (const [id, visible, action] of controls) {
         const button = document.getElementById(id);
-        if (visible && !button) addOptionalNextBtn(id, action);
+        if (visible && !button) {
+            addOptionalNextBtn(id, action);
+            const label = {"skip-turn": "PASS", "help-rave": "HELP", "help-done": "DONE HELPING"}[id];
+            if (label) document.getElementById(id).textContent = label;
+        }
         else if (!visible) button?.remove();
     }
 };

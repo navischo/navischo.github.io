@@ -51,7 +51,7 @@ const inventoryMarkup = `
     <span data-advice-id="inventory">inventory:</span> <br>{<br>
     <span id="inventory-list" class="inventory-items"></span>
     }<br><br>
-    <span id="one-more"><button>+</button></span><span data-advice-id="sound">sound:</span> <br>{<br>
+    <span data-advice-id="sound">sound:</span> <br>{<br>
     <span id="sound-list" class="inventory-items"></span>
     }
 </div>

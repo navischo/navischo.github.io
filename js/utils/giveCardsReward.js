@@ -113,7 +113,7 @@ const createRewardStack = (parent, label, cards, makeFace, onActivate) => {
     };
 };
 
-const drawClosedSound = (screen, reward, finish) => {
+const drawClosedSound = (screen, reward, finish, mainReward = reward) => {
     screen.replaceChildren();
     if (!reward.closedCards.size) {
         finish();
@@ -181,7 +181,7 @@ const drawClosedSound = (screen, reward, finish) => {
     };
 
     const canDistribute = () => !locked && !swiper.animating && screen.isConnected &&
-        win77.game.event.rave?.reward === reward;
+        win77.game.event.rave?.reward === mainReward;
 
     const moveReward = (card, destination) => {
         if (!moveSound(card, reward.closedCards, reward.owner, destination)) return false;
@@ -252,6 +252,65 @@ const drawClosedSound = (screen, reward, finish) => {
     updateControls();
 };
 
+const settleBotClosed = (owner, cards) => {
+    let exchanged = 0;
+    const exchange = Math.min(Math.floor(cards.size / 3), soulRoom(owner)) * 3;
+    for (const card of cards) {
+        const destination = exchanged++ < exchange ? "deck" : "hand";
+        moveSound(card, cards, owner, destination) || moveSound(card, cards, owner, "deck");
+    }
+    awardSouls(owner, exchange / 3);
+};
+
+const draftHelpSound = (screen, reward, helper, done) => {
+    const {owner, openCards} = reward;
+    let helperPicks = Math.min(reward.deal.open, openCards.size);
+    let helperTurn = true;
+
+    const take = (player, card) => {
+        if (!moveSound(card, openCards, player, "hand")) moveSound(card, openCards, player, "discard");
+        if (player === helper) helperPicks--;
+        if (player === win77.game.player) updHand();
+        win77.updDeckHUD();
+        helperTurn = !helperTurn;
+    };
+
+    const next = () => {
+        while (openCards.size) {
+            const player = helperTurn && helperPicks > 0 ? helper : owner;
+            if (player === owner && openCards.size <= helperPicks) {
+                helperTurn = true;
+                continue;
+            }
+            if (player.bot) {
+                const card = [...openCards].sort((a, b) => (Number(b.bonus) || 0) - (Number(a.bonus) || 0))[0];
+                take(player, card);
+                continue;
+            }
+            if (!screen.isConnected) document.body.append(screen);
+            screen.replaceChildren();
+            drawRewardTitle(screen, `${player.id} · Choose open sound`);
+            const stack = createRewardStack(screen, "Open sound", openCards, face => {
+                face.classList.add("reward-banger-face");
+                return face;
+            }, card => {
+                stack.destroy();
+                take(player, card);
+                next();
+            });
+            const nav = document.createElement("div");
+            nav.className = "reward-controls reward-actions";
+            makeButton(nav, "‹", () => stack.swiper.slidePrev());
+            makeButton(nav, "›", () => stack.swiper.slideNext());
+            screen.append(nav);
+            return;
+        }
+        settleOpenSound(reward);
+        done();
+    };
+    next();
+};
+
 const drawCardsReward = rave => {
     const { game } = win77;
     if (game.event.rave !== rave || rave.status !== "reward" || rave.reward.presented) return;
@@ -294,28 +353,43 @@ const drawCardsReward = rave => {
         }
     };
 
+    const helper = reward.deal && win77.findPlayerObj(reward.deal.helper);
+    const finishClosed = () => {
+        const helperShare = new Set();
+        if (helper) {
+            for (const card of [...reward.closedCards].slice(0, reward.deal.closed)) {
+                reward.closedCards.delete(card);
+                card.ownerId = helper.id;
+                helperShare.add(card);
+            }
+        }
+        const distribute = (portion, done) => {
+            if (!portion.closedCards.size) return done();
+            if (portion.owner.bot) {
+                settleBotClosed(portion.owner, portion.closedCards);
+                return done();
+            }
+            if (!screen.isConnected) document.body.append(screen);
+            drawClosedSound(screen, portion, done, reward);
+        };
+        distribute(reward, () => {
+            if (!helperShare.size) finish();
+            else distribute({owner: helper, closedCards: helperShare, exchanged: 0}, finish);
+        });
+    };
     const showClosed = selected => {
         if (reward.openSettled) return;
         reward.openSettled = true;
-        settleOpenSound(reward, selected);
+        settleOpenSound(reward, selected, Boolean(helper));
         if (selected && reward.owner === game.player) updHand();
-        if (reward.closedCards.size && !screen.isConnected) document.body.append(screen);
-        drawClosedSound(screen, reward, finish);
+        if (helper) draftHelpSound(screen, reward, helper, finishClosed);
+        else finishClosed();
     };
 
     const choices = bangerChoices(reward);
     if (win77.router.botMatch && reward.owner.bot) {
         const best = choices.sort((a, b) => (Number(b.bonus) || 0) - (Number(a.bonus) || 0))[0];
-        settleOpenSound(reward, best);
-        const exchange = Math.min(Math.floor(reward.closedCards.size / 3), soulRoom(reward.owner)) * 3;
-        let index = 0;
-        for (const card of reward.closedCards) {
-            const destination = index++ < exchange ? "deck" : "hand";
-            win77.moveSoundToPlayer(card.id, reward.closedCards, reward.owner, destination) ||
-                win77.moveSoundToPlayer(card.id, reward.closedCards, reward.owner, "deck");
-        }
-        awardSouls(reward.owner, exchange / 3);
-        finish();
+        showClosed(best);
         return;
     }
     if (!choices.length) {
@@ -345,4 +419,4 @@ const drawCardsReward = rave => {
     }
 };
 
-export { drawCardsReward };
+export { drawCardsReward, createRewardStack };

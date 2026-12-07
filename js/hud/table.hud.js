@@ -38,15 +38,16 @@ const clearTable = ({failed = false, tied = false} = {}) => {
     table.innerHTML = ``;
     if (failed) {
         const { game } = win77;
-        const sources = [game.table];
+        const sources = [game.table, game.event.playedZeros];
         if (tied) {
             const players = [game.player, ...win77.lobby];
             sources.push(game.event.trends, ...players.map(player => player.stakes));
             returnSoulStakes(players);
         }
         for (const source of sources) {
-            for (const card of source) {
+            for (const card of source ?? []) {
                 source.delete(card);
+                if (game.event.zeroEffects?.has(card) && !game.event.zeroEffects.get(card).boost) continue;
                 card.ownerId = null;
                 game.jackpot.add(card);
             }
@@ -65,6 +66,8 @@ const clearTable = ({failed = false, tied = false} = {}) => {
     }
     win77.game.monsters = [];
     if (failed) {
+        delete win77.game.event.helpDeals;
+        delete win77.game.event.zeroEffects;
         win77.game.alliance = false;
         delete win77.game.event.respawnPlayerId;
         delete win77.game.event.defeatedLineup;

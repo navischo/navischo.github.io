@@ -1,3 +1,4 @@
+import { helpCaptain, teamScore } from "../router/helpDeal.js";
 import { updateCounter } from "./counter.hud.js";
 import { expectationFor } from "../cards/matchDJs.js";
 import { win77 } from "../dne-cli.js";
@@ -75,7 +76,7 @@ const updScore = (bonus = 0, {lineupPlay = false} = {}) => {
     const versusScoreNode = document.querySelector("#versus-score");
     win77.game.player.score = win77.game.player.score + +bonus;
     const {table, alliance, invasion, event, player} = win77.game;
-    const hostId = alliance?.host ?? invasion?.host;
+    const hostId = alliance?.host ?? invasion?.host ?? helpCaptain(player.id);
     const hostPlayer = hostId ? win77.findPlayerObj(hostId) : player;
     const updateHost = score => updateCounter(playerScoreNode, score, hostPlayer, {
         mode: "score", animate: lineupPlay
@@ -90,7 +91,14 @@ const updScore = (bonus = 0, {lineupPlay = false} = {}) => {
         }
     }
 
-    if (!win77.game.alliance && !win77.game.invasion) {
+    if (event.helpDeals?.size) {
+        const hostScore = teamScore(hostPlayer);
+        const invader = invasion && win77.findPlayerObj(invasion.invader);
+        win77.game.totalScore = invader && (player === invader || helpCaptain(player.id) === invader.id)
+            ? teamScore(invader) : hostScore;
+        updateHost(hostScore);
+        if (invader) updInvaderScore(teamScore(invader), invader.id, lineupPlay);
+    } else if (!win77.game.alliance && !win77.game.invasion) {
         win77.game.totalScore = win77.game.player.score;
         updateHost(win77.game.totalScore);
 
@@ -121,7 +129,7 @@ const updScore = (bonus = 0, {lineupPlay = false} = {}) => {
 
 
 
-    if (win77.router.botMatch) win77.game.versusScore = expectationFor(player);
+    if (win77.router.botMatch) win77.game.versusScore = expectationFor(win77.findPlayerObj(helpCaptain(player.id)) ?? player);
     versusScoreNode.innerHTML = win77.game.versusScore;
 
     updateStartButton();
