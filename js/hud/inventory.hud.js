@@ -1,5 +1,5 @@
 import { expectationFor } from "../cards/matchDJs.js";
-import { renderDJs } from "./matchDJs.hud.js";
+import { renderDJs, renderRaveGuests } from "./matchDJs.hud.js";
 import { ownedSouls } from "../cards/soulStakes.js";
 import { CARD_TYPES } from "../cards/const.cards.js";
 import { win77 } from "../dne-cli.js";
@@ -172,6 +172,7 @@ win77.updateMatchRoster = () => {
         row.classList.toggle("mm-empty", !player.deck.length || Boolean(player.finished));
         if (player === win77.game.player) row.setAttribute("aria-current", "true");
         else row.removeAttribute("aria-current");
+        renderRaveGuests(row, win77.game.matchDJs?.invited.filter(visit => visit.player === player) ?? []);
     }
 };
 
