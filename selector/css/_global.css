@@ -1,0 +1,38 @@
+html {
+    scroll-behavior: smooth;
+}
+
+html,
+body {
+    box-sizing: border-box;
+}
+
+*, *::before, *::after {
+    box-sizing: inherit;
+}
+
+body {
+    margin: 0;
+    font-family: "NunitoSans", sans-serif;
+    background: #F1F6E0;
+}
+
+.container {
+    max-width: 1200px;
+    width: 100%;
+    padding-left: 10px;
+    padding-right: 10px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.fw-ttu {
+    text-transform: uppercase;
+}
+
+@media (min-width: 992px) {
+    .container {
+        padding-left: 2px;
+        padding-right: 2px;
+    }
+}

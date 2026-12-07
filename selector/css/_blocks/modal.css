@@ -1,0 +1,61 @@
+.modal {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 5;
+
+    display: none;
+}
+
+.modal.js-open {
+    display: block;
+}
+
+.modal__empty-space {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 4;
+    background: rgba(0, 0, 0, .7);
+}
+
+.modal__window {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 5;
+    transform: translate(-50%, -50%);
+
+    max-width: 380px;
+    width: 100%;
+    max-height: 96vh;
+    border-radius: 30px;
+    background: #CFD5D5;
+    overflow: hidden;
+}
+
+.modal__window-inner {
+    max-height: 96vh;
+    padding: 47px 23px;
+    overflow-y: scroll;
+}
+
+.modal__close {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+
+    display: block;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: none;
+    background-color: transparent;
+    background-image: url("../../img/icon-cross.png");
+    background-repeat: no-repeat;
+    background-position: center;
+}

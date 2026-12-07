@@ -1,0 +1,29 @@
+@font-face {
+    src: url("../fonts/NunitoSans_Regular.woff2") format("woff2");
+    font-family: "NunitoSans";
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    src: url("../fonts/NunitoSans_Bold.woff2") format("woff2");
+    font-family: "NunitoSans";
+    font-weight: 700;
+    font-style: normal;
+}
+
+@font-face {
+    src: url("../fonts/NunitoSans_ExtraBold.woff2") format("woff2");
+    font-family: "NunitoSans";
+    font-weight: 800;
+    font-style: normal;
+}
+
+@font-face {
+    src: url("../fonts/Megazoid.woff2") format("woff2");
+    font-family: "Megazoid";
+    font-weight: 700;
+    font-style: normal;
+}
+
+
