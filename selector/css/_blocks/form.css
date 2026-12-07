@@ -1,0 +1,40 @@
+.form-item + .form-item {
+    margin-top: 32px;
+}
+
+.form-item__label {
+    display: block;
+    margin-bottom: 4px;
+    color: #151515;
+    font-family: "NunitoSans", sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.form-item__input,
+.form-item__textarea {
+    display: block;
+    width: 100%;
+    padding: 20px 24px;
+    border: none;
+    color: #151515;
+    font-size: 18px;
+    line-height: 20px;
+    border-radius: 50px;
+    background: #FFF;
+}
+
+.form-item__textarea {
+    min-height: 190px;
+    border-radius: 20px;
+}
+
+.form-item__disclaimer {
+    display: block;
+    color: #151515;
+    font-family: "Nunito Sans", sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 15px;
+    text-align: center;
+}

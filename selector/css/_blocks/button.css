@@ -1,0 +1,27 @@
+.button {
+    display: block;
+    width: 100%;
+    padding-top: 22px;
+    padding-bottom: 22px;
+    padding-left: 32px;
+    padding-right: 32px;
+
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    line-height: 18px;
+    text-transform: uppercase;
+    text-align: center;
+    white-space: nowrap;
+
+    background: #151515;
+    box-shadow: 0 4px 12px 0 #C5ACB4B2;
+    border-radius: 50px;
+    cursor: pointer;
+
+    transition: .2s ease;
+}
+
+.button:hover {
+    transform: scale(1.05);
+}

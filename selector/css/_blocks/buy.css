@@ -1,0 +1,13 @@
+.buy__title {
+    margin-bottom: 50px;
+}
+
+.buy__order {
+    margin-bottom: 0;
+}
+
+@media (min-width: 994px) {
+    .buy__title {
+        margin-bottom: 60px;
+    }
+}
