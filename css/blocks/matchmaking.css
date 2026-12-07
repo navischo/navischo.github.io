@@ -558,7 +558,7 @@ dialog.dj-hand-select {
     padding: 0;
     text-align: center;
 }
-.dj-hand-status { font: inherit; }
+.dj-hand-status { font-family: "Press Start 2P", sans-serif; font-size: 1em; }
 .dj-hand-select #bottom-hand { inset-inline: 0; }
 .dj-hand-select .dj-sound-choice { cursor: pointer; }
 .dj-hand-select .dj-sound-choice:focus-visible { transform: translateY(-100%); }
