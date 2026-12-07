@@ -21,8 +21,7 @@ const calculateLineup = (lineup, trends = [], genresEnabled = true) => {
         };
         if (played.has(card)) cards.set(card.id, result);
         const tags = card.soundStat?.tags ?? parseSoundLabels(card.limits).genres;
-        for (const tag of genresEnabled ? tags : []) {
-            const genre = normalizeGenre(tag);
+        for (const genre of new Set(genresEnabled ? tags.map(normalizeGenre) : [])) {
             if (!genre) continue;
             if (!cardsByGenre.has(genre)) cardsByGenre.set(genre, []);
             cardsByGenre.get(genre).push({card, result});

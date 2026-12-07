@@ -292,7 +292,7 @@ const drawLootCards = (cardData, parentSelector = "#dne-page") => {
 
 
 const updHand = () => {
-    win77.updHandHUD();
+    win77.updateMatchRoster?.();
     const hand = document.querySelector("#bottom-hand");
     hand.innerHTML = ``;
 

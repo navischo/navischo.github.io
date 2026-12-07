@@ -213,3 +213,22 @@ body:has(#cards-reward) #bottom-hand {
 body:has(#cards-reward) #bottom-hand > div[id*="dne-card"] {
     transform: translateY(-24%);
 }
+
+
+.cards-reward {
+    padding-bottom: clamp(118px, 15vh, 165px);
+}
+.cards-reward .reward-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+body:has(#cards-reward) #bottom-hand * { pointer-events: none; }
+.reward-banger-source {
+    position: absolute;
+    inset-block-start: .3rem;
+    inset-inline-start: .3rem;
+    background: #161616;
+    color: white;
+    padding: .15rem .3rem;
+    pointer-events: none;
+}

@@ -78,18 +78,40 @@ class DNECli {
         this.game.player.balance.bankroll = this.game.player.balance.bankroll - cost;
     }
 
+    matchSnapshot() {
+        const {game, router} = this;
+        const {event} = game;
+        const reward = event.rave?.reward;
+        const cards = collection => [...(collection ?? [])].map(card => ({
+            id: card.id, name: card.name, owner: card.ownerId, bonus: card.bonus,
+            genres: card.soundStat?.tags, banger: Boolean(card.wasBanger)
+        }));
+        return {
+            turn: game.turn, round: game.round, phase: router.currentPipe?.stepId,
+            player: game.player.id, score: game.totalScore, expectation: game.versusScore,
+            lineup: cards(game.table), invaderLineup: cards(game.invasion?.table),
+            trends: cards(event.trends), jackpot: cards(game.jackpot),
+            players: [game.player, ...this.lobby].map(player => ({
+                id: player.id, score: player.score, genreBonus: player.genreBonus,
+                matchedGenres: Object.keys(player.genreBonusObj ?? {}), hand: cards(player.hand),
+                stakes: cards(player.stakes), deckSize: player.deck.length, balance: {...player.balance}
+            })),
+            rave: event.rave?.status,
+            reward: reward && {
+                owner: reward.owner.id,
+                open: cards(reward.openCards), closed: cards(reward.closedCards),
+                revealed: [...document.querySelectorAll("#cards-reward .reward-flip.--revealed [id]")]
+                    .map(node => node.id)
+            }
+        };
+    }
+
     updDeckHUD() {
         this.updateMatchRoster?.();
         const player = this.game.player;
         document.querySelectorAll(".js-deck-balance").forEach(node => {
             updateCounter(node, player.deck.length, player);
         });
-        this.updHandHUD();
-    }
-
-    updHandHUD() {
-        const player = this.game.player;
-        updateCounter(document.querySelector(".js-hand-balance"), player.hand.size, player);
     }
 
     updSoulStakeHUD() {

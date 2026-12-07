@@ -1,3 +1,4 @@
+import { moveSound } from "../cards/playerDeck.js";
 import { afterMatchReward } from "../router/botMatch.js";
 import { win77 } from "../dne-cli.js";
 import { HAND_LIMIT } from "../cards/playerDeck.js";
@@ -67,7 +68,7 @@ const createRewardStack = (parent, label, cards, makeFace, onActivate) => {
         const face = getCardElement(card);
         face.querySelector(".js-card-controls")?.remove();
         for (const link of face.querySelectorAll("a[href]")) link.removeAttribute("href");
-        const presentation = makeFace(face);
+        const presentation = makeFace(face, card);
         slide.append(presentation);
         wrapper.append(slide);
         entries.set(slide, card);
@@ -84,8 +85,7 @@ const createRewardStack = (parent, label, cards, makeFace, onActivate) => {
     const controller = new AbortController();
     const activate = event => {
         const slide = event.target.closest(".swiper-slide");
-        if (slide && slide === activeSlide() && swiper.allowClick && !swiper.animating &&
-            event.detail <= 1) onActivate(entries.get(slide), slide);
+        if (slide && slide === activeSlide() && swiper.allowClick && !swiper.animating) onActivate(entries.get(slide), slide);
     };
     const keydown = event => {
         if (event.key === "ArrowLeft") swiper.slidePrev();
@@ -143,12 +143,16 @@ const drawClosedSound = (screen, reward, finish) => {
         flip.append(back, face);
         return flip;
     }, (card, slide) => {
-        if (!reward.closedCards.has(card) || revealed.has(card)) return;
+        if (!reward.closedCards.has(card)) return;
+        if (revealed.has(card)) {
+            distribute(reward.owner.hand.size < HAND_LIMIT ? "hand" : "discard");
+            return;
+        }
         revealed.add(card);
         const flip = slide.firstElementChild;
         flip.classList.add("--revealed");
-        flip.removeAttribute("aria-label");
-        flip.removeAttribute("role");
+        flip.setAttribute("role", "button");
+        flip.setAttribute("aria-label", "Take or discard card");
         flip.querySelector(".reward-face").setAttribute("aria-hidden", "false");
         updateControls();
         (take.disabled ? drop : take).focus({preventScroll: true});
@@ -157,7 +161,7 @@ const drawClosedSound = (screen, reward, finish) => {
     const {swiper, activeSlide, entries: cards} = stack;
     const controls = document.createElement("div");
     controls.className = "reward-controls reward-actions";
-    screen.append(controls);
+    screen.insertBefore(controls, swiper.el);
     const take = makeButton(controls, "Take", () => distribute("hand"));
     const drop = makeButton(controls, "Drop", () => distribute("discard"));
     let locked = false;
@@ -166,7 +170,7 @@ const drawClosedSound = (screen, reward, finish) => {
         const active = activeSlide();
         const open = revealed.has(cards.get(active));
         for (const slide of swiper.slides) {
-            slide.firstElementChild.tabIndex = slide === active && !revealed.has(cards.get(slide)) ? 0 : -1;
+            slide.firstElementChild.tabIndex = slide === active ? 0 : -1;
         }
         bottom.hidden = open;
         controls.hidden = !open;
@@ -176,19 +180,12 @@ const drawClosedSound = (screen, reward, finish) => {
         bottom.title = soulRoom(reward.owner) ? "" : "Soul limit reached";
     };
 
-    function distribute(destination) {
-        if (locked || swiper.animating || !screen.isConnected || win77.game.event.rave?.reward !== reward) return;
-        const slide = activeSlide();
-        const card = cards.get(slide);
-        const open = revealed.has(card);
-        if (!card || (destination === "deck") === open) return;
-        locked = true;
-        if (!win77.moveSoundToPlayer(card.id, reward.closedCards, reward.owner, destination)) {
-            locked = false;
-            updateControls();
-            return;
-        }
-        if (destination === "hand" && reward.owner === win77.game.player) updHand();
+    const canDistribute = () => !locked && !swiper.animating && screen.isConnected &&
+        win77.game.event.rave?.reward === reward;
+
+    const moveReward = (card, destination) => {
+        if (!moveSound(card, reward.closedCards, reward.owner, destination)) return false;
+        win77.updDeckHUD();
         if (destination === "deck" && soulRoom(reward.owner)) {
             reward.exchanged++;
             if (reward.exchanged === 3) {
@@ -205,10 +202,42 @@ const drawClosedSound = (screen, reward, finish) => {
                 progress.textContent = reward.exchanged + "/3";
             }
         }
+        return true;
+    };
+
+    const onBackdrop = event => {
+        if (event.target !== screen || !canDistribute()) return;
+        locked = true;
+        for (const card of [...reward.closedCards]) {
+            const destination = !revealed.has(card) ? "deck" : reward.owner.hand.size < HAND_LIMIT ? "hand" : "discard";
+            moveReward(card, destination);
+        }
+        complete();
+    };
+    screen.addEventListener("click", onBackdrop);
+
+    const complete = () => {
+        screen.removeEventListener("click", onBackdrop);
+        clearTimeout(clearDiamond);
+        stack.destroy();
+        finish();
+    };
+
+    function distribute(destination) {
+        if (!canDistribute()) return;
+        const slide = activeSlide();
+        const card = cards.get(slide);
+        if (!card || (destination === "deck") === revealed.has(card)) return;
+        locked = true;
+        if (!moveReward(card, destination)) {
+            locked = false;
+            updateControls();
+            return;
+        }
+        if (destination === "hand" && reward.owner === win77.game.player) updHand();
         cards.delete(slide);
         if (!reward.closedCards.size) {
-            stack.destroy();
-            finish();
+            complete();
             return;
         }
         swiper.removeSlide(swiper.activeIndex);
@@ -295,8 +324,12 @@ const drawCardsReward = rave => {
     }
     drawRewardTitle(screen, "Choose a banger");
     document.body.append(screen);
-    const bangers = createRewardStack(screen, "Choose a banger", choices, face => {
+    const bangers = createRewardStack(screen, "Choose a banger", choices, (face, card) => {
         face.classList.add("reward-banger-face");
+        const source = document.createElement("span");
+        source.className = "reward-banger-source";
+        source.textContent = reward.sources?.get(card) ?? "";
+        face.append(source);
         face.setAttribute("role", "button");
         return face;
     }, select);

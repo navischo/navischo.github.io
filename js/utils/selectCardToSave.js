@@ -1,27 +1,29 @@
-import { HAND_LIMIT } from "../cards/playerDeck.js";
+import { HAND_LIMIT, moveSound } from "../cards/playerDeck.js";
 import { win77 } from "../dne-cli.js";
 
 const collectSoundReward = (winningLineupSize = win77.game.table.size) => {
     const { player, table, jackpot, event } = win77.game;
     const openCards = new Set();
     const closedCards = new Set();
-    const collect = (source, destination) => {
+    const sources = new Map();
+    const collect = (source, destination, label) => {
         for (const card of source ?? []) {
+            if (label) sources.set(card, label);
             source.delete(card);
             card.ownerId = player.id;
             destination.add(card);
         }
     };
-    collect(table, openCards);
-    collect(event.trends, openCards);
-    collect(jackpot, openCards);
+    collect(table, openCards, "Lineup");
+    collect(event.trends, openCards, "Trend");
+    collect(jackpot, openCards, "Jackpot");
     for (const participant of [player, ...win77.lobby]) {
         collect(participant.stakes, closedCards);
     }
     const respawnPlayerId = event.respawnPlayerId;
     delete event.respawnPlayerId;
     delete event.defeatedLineup;
-    return { owner: player, winningLineupSize, openCards, closedCards, respawnPlayerId, exchanged: 0 };
+    return { owner: player, winningLineupSize, openCards, closedCards, sources, respawnPlayerId, exchanged: 0 };
 };
 
 const bangerChoices = reward => reward.winningLineupSize !== 1 && reward.owner.hand.size < HAND_LIMIT
@@ -31,11 +33,11 @@ const bangerChoices = reward => reward.winningLineupSize !== 1 && reward.owner.h
 const settleOpenSound = (reward, selected) => {
     const { openCards, owner } = reward;
     if (selected && bangerChoices(reward).includes(selected) &&
-        win77.moveSoundToPlayer(selected.id, openCards, owner, "hand")) {
+        moveSound(selected, openCards, owner, "hand")) {
         selected.wasBanger = true;
     }
     for (const card of openCards) {
-        win77.moveSoundToPlayer(card.id, openCards, owner, "discard");
+        moveSound(card, openCards, owner, "discard");
     }
 };
 

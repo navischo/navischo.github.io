@@ -167,7 +167,7 @@ win77.updateMatchRoster = () => {
     if (!win77.router?.botMatch) return;
     for (const row of document.querySelectorAll("#matchmaking-list [data-player-id]")) {
         const player = win77.findPlayerObj(row.dataset.playerId);
-        row.textContent = `${player.id}  💎 ${ownedSouls(player)}  🃏 ${player.deck.length}  🎯 ${expectationFor(player)}`;
+        row.textContent = `${player.id}  💎 ${ownedSouls(player)}  🃏 ${player.deck.length}  ✋ ${player.hand.size}  🎯 ${expectationFor(player)}`;
         row.classList.toggle("--current", player === win77.game.player);
         row.classList.toggle("mm-empty", !player.deck.length || Boolean(player.finished));
         if (player === win77.game.player) row.setAttribute("aria-current", "true");
