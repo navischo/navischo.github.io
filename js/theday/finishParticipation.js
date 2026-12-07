@@ -85,12 +85,8 @@ const finishIfOutOfSound = (player, afterPlay = false, availableCards) => {
     router.stopTiming?.();
     if (game.over) router.nextBtn?.classList.remove("--visible");
     closePopup();
-    drawCheck({[player.id]: points}, "body", {
-        final: true,
-        onClose: () => {
-            if (!game.over) router.advanceToPreparation();
-        }
-    });
+    if (game.over) drawCheck({[player.id]: points}, "body", {final: true});
+    else router.advanceToPreparation();
     return true;
 };
 

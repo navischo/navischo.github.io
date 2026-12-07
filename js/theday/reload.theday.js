@@ -5,7 +5,6 @@ import { updTable, updHand } from "../cards/dom.cards.js";
 import { moveCardBackAfterRent } from "../utils/getCardById.js";
 import { matchEventIncome, matchLootBonus, matchCrewBonus } from "./const.theday.js";
 import { settleMatchDJs } from "../cards/matchDJs.js";
-import { drawCheck } from "./check.theday.js";
 import { collectSoundReward } from "../utils/selectCardToSave.js";
 import { drawCardsReward } from "../utils/giveCardsReward.js";
 import { isSetHasId } from "../utils/isSetHasId.js";
@@ -145,8 +144,7 @@ const reloadTheday = (rave = win77.game.event.rave) => {
     win77.resetSetting?.();
     win77.getAchievement("fortune");
     rave.status = "reward";
-    if (win77.router.botMatch) drawCardsReward(rave);
-    else drawCheck(result, "body", {onClose: () => drawCardsReward(rave)});
+    drawCardsReward(rave);
     return true;
 }
 

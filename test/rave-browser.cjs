@@ -46,7 +46,6 @@ async function connect(url) {
 async function installScenario() {
     const {setupTheday} = await import("/js/theday/setup.theday.js");
     const {initNextBtn} = await import("/js/router/router.module.js");
-    const {dialog} = await import("/js/hud/dialog.hud.js");
     const {setSoundStat} = await import("/js/utils/setSoundStat.js");
     const {getGenreBonus} = await import("/js/utils/matchGenreBonus.js");
     const cards = new Map([...win77.game.catalog.all].map(card => [card.id, card]));
@@ -56,7 +55,7 @@ async function installScenario() {
     const check = (condition, label) => { if (!condition) throw new Error(label); };
     const get = selector => document.querySelector(selector);
     const pending = () => [...event.rave.pending];
-    const award = () => get(".check-screen");
+    const award = () => get("#cards-reward");
     const original = {setInterval, clearInterval, setTimeout, clearTimeout, random: Math.random};
     const jobs = new Map();
     let now = 0;
@@ -110,16 +109,15 @@ async function installScenario() {
         game.player.balance.bankroll = 100000;
         game.table = new Set(lineup);
         game.totalScore = game.versusScore + 1;
-        dialog.init(dialog.DIALOG_ID.start);
-        get("#event-budget").value = points * 1000;
-        const startButton = get("#dialog-popup .js-answer");
-        startButton.click();
+        check(setupTheDay(points * 1000), "Rave launch");
         const portal = get(".js-rick-portal");
-        check(event.rave?.status === "active", "Rave launch");
-        startButton.click();
-        check(game.player.balance.bankroll === 100000 - points * 1000, "Single budget debit");
+        if (matchmaking) {
+            win77.budgetAccepted = true;
+            router.nextStep();
+        }
+        check(event.rave?.status === "active", "Rave active");
         check(event.settings.socialPoints === points, "Initial social points");
-        check(!setupTheday(points * 1000), "Duplicate setup");
+        check(!setupTheDay(points * 1000), "Duplicate setup");
         win77.pokeButton.dia.useSmithsCards();
         check(realGuestTimer ? event.rave.interval > 0 :
             [...jobs].filter(([, job]) => job.repeats && job.delay >= 3000).length === 1, "One guest interval");
@@ -135,18 +133,17 @@ async function installScenario() {
         const beforeSettlement = player.deck.length;
         const handBeforeSettlement = [...player.hand];
         portal.click();
-        check(event.rave.status === "reward" && award(), "Settlement and receipt");
-        check(player.deck.length === beforeSettlement && player.hand.size === handBeforeSettlement.length &&
-            handBeforeSettlement.every(card => player.hand.has(card)), "Rave settlement does not draft");
-        if (reserve) win77.moveSoundToPlayer(reserve.id, player.sound, player, "hand");
-        const receipt = award();
+        check(event.rave.status === "complete" && !award() && !get(".check-screen"),
+            "Empty reward completes without a receipt");
+        if (matchmaking) {
+            check(player.deck.length === beforeSettlement && player.hand.size === handBeforeSettlement.length &&
+                handBeforeSettlement.every(card => player.hand.has(card)), "Settlement does not draft during matchmaking");
+        }
+        if (reserve && player.hand.size < 5) win77.moveSoundToPlayer(reserve.id, player.sound, player, "hand");
         const balance = {...game.player.balance};
         portal.click();
         win77.reloadTheday();
         check(Object.entries(balance).every(([key, value]) => game.player.balance[key] === value), "No duplicate payout");
-        receipt.click();
-        receipt.click();
-        check(!get("#cards-reward") && event.rave.status === "complete", "Empty reward completed without a stack");
         if (matchmaking) {
             router.nextStep();
             check(router.currentPipe.stepId === "easy-admin", "Router advances after the reward");

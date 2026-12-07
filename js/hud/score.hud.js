@@ -1,9 +1,9 @@
+import { updateCounter } from "./counter.hud.js";
 import { expectationFor } from "../cards/matchDJs.js";
 import { win77 } from "../dne-cli.js";
 import { getRandomInt } from "../utils/getCardById.js";
-import { openPopup } from "../popup/dom.popup.jquery.js";
-import { dialog } from "./dialog.hud.js";
-import { spawnMonster } from "../utils/spawnMonster.js";
+import { startRave } from "./dialog.hud.js";
+import { canStartRave } from "../theday/setup.theday.js";
 import { getGenreBonus } from "../utils/matchGenreBonus.js";
 
 const initScore = () => {
@@ -24,26 +24,14 @@ const initScore = () => {
     // spawnMonster(1);
 }
 
-const readyToStart = () => {
-    const body = document.body;
-    const wasReady = body.classList.contains("ready-to-start");
-    body.classList.add("ready-to-start");
-    const openStart = () => {
-        dialog.init(dialog.DIALOG_ID.start);
-        openPopup("#dialog-popup");
-    };
-    document.querySelector("#rts-btn").onclick = openStart;
-    if (!wasReady && !win77.router.botMatch) openStart();
+const updateStartButton = () => {
+    const ready = !win77.game.player.bot && canStartRave();
+    document.body.classList.toggle("ready-to-start", ready);
+    const button = document.querySelector("#rts-btn");
+    if (button) button.onclick = ready ? startRave : null;
 };
 
-const isItWin = () => {
-    if (win77.game.totalScore > win77.game.versusScore && !win77.game.player.bot && !win77.game.invasion) {
-        console.log("You can become executive of this event. Just accept dialog");
-        readyToStart();
-    }
-}
-
-const updSaviorScore = (bonus = 0) => {
+const updSaviorScore = (bonus, owner, animate) => {
     let saviorScoreNode = document.querySelector("#savior-score");
     if (!saviorScoreNode) {
         const playerScoreNode = document.querySelector("#player-score");
@@ -52,10 +40,10 @@ const updSaviorScore = (bonus = 0) => {
         saviorScoreNode.classList.add("js-score-val");
         playerScoreNode.after(saviorScoreNode);
     }
-    saviorScoreNode.textContent = `+${bonus}`;
+    updateCounter(saviorScoreNode, bonus, owner, {mode: "score", animate, prefix: "+"});
 }
 
-const updInvaderScore = (bonus = 0) => {
+const updInvaderScore = (bonus, owner, animate) => {
     let invaderScoreNode = document.querySelector("#invader-score");
     if (!invaderScoreNode) {
         const playerScoreNode = document.querySelector("#player-score");
@@ -65,7 +53,7 @@ const updInvaderScore = (bonus = 0) => {
         invaderScoreNode.classList.add("js-score-val");
         saviorScoreNode ? saviorScoreNode.after(invaderScoreNode) : playerScoreNode.after(invaderScoreNode);
     }
-    invaderScoreNode.textContent = `/${bonus}`;
+    updateCounter(invaderScoreNode, bonus, owner, {mode: "score", animate, prefix: "/"});
 }
 
 const transferScoreFromTo = (senderId, receiverId) => {
@@ -82,17 +70,21 @@ const applyLineupScore = (table, player) => {
     player.score += result.totalBonus - previous;
 };
 
-const updScore = (bonus = 0) => {
+const updScore = (bonus = 0, {lineupPlay = false} = {}) => {
     const playerScoreNode = document.querySelector("#player-score");
     const versusScoreNode = document.querySelector("#versus-score");
     win77.game.player.score = win77.game.player.score + +bonus;
     const {table, alliance, invasion, event, player} = win77.game;
+    const hostId = alliance?.host ?? invasion?.host;
+    const hostPlayer = hostId ? win77.findPlayerObj(hostId) : player;
+    const updateHost = score => updateCounter(playerScoreNode, score, hostPlayer, {
+        mode: "score", animate: lineupPlay
+    });
     if (event.rave?.status !== "settling") {
-        const host = alliance?.host ?? invasion?.host;
         const countedTable = win77.router.botMatch && event.defeatedLineup
             ? [...table].filter(card => !event.defeatedLineup.has(card))
             : table;
-        applyLineupScore(countedTable, host ? win77.findPlayerObj(host) : player);
+        applyLineupScore(countedTable, hostPlayer);
         if (invasion) {
             applyLineupScore(invasion.table, win77.findPlayerObj(invasion.invader));
         }
@@ -100,21 +92,21 @@ const updScore = (bonus = 0) => {
 
     if (!win77.game.alliance && !win77.game.invasion) {
         win77.game.totalScore = win77.game.player.score;
-        playerScoreNode.innerHTML = win77.game.totalScore;
+        updateHost(win77.game.totalScore);
 
     } else if (win77.game.alliance && !win77.game.invasion) {
         const hostScore = win77.findPlayerObj(win77.game.alliance.host).score;
         const saviorScore = win77.findPlayerObj(win77.game.alliance.savior).score;
         win77.game.totalScore = hostScore + saviorScore;
-        updSaviorScore(saviorScore);
-        playerScoreNode.innerHTML = hostScore;
+        updSaviorScore(saviorScore, alliance.savior, lineupPlay);
+        updateHost(hostScore);
 
     } else if (!win77.game.alliance && win77.game.invasion) {
         if (win77.game.player.id === win77.game.invasion.host) {
             win77.game.totalScore = win77.game.player.score;
-            playerScoreNode.innerHTML = win77.game.totalScore;
+            updateHost(win77.game.totalScore);
         } else {
-            updInvaderScore(win77.game.player.score);
+            updInvaderScore(win77.game.player.score, invasion.invader, lineupPlay);
         }
 
     } else if (win77.game.alliance && win77.game.invasion) {
@@ -122,9 +114,9 @@ const updScore = (bonus = 0) => {
         const saviorScore = win77.findPlayerObj(win77.game.alliance.savior).score;
         const invaderScore = win77.findPlayerObj(win77.game.invasion.invader).score;
         win77.game.totalScore = hostScore + saviorScore;
-        updSaviorScore(saviorScore);
-        updInvaderScore(invaderScore);
-        playerScoreNode.innerHTML = hostScore;
+        updSaviorScore(saviorScore, alliance.savior, lineupPlay);
+        updInvaderScore(invaderScore, invasion.invader, lineupPlay && player.id === invasion.invader);
+        updateHost(hostScore);
     }
 
 
@@ -132,9 +124,7 @@ const updScore = (bonus = 0) => {
     if (win77.router.botMatch) win77.game.versusScore = expectationFor(player);
     versusScoreNode.innerHTML = win77.game.versusScore;
 
-    if (!win77.game.invasion) {
-        isItWin();
-    }
+    updateStartButton();
 }
 
 win77.pokeButton.dia.updScore = updScore;

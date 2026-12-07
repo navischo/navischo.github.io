@@ -1,3 +1,4 @@
+import { updateCounter } from "./hud/counter.hud.js";
 import { HAND_LIMIT, drawableCount, takeTop, drawToHand, moveSound, checkDeckExhaustion } from "./cards/playerDeck.js";
 import { getCardElement } from "./cards/template.cards.js";
 import { getAchievement } from "./utils/initAchievements.js";
@@ -79,16 +80,23 @@ class DNECli {
 
     updDeckHUD() {
         this.updateMatchRoster?.();
+        const player = this.game.player;
         document.querySelectorAll(".js-deck-balance").forEach(node => {
-            node.textContent = this.game.player.deck.length;
+            updateCounter(node, player.deck.length, player);
         });
+        this.updHandHUD();
+    }
+
+    updHandHUD() {
+        const player = this.game.player;
+        updateCounter(document.querySelector(".js-hand-balance"), player.hand.size, player);
     }
 
     updSoulStakeHUD() {
         this.updateMatchRoster?.();
         const souls = document.querySelector(".js-skill-points-balance");
         if (!souls) return;
-        souls.textContent = this.game.player.balance.skillPoints;
+        updateCounter(souls, this.game.player.balance.skillPoints, this.game.player);
         souls.disabled = Boolean(this.game.player.bot) || !canStakeSoul(this.game, this.router);
     }
 
@@ -96,7 +104,7 @@ class DNECli {
         const body = document.querySelector("body");
         this.updSoulStakeHUD();
         body.querySelector(".js-energy-balance").textContent = win77.game.player.balance.energy;
-        body.querySelector(".js-bankroll-balance").textContent = win77.game.player.balance.bankroll;
+        updateCounter(body.querySelector(".js-bankroll-balance"), this.game.player.balance.bankroll, this.game.player);
         this.updDeckHUD();
     }
 

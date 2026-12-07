@@ -1,3 +1,4 @@
+import { drawTableGuests } from "../hud/matchDJs.hud.js";
 import { win77 } from "../dne-cli.js";
 import { getCardElement, getSoundBack } from "./template.cards.js";
 import { COMMANDS } from "./const.cards.js";
@@ -76,7 +77,7 @@ const playSound = (sound, source, event) => {
     const bonus = sound.bonus === "d6" ? getRandomInt(6) : Number(sound.bonus);
     if (sound.bonus === "d6") recordSoundRoll(sound, bonus);
     updTable();
-    win77.pokeButton.dia.updScore(bonus);
+    win77.pokeButton.dia.updScore(bonus, {lineupPlay: true});
     updHand();
     if (source === player.sound) initInventory();
 
@@ -291,6 +292,7 @@ const drawLootCards = (cardData, parentSelector = "#dne-page") => {
 
 
 const updHand = () => {
+    win77.updHandHUD();
     const hand = document.querySelector("#bottom-hand");
     hand.innerHTML = ``;
 
@@ -312,12 +314,17 @@ const updHand = () => {
     const source = win77.game.player.hand;
     for (const [index, sound] of [...source].entries()) {
         const face = hand.children[index];
-        face.querySelector(".js-card-controls button").addEventListener("click", event => {
-            event.stopPropagation();
+        face.querySelector(".js-card-controls")?.remove();
+        face.querySelector(".card__preview")?.removeAttribute("href");
+        face.setAttribute("role", "button");
+        face.tabIndex = 0;
+        const play = event => {
+            event.preventDefault();
             playSound(sound, source, event);
-        });
-        face.addEventListener("click", event => {
-            if (!event.target.closest(".card__preview, .js-card-controls button")) playSound(sound, source, event);
+        };
+        face.addEventListener("click", play);
+        face.addEventListener("keydown", event => {
+            if (!event.repeat && ["Enter", " "].includes(event.key)) play(event);
         });
     }
 }
@@ -365,6 +372,7 @@ const drawLineupCombination = (parent, {type, cards, halfSlots}) => {
     for (const [index, card] of cards.entries()) {
         drawCard(combination, getCardElement, card);
         const face = combination.lastElementChild;
+        face.querySelector(".js-card-controls")?.remove();
         const column = type === "bridge" ? [2, 1, 3][index] : type === "pair" ? index + 1 : 1;
         face.style.gridColumnStart = column;
         if (type !== "single") {
@@ -392,7 +400,8 @@ const drawStakedLineup = (node, table, ownerId, partnerId) => {
         const player = win77.findPlayerObj(id);
         const soundSlots = player?.stakes?.size ?? 0;
         const soulSlots = player ? soulStakeSlots(player) : 0;
-        if (!cards.length && !soundSlots && !soulSlots) continue;
+        const guests = win77.game.matchDJs?.invited.filter(visit => visit.player === player) ?? [];
+        if (!cards.length && !soundSlots && !soulSlots && !guests.length) continue;
         const group = document.createElement("div");
         group.className = "table-staked-lineup";
         group.dataset.owner = id;
@@ -414,6 +423,10 @@ const drawStakedLineup = (node, table, ownerId, partnerId) => {
         }
         const faces = document.createElement("div");
         faces.className = "table-lineup-faces";
+        if (guests.length) {
+            group.classList.add("table-lineup-with-djs");
+            drawTableGuests(faces, player, guests);
+        }
         group.append(backs, faces);
         node.append(group);
         for (const combination of layoutLineup(cards).combinations) {
@@ -433,6 +446,7 @@ const updTable = () => {
         drawStakedLineup(invaderTable, game.invasion.table, game.invasion.invader);
     }
 }
+win77.renderMatchTable = updTable;
 updTable();
 
 export {drawLootCards, drawCard, playSound, updHand, updTable};

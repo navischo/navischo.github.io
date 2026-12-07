@@ -40,6 +40,8 @@ function makeNode() {
     const listeners = new Map();
     return {
         children: [],
+        dataset: {},
+        removeAttribute() {},
         style: {},
         textContent: "",
         classList: {
@@ -90,7 +92,6 @@ async function run() {
     let randomState = 1;
     let forcedType;
     let checks = 0;
-    const receipts = [];
     const noop = () => {};
     const swiper = {slideTo: noop};
     const context = vm.createContext({
@@ -108,6 +109,7 @@ async function run() {
             },
             moveCardById: noop, moveCardBackAfterRent: noop
         },
+        "hud/counter.hud.js": {updateCounter: noop},
         "cards/template.cards.js": {getCardElement: noop, getSoundBack: noop},
         "utils/initAchievements.js": {getAchievement: noop},
         "inInteraction/interface.inInteraction.js": {DUNGE_NAMES: ["test"]},
@@ -118,11 +120,8 @@ async function run() {
             },
             initTheday() { context.window.win77.pokeButton.dia.useSmithsCards(); }
         },
-        "theday/check.theday.js": {
-            drawCheck(result) {
-                checks++;
-                receipts.push({...result});
-            }
+        "utils/giveCardsReward.js": {
+            drawCardsReward() { checks++; }
         },
         "hud/score.hud.js": {initScore: noop, updScore: noop},
         "hud/dom.hud.js": {hudMarkup: noop},
@@ -263,7 +262,6 @@ async function run() {
         }
         if (!matchmaking) stalePortal.click();
         assert.equal(checks, previousChecks + 1);
-        assert.ok(receipts.at(-1).income > 0);
         assert.equal(win77.reloadTheday(), false);
         stalePortal.click();
         assert.equal(checks, previousChecks + 1);
@@ -320,7 +318,6 @@ async function run() {
     win77.router.nextStep();
     assert.equal(win77.router.currentPipe.stepId, "easy-lineup");
     assert.equal(event.rave.status, "reward");
-    assert.equal(receipts.at(-1).income, 0);
     assert.equal(win77.reloadTheday(), false);
     complete(true);
     assert.equal(checks, 123);

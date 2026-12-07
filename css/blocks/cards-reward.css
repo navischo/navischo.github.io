@@ -204,3 +204,12 @@ body:has(#cards-reward) .units {
     }
 }
 
+
+body:has(#cards-reward) #bottom-hand {
+    z-index: 56;
+    pointer-events: none;
+}
+
+body:has(#cards-reward) #bottom-hand > div[id*="dne-card"] {
+    transform: translateY(-24%);
+}

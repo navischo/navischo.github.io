@@ -23,7 +23,7 @@ async function install() {
         card.limits = (card.soundStat.duration ?? 0) + "m of " + tags.join(", ");
     };
     const soulButton = () => $(".js-skill-points-balance");
-    const play = card => $("#bottom-hand #dne-card-" + card.id + " button").click();
+    const play = card => $("#bottom-hand #dne-card-" + card.id + " .card__preview").click();
     const boxCenter = node => {
         const rect = node.getBoundingClientRect();
         return {x: rect.left + rect.width / 2, y: rect.top + rect.height / 2};
@@ -48,18 +48,16 @@ async function install() {
     }
 
     function confirm() {
-        const modal = $("#dialog-popup .js-answer");
-        check(modal?.textContent.includes("Resolve"), "Confirmation without guest budget");
-        modal.click();
-        modal.click();
-        check(game.event.rave.status === "reward" && game.event.rave.interval === null &&
-            !$(".js-rick-portal") && !$(".check-screen--final"), "One no-guest settlement and no early final");
-        const balance = soulButton().textContent;
-        soulButton().click();
-        check(soulButton().disabled && soulButton().textContent === balance, "Soul staking is disabled on the result");
-        const receipt = $(".check-screen");
-        receipt.click();
-        receipt.click();
+        const start = $("#rts-btn");
+        start.click();
+        start.click();
+        check(["reward", "complete"].includes(game.event.rave.status) && game.event.rave.interval === null &&
+            !$(".js-rick-portal") && !$(".check-screen"), "One no-guest settlement and no early final");
+        if (game.event.rave.status === "reward") {
+            const balance = player.balance.skillPoints;
+            soulButton().click();
+            check(soulButton().disabled && player.balance.skillPoints === balance, "Soul staking is disabled during rewards");
+        }
     }
 
     window.rewardTest = {
@@ -194,7 +192,7 @@ async function install() {
             const firstStake = player.deck[0];
             const size = player.deck.length;
             const [first, second] = [...player.hand].filter(card => Number(card.bonus) > 0);
-            const click = card => $("#bottom-hand #dne-card-" + card.id + " button").click();
+            const click = card => $("#bottom-hand #dne-card-" + card.id + " .card__preview").click();
             game.versusScore = 1000;
             const firstButton = $("#bottom-hand #dne-card-" + first.id + " button");
             firstButton.click();
@@ -259,7 +257,7 @@ async function install() {
             game.event.trends.add({...cards[0], id: "test-trend"});
             game.versusScore = 99999;
             for (const [index, card] of cards.entries()) {
-                $("#bottom-hand #dne-card-" + card.id + " button").click();
+                $("#bottom-hand #dne-card-" + card.id + " .card__preview").click();
                 check(player.stakes.size === paid[index] && player.deck[0] === deck[paid[index]] &&
                     buttons("#table .table-stake-back").length === paid[index], "Pay only missing whole slots");
                 check(Number($("#player-score").textContent) === calculateLineup(game.table).totalStrength,
@@ -299,7 +297,7 @@ async function install() {
             cards.slice(0, 3).forEach((card, index) => setGenres(card, tags[index]));
             updHand();
             game.versusScore = 99999;
-            for (const card of cards.slice(0, 3)) $("#bottom-hand #dne-card-" + card.id + " button").click();
+            for (const card of cards.slice(0, 3)) $("#bottom-hand #dne-card-" + card.id + " .card__preview").click();
             function checkGeometry(kind, center) {
                 const group = $('#table [data-combination="' + kind + '"]');
                 const faces = [...group.children].map(node => node.querySelector(".card--sound"));
@@ -332,7 +330,7 @@ async function install() {
             checkGeometry("stack");
             for (const card of cards.slice(3)) {
                 setGenres(card, ["techno"]);
-                $("#bottom-hand #dne-card-" + card.id + " button").click();
+                $("#bottom-hand #dne-card-" + card.id + " .card__preview").click();
                 checkGeometry("stack");
             }
             const firstHeader = $('#table [data-combination="stack"] .card__sound-info');
@@ -415,20 +413,14 @@ async function install() {
             check(stack.children.length === 3 && Math.abs(stack.offsetWidth - 300) <= 1, "Overpay does not stretch the stack");
             updHand();
             updHand();
-            const plus = select(fourth, ".js-card-controls button");
-            plus.click();
-            plus.click();
-            check(game.table.size === 4 && player.stakes.size === 2, "Prepaid excess covers the next play and plus runs once");
+            const fourthPreview = select(fourth, ".card__preview");
+            fourthPreview.click();
+            fourthPreview.click();
+            check(game.table.size === 4 && player.stakes.size === 2, "Prepaid excess covers the next play once");
 
             const preview = select(fifth, ".card__preview");
-            check(preview.href && preview.target === "_blank" && preview.relList.contains("noopener") &&
-                preview.relList.contains("noreferrer"), "Album preview keeps a safe new-tab link");
-            const unchanged = [game.table.size, player.stakes.size, player.deck.length, game.totalScore, player.hand.size];
-            preview.href = "game.html?album-preview-test";
             preview.querySelector("img").click();
-            check(JSON.stringify(unchanged) === JSON.stringify([
-                game.table.size, player.stakes.size, player.deck.length, game.totalScore, player.hand.size
-            ]), "Clicking the cover changes no game state");
+            check(game.table.has(fifth) && !player.hand.has(fifth), "Clicking the cover plays the sound");
         },
 
         shortage() {
@@ -436,7 +428,7 @@ async function install() {
             player.balance.skillPoints = 0;
             win77.updBalanceHUD();
             const before = [...player.discard];
-            $("#bottom-hand #dne-card-" + card.id + " button").click();
+            $("#bottom-hand #dne-card-" + card.id + " .card__preview").click();
             check(player.hand.has(card) && !player.stakes.size && !game.table.size &&
                 before.every(item => player.discard.has(item)) && $(".check-screen--final"),
                 "An unaffordable lineup never partly mutates cards and can finish participation");
@@ -446,7 +438,7 @@ async function install() {
             const card = setLastCard({success: true});
             player.deckPhase = "first";
             const discarded = new Set(player.discard);
-            $("#bottom-hand #dne-card-" + card.id + " button").click();
+            $("#bottom-hand #dne-card-" + card.id + " .card__preview").click();
             check(player.deckPhase === "final" && player.stakes.size === 1 &&
                 discarded.has([...player.stakes][0]) && !player.discard.size &&
                 Number($(".js-deck-balance").textContent) === discarded.size - 1,
@@ -465,7 +457,7 @@ async function install() {
             const tops = localStorage.getItem("tops");
             const startingSouls = player.balance.skillPoints;
             const startingBankroll = player.balance.bankroll;
-            $("#bottom-hand .js-card-controls button").click();
+            $("#bottom-hand .card__preview").click();
             check(!$(".check-screen--final"), "Last successful card can resolve");
             confirm();
             check(!$(".reward-banger-face") && $(".reward-back") &&
@@ -506,7 +498,7 @@ async function install() {
             game.versusScore = 9999;
             player.score = 0;
             updHand();
-            $("#bottom-hand .js-card-controls button").click();
+            $("#bottom-hand .card__preview").click();
             game.versusScore = 0;
             $("#bottom-hand #dne-card-" + second.id + " button").click();
             confirm();
@@ -571,7 +563,7 @@ async function install() {
             const stake = player.deck[0];
             win77.stakeSound(1);
             setLastCard({success: true});
-            $("#bottom-hand .js-card-controls button").click();
+            $("#bottom-hand .card__preview").click();
             confirm();
             $(".swiper-slide-active .reward-back").click();
             const take = $(".reward-actions button");
@@ -590,7 +582,7 @@ async function install() {
             const attached = {id: "owned-attachment", type: "sound", ownerId: player.id};
             const scoringSample = {...player, soundUnderDJs: new Map([[dj, new Set([zero, dj, attached])]])};
             check(countVictoryPoints(scoringSample, game) === before + 1, "Zero, DJ and duplicate sound counted correctly");
-            $("#bottom-hand .js-card-controls button").click();
+            $("#bottom-hand .card__preview").click();
             if (success) {
                 check(!$(".check-screen--final"), "Success gets regular settlement first");
                 confirm();
@@ -625,11 +617,10 @@ async function install() {
             const expected = countVictoryPoints(player, game);
             game.turn++;
             startPlayerTurn();
-            check($(".check-screen--final") && !game.over, "Empty turn finishes player while two others remain");
+            check(!$(".check-screen--final") && !game.over, "Empty turn advances while two others remain");
             check(player.finished.points === expected && player.balance.skillPoints === 1 &&
                 !player.soulStakes && soulButton().disabled, "Final scoring includes the reserved soul exactly once");
             const next = router.playersQueue[1];
-            $(".check-screen--final").click();
             win77.switchPlayer(player.id);
             check(game.player.id === next && router.currentPipe.stepId === "easy-prepare" &&
                 !$("#cards-reward"), "Close advances to an eligible player only");

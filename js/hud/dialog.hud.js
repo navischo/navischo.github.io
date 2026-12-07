@@ -4,7 +4,7 @@ import { win77 } from "../dne-cli.js";
 import { updHand } from "../cards/dom.cards.js";
 import { closePopup } from "../popup/dom.popup.jquery.js";
 import { canStartRave, setupTheday } from "../theday/setup.theday.js";
-import { getMatchMakingOptionsMarkup, getEventParamsMarkup } from "../router/initMatchMaking.js";
+import { getMatchMakingOptionsMarkup } from "../router/initMatchMaking.js";
 import { updBalanceNode } from "./balance.hud.js";
 import { callFriend, toggleNokiaBtn } from "../router/callFriend.js";
 import { finishRoundForPlayer } from "../utils/finishRoundForPlayer.js";
@@ -24,6 +24,27 @@ const abandonLineup = (tied = false) => {
     return true;
 };
 
+const startRave = () => {
+    if (!canStartRave() || win77.game.player.bot) return false;
+    if (tryBotInvasion()) return true;
+    const {game, router} = win77;
+    const budget = game.options.enableGuestPhase ? 5000 : 0;
+    const host = game.alliance ? win77.findPlayerObj(game.alliance.host) : game.player;
+    if (host.balance.bankroll < budget) return false;
+    if (host !== game.player) win77.switchPlayer(host.id);
+    if (game.player !== host || !setupTheday(budget)) return false;
+
+    host.balance.bankroll -= budget;
+    updBalanceNode();
+    document.body.classList.remove("ready-to-start");
+    win77.budgetAccepted = true;
+    safeRemove("#invade");
+    safeRemove("#switch");
+    if (router.matchmaking) router.nextStep();
+    else if (!game.event.rave.guestPhase) win77.reloadTheday();
+    return true;
+};
+
 const DIALOG_ID = {
     start: 0,
     oneMore: 1,
@@ -34,61 +55,8 @@ const DIALOG_ID = {
 
 const DIALOG_QUESTIONS = [
     {
-        question:
-`<p>
-Your lineup is awesome.<br>
-It remains to choose budget:
-</p>
- ${getEventParamsMarkup()}
- <p>
-Ready to start event?
-</p>
-`,
-        answers: [
-            {
-                text: "Yep",
-                action: () => {
-                    if (!canStartRave()) {
-                        return;
-                    }
-                    if (tryBotInvasion()) return true;
-                    // начало второй фазы, вырезать в отдельную функцию и включить, если параметр второй фазы тру
-                    // по умолчанию здесь просто даем души и перезапускаем день
-                    console.log("Lets Rave");
-                    win77.swiper.slideTo(2, 0);
-                    const budgetInput = document.querySelector("#event-budget");
-                    const withGuests = win77.game.options.enableGuestPhase;
-                    const eventBudget = withGuests ? (Number(budgetInput?.value) || 5000) : 0;
-                    if (eventBudget < 0) return;
-                    if (win77.game.alliance) {
-                        if (win77.game.player.id !== win77.game.alliance.host) {
-                            win77.switchPlayer(win77.game.alliance.host);
-                        }
-                    }
-                    if (win77.game.player.balance.bankroll >= eventBudget) {
-                        win77.game.player.balance.bankroll = win77.game.player.balance.bankroll - eventBudget;
-                        updBalanceNode();
-                        document.querySelector("body").classList.remove("ready-to-start");
-                        win77.budgetAccepted = true;
-                        setupTheday(eventBudget);
-                        safeRemove("#invade");
-                        safeRemove("#switch");
-                        if (win77.router.matchmaking) win77.router.nextStep();
-                        else if (!win77.game.event.rave.guestPhase) win77.reloadTheday();
-                        return true;
-                    } else {
-                        console.log("..but your bankroll is not enouch to start event");
-                    }
-                }
-            },
-            {
-                text: "Few mins",
-                action: () => {
-                    console.log("Few mins");
-                    closePopup();
-                }
-            }
-        ]
+        question: "<p>Ready to start event?</p>",
+        answers: [{text: "Start", action: startRave}]
     },
     {
         question: "<p>Your hand is empty.</p>",
@@ -227,9 +195,7 @@ const initDialogPopup = (index = 0, callback) => {
     newNode.classList.add("win77-dialog");
     parent.innerHTML = '';
     const {question, answers} = DIALOG_QUESTIONS[index];
-    newNode.innerHTML = index === DIALOG_ID.start && !win77.game.options.enableGuestPhase
-        ? dialogPopupMarkup("<p>Resolve the rave?</p>", [{...answers[0], text: "Resolve"}, answers[1]])
-        : dialogPopupMarkup(question, answers);
+    newNode.innerHTML = dialogPopupMarkup(question, answers);
     const guestPhase = newNode.querySelector("#enable-guest-phase");
     if (guestPhase) guestPhase.checked = win77.game.options.enableGuestPhase;
     initAnswersActions(answers, newNode);
@@ -245,4 +211,4 @@ const dialog = {
     init: initDialogPopup
 }
 
-export { dialog, abandonLineup };
+export { dialog, abandonLineup, startRave };

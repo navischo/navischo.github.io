@@ -188,6 +188,7 @@ const drawClosedSound = (screen, reward, finish) => {
             updateControls();
             return;
         }
+        if (destination === "hand" && reward.owner === win77.game.player) updHand();
         if (destination === "deck" && soulRoom(reward.owner)) {
             reward.exchanged++;
             if (reward.exchanged === 3) {
@@ -233,9 +234,17 @@ const drawCardsReward = rave => {
     screen.setAttribute("role", "dialog");
     screen.setAttribute("aria-modal", "true");
 
+    const hand = !reward.owner.bot && reward.owner === game.player && document.querySelector("#bottom-hand");
+    const handAnchor = hand && document.createComment("reward hand");
+    if (handAnchor) {
+        hand.before(handAnchor);
+        document.body.append(hand);
+    }
+
     const finish = () => {
         if (game.event.rave !== rave || rave.status !== "reward" || reward.openCards.size || reward.closedCards.size) return;
         screen.remove();
+        if (handAnchor) handAnchor.replaceWith(hand);
         reward.exchanged = 0;
         for (const card of reward.monsterCards ?? []) {
             win77.moveSoundToPlayer(card.id, reward.monsterCards, reward.owner, "hand") ||
@@ -260,6 +269,7 @@ const drawCardsReward = rave => {
         if (reward.openSettled) return;
         reward.openSettled = true;
         settleOpenSound(reward, selected);
+        if (selected && reward.owner === game.player) updHand();
         if (reward.closedCards.size && !screen.isConnected) document.body.append(screen);
         drawClosedSound(screen, reward, finish);
     };

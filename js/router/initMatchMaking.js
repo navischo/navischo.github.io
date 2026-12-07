@@ -182,13 +182,6 @@ const getMatchMakingOptionsMarkup = () => `
     
 `;
 
-const getEventParamsMarkup = () => `
-    <fieldset class="field --dialog">
-        <label class="glow text" for="event-budget">Event budget</label>
-        <input id="event-budget" type="number" placeholder="5000">
-    </fieldset>
-`;
-
 const toggleSearch = () => {
     const parent = document.querySelector("#matchmaking");
     const startMatchmakingBtn = document.querySelector(".js-start-matchmaking");
@@ -411,4 +404,4 @@ const showBotPhone = () => {
     });
 };
 
-export { showBotPhone, initMatchMaking, getMatchMakingOptionsMarkup, getEventParamsMarkup };
+export { showBotPhone, initMatchMaking, getMatchMakingOptionsMarkup };
