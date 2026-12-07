@@ -45,6 +45,7 @@ async function playMatch(nicks, seed) {
     let humanInvaded = false;
     for (let step = 0; step < 1600 && !game.over; step++) {
         if (game.player.bot) {
+            document.querySelector("#stake-rave")?.click();
             const hand = document.querySelector("#bottom-hand");
             check(hand.children.length === game.player.hand.size && !hand.querySelector(".card--sound") &&
                 hand.querySelectorAll(".mm-hand-back").length === game.player.hand.size, "opponent hand should contain only backs");
@@ -88,6 +89,7 @@ async function playMatch(nicks, seed) {
 
 async function humanTenthSoul() {
     const {game, router} = window.win77;
+    const {countVictoryPoints} = await import("/js/theday/finishParticipation.js");
     const click = selector => document.querySelector(selector).click();
     click(".js-phone");
     const input = document.querySelector("#mm-nickname");
@@ -133,17 +135,20 @@ async function humanTenthSoul() {
     if (!state.invited.some(({entry}) => entry.card.name === "CICO")) throw Error("CICO was not invited");
 
     const bot = [...win77.lobby][0];
-    const savedHand = bot.hand;
-    bot.hand = new Set();
+    router.botMatch.invadedTurn = game.turn;
     const strongest = [...human.hand].sort((a, b) => Number(b.bonus) - Number(a.bonus))[0];
     const cardIndex = [...human.hand].indexOf(strongest);
     document.querySelector("#bottom-hand").children[cardIndex].querySelector(".card__preview").click();
+    const expected = [strongest, ...human.stakes, ...bot.stakes, ...game.monsterSound.slice(0, 1)];
     click("#rts-btn");
-    if (game.over || !document.querySelector("#cards-reward")) throw Error("reward must settle before the standings");
-    click("#cards-reward .menu-action");
-    bot.hand = savedHand;
     if (!game.over || human.balance.skillPoints !== 10 || game.turn !== 0 ||
-        !document.querySelector(".check-screen--final")) throw Error("final standings did not follow the tenth soul");
+        !document.querySelector(".check-screen--final") || document.querySelector("#cards-reward")) {
+        throw Error("final standings must open immediately after the tenth soul");
+    }
+    if (!expected.every(card => human.discard.has(card))) throw Error("the final sound reward must go directly to discard");
+    if (game.final.standings.find(row => row.id === human.id).points !== countVictoryPoints(human, game)) {
+        throw Error("final standings must count the settled reward");
+    }
 }
 
 async function resolveAfterBotPass() {
@@ -226,17 +231,14 @@ async function djCardPresentation() {
     const bot = [...win77.lobby][0];
     player.djs = ["CICO", "SALLY"].map(name => ({card: DJS.find(card => card.name === name), friend: true}));
     const [trend] = game.event.trends;
-    trend.soundStat = {...trend.soundStat, tags: ["trance", "techno"]};
-    win77.renderMatchDJs();
-    const tags = [...document.querySelector(".mm-djs .dj-menu-items").children];
-    if (tags.map(node => node.textContent).join() !== "TRANCE,TECHNO" || tags.some(node => node.matches("button"))) {
-        throw Error("trend genres should be individual static rows");
+    win77.renderMatchTable();
+    const trendFace = document.querySelector("#top-trends .trend-slot > div");
+    if (!trendFace || trendFace.id !== `dne-card-${trend.id}` || document.querySelector(".dj-trend-button")) {
+        throw Error("trend should appear above the table");
     }
-    tags[0].click();
-    if (document.querySelector(".dj-modal[open]")) throw Error("clicking a genre opened the card");
-    click(".dj-trend-button");
-    if (!document.querySelector(".dj-trend[open]")) throw Error("trend button did not show the card");
-    document.querySelector(".dj-trend").close();
+    trendFace.focus({preventScroll: true});
+    await waitFor(() => Math.abs(trendFace.getBoundingClientRect().top) < 2);
+    trendFace.blur();
     [...document.querySelectorAll(".mm-djs button")].find(button => button.textContent === "CICO").click();
     const browser = document.querySelector(".dj-browser");
     const face = browser.querySelector(".dj-face");
@@ -383,8 +385,8 @@ async function rewardRecovery() {
     assert(calculateLineup([played], [newTrend]).totalStrength === 9, "duplicate genre matched itself");
     assert(calculateLineup([played], [oldTrend, newTrend]).totalStrength === 14, "old trend should apply once");
     game.event.trends = new Set([oldTrend, newTrend]);
-    win77.renderMatchDJs();
-    assert(document.querySelectorAll(".dj-trend-entry").length === 2, "old trend not displayed");
+    win77.renderMatchTable();
+    assert(document.querySelectorAll("#top-trends .trend-slot").length === 2, "old trend not displayed");
     const lookalike = sound(played.id);
     const open = {owner: player, winningLineupSize: 2, openCards: new Set([lookalike, played])};
     player.hand.clear();
@@ -493,7 +495,7 @@ async function lineupActions() {
     playSound(invaderSound, invader.hand);
     const counterSupport = sound("actions-counter-support", 8, []);
     reserve.hand.add(counterSupport);
-    check(inviteHelper(invader, reserve, 1, 1) && game.player === invader &&
+    check(inviteHelper(invader, reserve, 1, 2) && game.player === invader &&
         game.invasion.table.has(counterSupport) && game.totalScore === 13,
         "an invader with a rival helper can invite the fourth player");
     pass();

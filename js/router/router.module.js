@@ -1,6 +1,8 @@
 import { canAskHelp, requestHelp, helpCaptain, finishHelp } from "./helpDeal.js";
-import { botAction, canHumanInvade, humanInvade } from "./botMatch.js";
-import { finishIfOutOfSound } from "../theday/finishParticipation.js";
+import { botAction, canHumanInvade, humanInvade, tryVoluntaryBotStake } from "./botMatch.js";
+import { finishIfOutOfSound, finishMatchIfReady, finishOnCompulsoryStake } from "../theday/finishParticipation.js";
+import { drawableCount } from "../cards/playerDeck.js";
+import { hasStake } from "../cards/soulStakes.js";
 import { abandonLineup } from "../hud/dialog.hud.js";
 import { swiper } from "../swiper/swiper.module.js";
 import { win77 } from "../dne-cli.js";
@@ -8,6 +10,7 @@ import { PAGE_NAMES, PIPELINES } from "./const.router.js";
 
 import { hudMarkup } from "../hud/dom.hud.js";
 import { updHand } from "../cards/dom.cards.js";
+import { renderTrends } from "../hud/matchDJs.hud.js";
 import { initScore, updScore } from "../hud/score.hud.js";
 import { initCatalog } from "../catalog/dom.catalog.js";
 import { openPopup } from "../popup/dom.popup.jquery.js";
@@ -90,6 +93,7 @@ const goToPage = (name) => {
     }
 
     win77.updSoulStakeHUD();
+    renderTrends();
     return name;
 }
 win77.pokeButton.dia.goToPage = goToPage;
@@ -187,6 +191,28 @@ win77.router.resetDisable = () => {
     win77.router.pipeline[2].disableNext = true;
 }
 
+const playersAfterHost = () => {
+    const {router} = win77;
+    const queue = router.playersQueue;
+    const host = queue.indexOf(router.currentPlayerInQueue);
+    return [...queue.slice(host + 1), ...queue.slice(0, host)]
+        .map(id => win77.findPlayerObj(id)).filter(player => player && !player.finished);
+};
+
+const postCompulsoryStakes = () => {
+    const {game} = win77;
+    if (game.event.compulsoryStakeTurn === game.turn) return;
+    game.event.compulsoryStakeTurn = game.turn;
+    const next = playersAfterHost();
+    for (const [offset, player] of next.slice(0, 2).entries()) {
+        if (!win77.postPreRaveStake(player, 2 - offset) && player.deckPhase === "final") finishOnCompulsoryStake(player);
+    }
+    tryVoluntaryBotStake(next[2]);
+    win77.updSoulStakeHUD();
+    win77.renderMatchTable();
+    finishMatchIfReady();
+};
+
 const initNextBtn = () => {
     setTiming(win77.router.pipeline[0]);
     updNokiaLobby();
@@ -204,7 +230,7 @@ const initNextBtn = () => {
     win77.router.pipeline[1].onInit = () => {
         console.log("onInit is works", win77.router.pipeline[1], win77.game.lobby);
         if (win77.router.botMatch) {
-            refreshBotControls();
+            postCompulsoryStakes();
         } else if (win77.lobby.size > 0) {
             addOptionalNextBtn("invade", () => {
                 console.log("Someone want to invade your event");
@@ -276,6 +302,7 @@ const refreshBotControls = () => {
     win77.renderMatchDJs?.();
     const playerIsBot = Boolean(game.player.bot);
     const lineup = router.currentPipe?.stepId === "easy-lineup";
+    const human = win77.findPlayerObj(router.botMatch.humanId);
     document.body.classList.toggle("mm-bot-turn", playerIsBot);
     document.body.classList.toggle("mm-bot-match", true);
     const helping = Boolean(helpCaptain(game.player.id));
@@ -287,6 +314,15 @@ const refreshBotControls = () => {
         ["help-rave", !playerIsBot && canAskHelp(game.player), requestHelp],
         ["help-done", helping && !playerIsBot, finishHelp],
         ["invade", !game.over && canHumanInvade(), humanInvade],
+        ["stake-rave", !game.over && playerIsBot && !game.invasion && !game.table.size && human && !human.finished &&
+            (lineup || router.currentPipe?.stepId === "easy-prepare") &&
+            playersAfterHost()[2] === human &&
+            !hasStake(human) && (drawableCount(human) > 0 || human.balance.skillPoints > 0) &&
+            (!game.event.rave || game.event.rave.status === "complete"), () => {
+            if (!win77.postPreRaveStake(human)) return;
+            win77.renderMatchTable();
+            refreshBotControls();
+        }],
         ["new-match", game.over, () => window.location.reload()],
         ["skip-turn", !game.over && lineup && !playerIsBot && !helping && !game.invasion &&
             (!game.event.rave || game.event.rave.status === "complete"), () => {
@@ -297,7 +333,7 @@ const refreshBotControls = () => {
         const button = document.getElementById(id);
         if (visible && !button) {
             addOptionalNextBtn(id, action);
-            const label = {"skip-turn": "PASS", "help-rave": "HELP", "help-done": "DONE HELPING"}[id];
+            const label = {"skip-turn": "PASS", "help-rave": "HELP", "help-done": "DONE HELPING", "stake-rave": "STAKE"}[id];
             if (label) document.getElementById(id).textContent = label;
         }
         else if (!visible) button?.remove();

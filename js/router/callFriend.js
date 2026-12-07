@@ -1,4 +1,5 @@
 import { helpCaptain, teamScore, requestHelp } from "./helpDeal.js";
+import { hasStake } from "../cards/soulStakes.js";
 import { expectationFor } from "../cards/matchDJs.js";
 import { afterInvasion, botAction } from "./botMatch.js";
 import { finishIfOutOfSound } from "../theday/finishParticipation.js";
@@ -200,6 +201,7 @@ const beginInvasion = name => {
     const player = win77.findPlayerObj(name);
     const {game, router} = win77;
     if (!player || player === game.player || player.finished || game.invasion ||
+        (router.botMatch && !hasStake(player)) ||
         router.currentPipe?.stepId !== "easy-lineup" || game.over ||
         (game.event.rave && game.event.rave.status !== "complete")) return false;
 

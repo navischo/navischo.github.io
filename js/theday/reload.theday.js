@@ -4,15 +4,16 @@ import { win77 } from "../dne-cli.js";
 import { updTable, updHand } from "../cards/dom.cards.js";
 import { moveCardBackAfterRent } from "../utils/getCardById.js";
 import { matchEventIncome, matchLootBonus, matchCrewBonus } from "./const.theday.js";
-import { settleMatchDJs } from "../cards/matchDJs.js";
-import { collectSoundReward } from "../utils/selectCardToSave.js";
+import { DJ_FINISH_SOULS, settleMatchDJs } from "../cards/matchDJs.js";
+import { collectSoundReward, settleFinalSoundReward } from "../utils/selectCardToSave.js";
 import { drawCardsReward } from "../utils/giveCardsReward.js";
 import { isSetHasId } from "../utils/isSetHasId.js";
 import { matchGenreBonus } from "../utils/matchGenreBonus.js";
 import { giveIncomeTo } from "../utils/giveIncomeTo.js";
 import { updExecutive } from "../hud/table.hud.js";
 import { canFinishRave } from "./rave.theday.js";
-import { awardSouls, returnSoulStakes } from "../cards/soulStakes.js";
+import { awardSouls, ownedSouls, returnSoulStakes } from "../cards/soulStakes.js";
+import { finishMatchIfReady } from "./finishParticipation.js";
 
 const reloadTheday = (rave = win77.game.event.rave) => {
     if (!canFinishRave(win77.game.event, rave)) {
@@ -129,7 +130,6 @@ const reloadTheday = (rave = win77.game.event.rave) => {
     win77.game.rareGuestsSet.forEach((guest) => {
         guest.isOnBoard = false;
     });
-    win77.resetGenreBonus();
 
     // win77.playlist.upTrack();
 
@@ -144,6 +144,13 @@ const reloadTheday = (rave = win77.game.event.rave) => {
     win77.setCurrentDay();
     win77.resetSetting?.();
     win77.getAchievement("fortune");
+    if (win77.router.botMatch && ownedSouls(player) >= DJ_FINISH_SOULS) {
+        settleFinalSoundReward(rave.reward);
+        rave.status = "complete";
+        win77.updDeckHUD();
+        finishMatchIfReady();
+        return true;
+    }
     rave.status = "reward";
     drawCardsReward(rave);
     return true;

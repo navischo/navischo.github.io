@@ -449,6 +449,22 @@ content: "Start in..";
 .mm-bot-match .table__cards::before {
     content: none;
 }
+.mm-bot-match .table {
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: flex-start;
+    padding-block: 60px 128px;
+}
+.mm-bot-match .table > .table__cards {
+    display: contents;
+}
+.mm-bot-match .table-staked-lineup {
+    flex: none;
+    margin-inline-start: max(10px, calc((100% - 1520px) / 2));
+}
+.mm-bot-match .table-lineup-faces:empty {
+    display: none;
+}
 .mm-djs [data-dj-type] > summary {
     border-inline-start: 4px solid var(--dj-color, currentColor);
     padding-inline-start: .4em;
@@ -574,14 +590,11 @@ dialog.dj-hand-select {
     transform: none;
 }
 .dj-action[aria-pressed="true"] { outline: 2px solid white; background: white; color: black; }
-.dj-trend { cursor: pointer; }
 .dj-drawn { animation: dj-blink .22s steps(2, end) 3; }
 @keyframes dj-blink { 50% { opacity: .2; } }
 
 .mm-djs .dj-menu-items { padding-inline-start: 2ch; }
 .mm-djs .dj-menu-items .dj-action,
-.mm-djs .dj-trend-button { padding: 0; border: 0; }
-.mm-djs .dj-trend-button { display: inline; }
 
 .mm-rave { padding-inline-start: 2ch; }
 .mm-rave .dj-menu-items { padding-inline-start: 2ch; }
@@ -614,3 +627,22 @@ dialog.dj-hand-select {
 #nokia.help-phone .menu { max-height: 90px; overflow: auto; }
 #nokia.help-phone .mm-dial { display: grid; grid-template-columns: 1fr; gap: 3px; }
 #nokia.help-phone input { padding: 1px 3px; }
+
+.help-offer-term {
+    display: grid;
+    grid-template-columns: 1fr 2rem 3.5rem 2rem;
+    align-items: center;
+    gap: .3rem;
+    margin-block: .4rem;
+}
+.help-offer-term input {
+    width: 100%;
+    text-align: center;
+    appearance: textfield;
+}
+.help-offer-term input::-webkit-inner-spin-button {
+    appearance: none;
+}
+.help-offer .js-answer[hidden] {
+    display: none;
+}

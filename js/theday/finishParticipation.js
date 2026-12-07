@@ -49,6 +49,17 @@ const finishMatchIfReady = () => {
     return true;
 };
 
+const recordFinish = player => {
+    player.finished = {id: player.id, points: countVictoryPoints(player, win77.game)};
+    return returnSoulStakes([player]);
+};
+
+const finishOnCompulsoryStake = player => {
+    player.deckExhausted = true;
+    recordFinish(player);
+    discardMatchCrew(player);
+};
+
 const finishIfOutOfSound = (player, afterPlay = false, availableCards) => {
     const { game, router } = win77;
     const rave = game.event.rave;
@@ -60,9 +71,8 @@ const finishIfOutOfSound = (player, afterPlay = false, availableCards) => {
     if (!player.deckExhausted) return false;
 
     if (afterPlay) clearTable({failed: true});
-    const points = countVictoryPoints(player, game);
-    const refundedSouls = returnSoulStakes([player]);
-    player.finished = {id: player.id, points};
+    const refundedSouls = recordFinish(player);
+    const {points} = player.finished;
     if (router.botMatch) {
         for (const card of player.stakes) win77.moveSoundToPlayer(card.id, player.stakes, player, "discard");
         discardMatchCrew(player);
@@ -90,4 +100,4 @@ const finishIfOutOfSound = (player, afterPlay = false, availableCards) => {
     return true;
 };
 
-export { countVictoryPoints, finishIfOutOfSound, finishMatchIfReady };
+export { countVictoryPoints, finishIfOutOfSound, finishMatchIfReady, finishOnCompulsoryStake };

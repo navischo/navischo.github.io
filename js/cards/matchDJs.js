@@ -2,7 +2,7 @@ import { win77 } from "../dne-cli.js";
 import { awardSouls } from "./soulStakes.js";
 import { calculateLineup } from "../utils/matchGenreBonus.js";
 import { DJS } from "./dataDJs.js";
-import { drawToHand, drawableCount, takeTop } from "./playerDeck.js";
+import { drawToHand, drawableCount, moveSound, takeTop } from "./playerDeck.js";
 
 const TYPES = ["problem", "summon", "buff", "escape", "counter"];
 const CREW_LIMIT = 3;
@@ -158,14 +158,35 @@ const resetDJTurn = player => {
     for (const visit of arriving) admitGuest(visit);
 };
 
-const revealTrend = player => {
+const expireTrends = () => {
     const {game} = win77;
-    if (!game.matchDJs) return;
-    const [trend] = takeTop(player, 1);
-    if (trend) game.event.trends.add(trend);
-    const trendStats = calculateLineup(game.event.trends).cards;
-    game.matchDJs.base += [...trendStats.values()].reduce((total, card) =>
-        total + Math.ceil(card.baseBonus * card.multiplier), 0);
+    if (!game.matchDJs || game.matchDJs.trendRound === game.round) return;
+    for (const card of game.event.trends) {
+        const owner = win77.findPlayerObj(card.ownerId);
+        if (owner) moveSound(card, game.event.trends, owner, "discard");
+    }
+};
+
+const revealTrend = player => {
+    const {game, router} = win77;
+    const state = game.matchDJs;
+    if (!state) return;
+    const {trends} = game.event;
+    if (state.trendRound !== game.round) {
+        const queue = router.playersQueue;
+        const previous = queue.indexOf(state.trendSetterId);
+        const next = [...queue.slice(previous + 1), ...queue.slice(0, previous + 1)]
+            .map(id => win77.findPlayerObj(id)).find(candidate => candidate && !candidate.finished);
+        const setter = previous < 0 ? player : next;
+        state.trendRound = game.round;
+        state.trendSetterId = setter?.id;
+        const [trend] = setter ? takeTop(setter, 1) : [];
+        if (trend) {
+            trend.ownerId = setter.id;
+            trends.add(trend);
+        }
+    }
+    state.base = state.expectationRoll + calculateLineup(trends).totalStrength;
     refreshExpectations();
 };
 
@@ -514,5 +535,5 @@ const settleMatchDJs = winner => {
 };
 
 export { initMatchDJs, resetDJTurn, canPrepare, releaseFriend, summonDJ, prepareBotDJ, settleMatchDJs,
-    storeDJSound, canUseJimmy, useJimmy, discardMatchCrew, DJ_FINISH_SOULS, expectationFor, revealTrend,
+    storeDJSound, canUseJimmy, useJimmy, discardMatchCrew, DJ_FINISH_SOULS, expectationFor, expireTrends, revealTrend,
     canVisit, summonCost, inviteAcquaintance, runTalent, runWant, talentActions, wantActions, exposedDJs };

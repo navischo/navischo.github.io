@@ -3,6 +3,7 @@ const SOUL_LIMIT = 9;
 
 const ownedSouls = player => player.balance.skillPoints + (player.soulStakes ?? 0);
 const soulStakeSlots = player => SOUL_SLOT_COUNT * (player.soulStakes ?? 0);
+const hasStake = player => player.stakes.size + soulStakeSlots(player) > 0;
 const soulRoom = player => Math.max(0, SOUL_LIMIT - ownedSouls(player));
 
 const awardSouls = (player, count) => {
@@ -31,4 +32,4 @@ const returnSoulStakes = players => {
     return total;
 };
 
-export { SOUL_LIMIT, SOUL_SLOT_COUNT, ownedSouls, soulStakeSlots, soulRoom, awardSouls, canStakeSoul, returnSoulStakes };
+export { SOUL_LIMIT, SOUL_SLOT_COUNT, ownedSouls, soulStakeSlots, hasStake, soulRoom, awardSouls, canStakeSoul, returnSoulStakes };

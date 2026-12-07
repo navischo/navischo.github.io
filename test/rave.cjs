@@ -113,7 +113,8 @@ async function run() {
         "cards/template.cards.js": {getCardElement: noop, getSoundBack: noop},
         "utils/initAchievements.js": {getAchievement: noop},
         "inInteraction/interface.inInteraction.js": {DUNGE_NAMES: ["test"]},
-        "cards/dom.cards.js": {drawLootCards: noop, updTable: noop, updHand: noop},
+        "cards/dom.cards.js": {drawLootCards: noop, updTable: noop, updHand: noop, playSound: noop},
+        "hud/matchDJs.hud.js": {renderTrends: noop},
         "theday/init.theday.js": {
             drawTheday() {
                 for (const selector of ["#queue", "#lineup", ".js-rick-portal"]) nodes.delete(selector);
@@ -131,9 +132,9 @@ async function run() {
         "popup/dom.popup.jquery.js": {openPopup: noop, closePopup: noop},
         "utils/finishRoundForPlayer.js": {finishRoundForPlayer: noop, startPlayerTurn: noop},
         "router/callFriend.js": {callInvader: noop, updNokiaLobby: noop},
-        "router/botMatch.js": {botAction: noop, canHumanInvade: noop, humanInvade: noop, afterMatchReward: noop},
-        "hud/dialog.hud.js": {abandonLineup: noop},
-        "theday/finishParticipation.js": {finishIfOutOfSound: noop},
+        "router/botMatch.js": {botAction: noop, canHumanInvade: noop, humanInvade: noop, afterMatchReward: noop, tryVoluntaryBotStake: noop},
+        "hud/dialog.hud.js": {abandonLineup: noop, dialog: {}},
+        "theday/finishParticipation.js": {finishIfOutOfSound: noop, finishMatchIfReady: noop, finishOnCompulsoryStake: noop},
         "router/addOptionalNextBtn.js": {addOptionalNextBtn: noop},
         "utils/goToCards.js": {goToCards: noop},
         "swiper/swiper.module.js": {swiper}

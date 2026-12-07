@@ -5,21 +5,15 @@ import { win77 } from "../dne-cli.js";
 import { getRandomInt } from "../utils/getCardById.js";
 import { startRave } from "./dialog.hud.js";
 import { canStartRave } from "../theday/setup.theday.js";
-import { getGenreBonus } from "../utils/matchGenreBonus.js";
+import { getGenreBonus, soundPoints } from "../utils/matchGenreBonus.js";
 
 const initScore = () => {
-    let crewPoints = 0;
-    let soundPoints = 0;
-    let lootPoints = 0;
-
-
-    if (win77.lobby.size > 0) {
-        win77.lobby.forEach((mate) => {
-            mate.score = 0;
-        });
+    for (const player of [win77.game.player, ...win77.lobby]) {
+        player.score = 0;
+        player.genreBonus = 0;
+        player.genreBonusObj = {};
+        player.lineupExtra = 0;
     }
-
-    win77.game.player.score = crewPoints + soundPoints + lootPoints;
     win77.game.totalScore = 0;
     win77.game.versusScore = getRandomInt(19) + 1;
     // spawnMonster(1);
@@ -71,23 +65,41 @@ const applyLineupScore = (table, player) => {
     player.score += result.totalBonus - previous;
 };
 
+const applyMatchLineupScore = (table, captain) => {
+    const active = [...table].filter(card => !win77.game.event.defeatedLineup?.has(card));
+    for (const card of active) {
+        const owner = win77.findPlayerObj(card.ownerId) ?? captain;
+        owner.score += soundPoints(card);
+    }
+    captain.score += getGenreBonus(table, captain, active).totalBonus;
+};
+
 const updScore = (bonus = 0, {lineupPlay = false} = {}) => {
     const playerScoreNode = document.querySelector("#player-score");
     const versusScoreNode = document.querySelector("#versus-score");
-    win77.game.player.score = win77.game.player.score + +bonus;
     const {table, alliance, invasion, event, player} = win77.game;
+    const botMatch = win77.router.botMatch;
+    if (botMatch) {
+        if (!lineupPlay) player.lineupExtra = Math.max(0, (player.lineupExtra ?? 0) + Number(bonus));
+    } else player.score += Number(bonus);
     const hostId = alliance?.host ?? invasion?.host ?? helpCaptain(player.id);
     const hostPlayer = hostId ? win77.findPlayerObj(hostId) : player;
     const updateHost = score => updateCounter(playerScoreNode, score, hostPlayer, {
         mode: "score", animate: lineupPlay
     });
     if (event.rave?.status !== "settling") {
-        const countedTable = win77.router.botMatch && event.defeatedLineup
-            ? [...table].filter(card => !event.defeatedLineup.has(card))
-            : table;
-        applyLineupScore(countedTable, hostPlayer);
-        if (invasion) {
-            applyLineupScore(invasion.table, win77.findPlayerObj(invasion.invader));
+        const invader = invasion && win77.findPlayerObj(invasion.invader);
+        if (botMatch) {
+            for (const participant of [player, ...win77.lobby]) {
+                participant.score = participant.lineupExtra ?? 0;
+                participant.genreBonus = 0;
+                participant.genreBonusObj = {};
+            }
+            applyMatchLineupScore(table, hostPlayer);
+            if (invader) applyMatchLineupScore(invasion.table, invader);
+        } else {
+            applyLineupScore(table, hostPlayer);
+            if (invader) applyLineupScore(invasion.table, invader);
         }
     }
 

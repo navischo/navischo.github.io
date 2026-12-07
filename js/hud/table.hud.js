@@ -41,7 +41,8 @@ const clearTable = ({failed = false, tied = false} = {}) => {
         const sources = [game.table, game.event.playedZeros];
         if (tied) {
             const players = [game.player, ...win77.lobby];
-            sources.push(game.event.trends, ...players.map(player => player.stakes));
+            if (!win77.router.botMatch) sources.push(game.event.trends);
+            sources.push(...players.map(player => player.stakes));
             returnSoulStakes(players);
         }
         for (const source of sources) {

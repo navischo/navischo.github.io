@@ -49,9 +49,8 @@ const calculateLineup = (lineup, trends = [], genresEnabled = true) => {
             if (!played.has(card)) continue;
             // The live score rounds each genre contribution separately.
             const bonus = Math.round(result.baseBonus / 2 * increment);
-            const applied = zeroEffect(card)?.boost ? Math.min(bonus, 40 - result.effectiveBonus) : bonus;
+            const applied = Math.min(bonus, result.baseBonus * 2 - result.effectiveBonus);
             result.effectiveBonus += applied;
-            // The card has two visual tiers. Effective strength can exceed the printed x2 value.
             result.multiplier = Math.min(2, result.multiplier + increment / 2);
             result.matchedGenres.add(genre);
             match.cards.push(card);
@@ -108,18 +107,13 @@ const matchPlayerLineup = (lineup, player) => {
     return calculateLineup(lineup, game.matchDJs ? game.event.trends : [], genresEnabled);
 };
 
-const getGenreBonus = (lineup, player = win77.game.player) => {
-    const result = matchPlayerLineup(lineup, player);
+const getGenreBonus = (lineup, player = win77.game.player, scored = lineup) => {
+    const result = matchPlayerLineup(scored, player);
     player.genreBonusObj = result.genres;
     player.genreBonus = result.totalBonus;
     const tableSelector = lineup === win77.game.invasion?.table ? "#table-invader" : "#table";
     updateGenreHighlights(document.querySelector(tableSelector), result);
     return result;
-};
-
-win77.resetGenreBonus = () => {
-    win77.game.player.genreBonus = 0;
-    win77.game.player.genreBonusObj = {};
 };
 
 export { soundPoints, zeroEffect, calculateLineup, matchPlayerLineup, getGenreBonus, matchGenreBonus, recordSoundRoll, updateGenreHighlights };

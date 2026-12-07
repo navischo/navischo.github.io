@@ -1,6 +1,7 @@
 import { djArtPath } from "../cards/djArt.js";
 import { win77 } from "../dne-cli.js";
 import { getCardElement, getSoundBack } from "../cards/template.cards.js";
+import { calculateLineup, updateGenreHighlights } from "../utils/matchGenreBonus.js";
 import { canPrepare, canVisit, releaseFriend, storeDJSound, summonDJ, summonCost,
     inviteAcquaintance, exposedDJs, talentActions, wantActions, runTalent, runWant } from "../cards/matchDJs.js";
 
@@ -309,11 +310,29 @@ const openCards = (list, start, kind, human) => {
     redraw();
 };
 
-const openTrend = card => {
-    const dialog = modal("dj-trend");
-    dialog.append(getCardElement(card));
-    dialog.addEventListener("click", () => dialog.close());
-    dialog.showModal();
+const renderTrends = () => {
+    if (!win77.game.matchDJs) return;
+    let row = document.querySelector("#top-trends");
+    if (!row) {
+        row = el("div", "", document.body);
+        row.id = "top-trends";
+        row.setAttribute("aria-label", "Trend");
+    }
+    row.hidden = !["play", "hud"].includes(win77.router.currentPage);
+    const trends = [...win77.game.event.trends];
+    if (trends.length !== row.childElementCount ||
+        trends.some((card, index) => row.children[index].firstElementChild.id !== `dne-card-${card.id}`)) {
+        row.replaceChildren(...trends.map(card => {
+            const slot = el("div", "", null, "trend-slot");
+            const face = getCardElement(card);
+            face.querySelector(".js-card-controls")?.remove();
+            face.querySelector(".card__preview")?.removeAttribute("href");
+            face.tabIndex = 0;
+            slot.append(face);
+            return slot;
+        }));
+    }
+    updateGenreHighlights(row, calculateLineup(trends));
 };
 
 let flashingSector;
@@ -326,20 +345,6 @@ const renderDJs = () => {
     const state = game.matchDJs;
     panel.hidden = false;
     panel.replaceChildren();
-    const trends = [...game.event.trends];
-    const trend = trends.at(-1);
-    const trendHeader = el("div", "", panel);
-    const trendButton = button("trend", trendHeader, () => openTrend(trend));
-    trendButton.classList.add("dj-trend-button");
-    trendButton.disabled = !trend;
-    trendHeader.append(": {");
-    const genres = el("div", "", panel, "dj-menu-items");
-    for (const card of trends) {
-        const row = el("div", "", genres, "dj-trend-entry");
-        if (trends.length > 1) button(card.name.replace(/<[^>]*>/g, ""), row, () => openTrend(card));
-        for (const tag of card.soundStat?.tags ?? []) el("div", tag.toUpperCase(), row);
-    }
-    el("div", "}", panel);
     el("div", "djs: {", panel);
     const crew = el("div", "", panel, "dj-menu-items");
     if (!human.finished) human.djs.forEach((entry, index) =>
@@ -393,7 +398,6 @@ const drawTableGuests = (parent, player, visits) => {
         const image = el("img", "", face);
         image.alt = entry.card.name;
         image.hidden = true;
-        image.loading = "lazy";
         const fallback = el("span", entry.card.name, face, "table-dj-fallback");
         showArt(image, entry.card, false, fallback);
         return face;
@@ -437,4 +441,4 @@ const renderRaveGuests = (row, visits) => {
     el("div", "}", group);
 };
 
-export { renderDJs, renderRaveGuests, drawTableGuests };
+export { renderDJs, renderRaveGuests, drawTableGuests, renderTrends };

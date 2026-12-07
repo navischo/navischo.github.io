@@ -194,8 +194,9 @@ const initDialogPopup = (index = 0, callback) => {
     const newNode = document.createElement("div");
     newNode.classList.add("win77-dialog");
     parent.innerHTML = '';
-    const {question, answers} = DIALOG_QUESTIONS[index];
-    newNode.innerHTML = dialogPopupMarkup(question, answers);
+    const {question, answers} = typeof index === "object" ? index : DIALOG_QUESTIONS[index];
+    newNode.innerHTML = dialogPopupMarkup(typeof question === "string" ? question : "", answers);
+    if (typeof question !== "string") newNode.querySelector(".js-question").append(question);
     const guestPhase = newNode.querySelector("#enable-guest-phase");
     if (guestPhase) guestPhase.checked = win77.game.options.enableGuestPhase;
     initAnswersActions(answers, newNode);

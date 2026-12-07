@@ -192,6 +192,17 @@ class DNECli {
         return true;
     }
 
+    postPreRaveStake(player, minimum = 1) {
+        const cards = Math.min(minimum, drawableCount(player));
+        if (!this.stakeSound(cards, player)) return false;
+        if (cards === minimum) return true;
+        if (!player.balance.skillPoints) return false;
+        player.balance.skillPoints--;
+        player.soulStakes = (player.soulStakes ?? 0) + 1;
+        this.updDeckHUD();
+        return true;
+    }
+
     discardLineup(table = this.game.table, winner) {
         for (const card of table) {
             const owner = winner ?? this.findPlayerObj(card.ownerId) ?? this.game.player;

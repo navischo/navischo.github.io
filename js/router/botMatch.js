@@ -1,11 +1,11 @@
 import { helpCaptain, teamScore, tryBotHelp } from "./helpDeal.js";
 import { win77 } from "../dne-cli.js";
-import { playSound, updTable } from "../cards/dom.cards.js";
-import { LINEUP_LIMIT, layoutLineup, stakeDue } from "../cards/lineupSlots.js";
+import { isZeroSound, playSound, updTable, zeroTargets } from "../cards/dom.cards.js";
+import { LINEUP_LIMIT, stakeDue } from "../cards/lineupSlots.js";
 import { drawableCount } from "../cards/playerDeck.js";
-import { ownedSouls, soulStakeSlots } from "../cards/soulStakes.js";
+import { hasStake, ownedSouls, soulStakeSlots } from "../cards/soulStakes.js";
 import { abandonLineup } from "../hud/dialog.hud.js";
-import { matchPlayerLineup } from "../utils/matchGenreBonus.js";
+import { matchPlayerLineup, zeroEffect } from "../utils/matchGenreBonus.js";
 import { getSoundDuration } from "../utils/setSoundStat.js";
 import { setupTheday } from "../theday/setup.theday.js";
 import { beginInvasion, pass, react } from "./callFriend.js";
@@ -25,8 +25,9 @@ const profiles = {
 };
 
 const planLineup = (player, table, threshold, tieDuration = Infinity) => {
-    const played = [...table].filter(card => !win77.game.event.defeatedLineup?.has(card));
-    const candidates = [...player.hand, ...player.sound].filter(card => (card.templateId ?? card.id) !== "demo-dimensional").slice(0, 8);
+    const played = [...table].filter(card => !win77.game.event.defeatedLineup?.has(card) &&
+        (!zeroEffect(card) || zeroEffect(card).boost));
+    const candidates = [...player.hand, ...player.sound].filter(card => !isZeroSound(card)).slice(0, 8);
     const coverage = player.stakes.size + soulStakeSlots(player);
     const drawable = drawableCount(player);
     const available = coverage + drawable + (player.balance.skillPoints > 0 ? 3 : 0);
@@ -49,7 +50,7 @@ const planLineup = (player, table, threshold, tieDuration = Infinity) => {
         }
         if (cards.length >= LINEUP_LIMIT) return;
         for (const card of remaining) {
-            const nextSlots = Math.max(slots, layoutLineup([...cards, card]).paidSlots);
+            const nextSlots = Math.max(slots, coverage + stakeDue(cards, player, card));
             if (nextSlots <= available) inspect([...selected, card], remaining.filter(other => other !== card), nextSlots);
         }
     };
@@ -62,13 +63,28 @@ const beats = (score, table, opponent, otherTable, floor) => score > floor &&
     (score > opponent || (score === opponent && duration(table) > duration(otherTable)));
 
 const applyCard = (player, table, card) => {
-    const slots = stakeDue(table, player, card);
+    const active = [...table].filter(card => !win77.game.event.defeatedLineup?.has(card) &&
+        (!zeroEffect(card) || zeroEffect(card).boost));
+    const slots = stakeDue(active, player, card);
     if (slots > drawableCount(player) || (slots >= 2 && player.deck.length < 6 && ownedSouls(player) < 8)) {
         win77.stakeSoul();
         win77.updSoulStakeHUD();
         updTable();
     }
     return playSound(card, player.hand.has(card) ? player.hand : player.sound);
+};
+
+const tryDimensional = (player, otherTable) => {
+    const source = [player.hand, player.sound].find(cards => [...cards].some(isZeroSound));
+    if (!source) return false;
+    const targets = zeroTargets(player);
+    const opponent = otherTable === win77.game.table ? win77.game.invasion?.host : win77.game.invasion?.invader;
+    const strength = opponent ? matchPlayerLineup(otherTable, win77.findPlayerObj(opponent)).cards : new Map();
+    const target = targets.find(card => !card.entry && card.ownerId === player.id) ??
+        targets.filter(card => strength.get(card.id)?.effectiveBonus > 0)
+            .sort((a, b) => strength.get(b.id).effectiveBonus - strength.get(a.id).effectiveBonus)[0] ??
+        targets.find(visit => visit.entry && visit.player === player && visit.entry.level > 0);
+    return target ? playSound([...source].find(isZeroSound), source, undefined, target) : false;
 };
 
 const startBotRave = () => {
@@ -95,7 +111,7 @@ const botAction = () => {
         if (router.botAction !== token || game.over || game.player !== player ||
             game.turn !== turn || game.invasion !== invasion || router.currentPipe?.stepId !== phase) return;
         router.botAction = null;
-        if (document.querySelector(".dj-modal[open]")) {
+        if (document.querySelector(".dj-modal[open], .mfp-content .help-offer")) {
             botAction();
             return;
         }
@@ -120,7 +136,7 @@ const botAction = () => {
             }
             const plan = planLineup(player, table, Math.max(game.versusScore, opponent),
                 opponent >= game.versusScore && opponent > 0 ? duration(otherTable) : Infinity);
-            if (plan?.length && applyCard(player, table, plan[0])) botAction();
+            if (tryDimensional(player, otherTable) || (plan?.length && applyCard(player, table, plan[0]))) botAction();
             else if (!tryBotHelp(player)) pass();
             return;
         }
@@ -134,8 +150,12 @@ const botAction = () => {
         } else if (game.totalScore > game.versusScore) {
             if (!tryBotInvasion()) startBotRave();
         } else {
+            if (tryDimensional(player)) {
+                botAction();
+                return;
+            }
             if (tryBotHelp(player)) return;
-            const playable = [...player.hand, ...player.sound].filter(card => (card.templateId ?? card.id) !== "demo-dimensional").filter(card =>
+            const playable = [...player.hand, ...player.sound].filter(card => !isZeroSound(card) &&
                 stakeDue(game.table, player, card) <= drawableCount(player) + (player.balance.skillPoints ? 3 : 0));
             if (!game.table.size && playable.length) {
                 applyCard(player, game.table, playable[0]);
@@ -152,9 +172,15 @@ win77.resumeBotTurn = botAction;
 const canHumanInvade = () => {
     const {game, router} = win77;
     const human = win77.findPlayerObj(router.botMatch?.humanId);
-    return !!(human && !helpCaptain(human.id) && !human.finished && game.player.bot && !game.invasion &&
+    return !!(human && hasStake(human) && !helpCaptain(human.id) && !human.finished && game.player.bot && !game.invasion &&
         router.currentPipe?.stepId === "easy-lineup" && router.botMatch.invadedTurn !== game.turn && game.table.size &&
         (human.hand.size || human.sound.size) && (!game.event.rave || game.event.rave.status === "complete"));
+};
+
+const tryVoluntaryBotStake = player => {
+    if (!player?.bot || hasStake(player) || (!drawableCount(player) && !player.balance.skillPoints)) return;
+    const floor = expectationFor(player);
+    if (Math.random() < .5 && planLineup(player, new Set(), floor)?.length) win77.postPreRaveStake(player);
 };
 
 const humanInvade = () => {
@@ -174,7 +200,7 @@ const tryBotInvasion = () => {
     const queue = [...router.playersQueue.slice(ownerIndex + 1), ...router.playersQueue.slice(0, ownerIndex)];
     // The tabletop simulation weighed the host's lead, the bank and the cost of contesting it.
     const candidate = queue.map(id => win77.findPlayerObj(id)).find(player => {
-        if (!player.bot || player.finished || helpCaptain(player.id)) return false;
+        if (!player.bot || player.finished || helpCaptain(player.id) || !hasStake(player)) return false;
         const floor = expectationFor(player);
         const threshold = Math.max(floor, game.totalScore);
         const plan = planLineup(player, new Set(), threshold, game.totalScore > floor ? duration(game.table) : Infinity);
@@ -206,4 +232,4 @@ const afterMatchReward = () => {
     win77.router.advanceToPreparation();
 };
 
-export { botAction, canHumanInvade, humanInvade, tryBotInvasion, afterInvasion, afterMatchReward };
+export { botAction, canHumanInvade, humanInvade, tryVoluntaryBotStake, tryBotInvasion, afterInvasion, afterMatchReward };

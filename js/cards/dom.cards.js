@@ -1,6 +1,6 @@
 import { helpCaptain, helpDeal } from "../router/helpDeal.js";
 import { chooseLineupTarget } from "../hud/lineupTargets.hud.js";
-import { drawTableGuests } from "../hud/matchDJs.hud.js";
+import { drawTableGuests, renderTrends } from "../hud/matchDJs.hud.js";
 import { win77 } from "../dne-cli.js";
 import { getCardElement, getSoundBack } from "./template.cards.js";
 import { COMMANDS } from "./const.cards.js";
@@ -44,7 +44,7 @@ const tableOwnerId = game => game.alliance?.host ?? game.invasion?.host ?? helpC
 
 const isZeroSound = card => (card.templateId ?? card.id) === "demo-dimensional";
 
-const playZero = (player, sound, source) => {
+const zeroTargets = player => {
     const {game} = win77;
     const {event, invasion} = game;
     const played = [...game.table, ...(invasion?.table ?? [])];
@@ -53,12 +53,19 @@ const playZero = (player, sound, source) => {
     const targets = played.filter(card => !zeroEffect(card) && !event.defeatedLineup?.has(card) &&
         (card.ownerId === player.id ? Number(card.bonus) === 2 :
             (helpCaptain(card.ownerId) ?? card.ownerId) !== leader));
-    if (!chooseLineupTarget("DIMENSIONAL", [...targets, ...visits], target => {
-        if (!canPlaySound() || game.player !== player || !source.delete(sound)) return;
+    return [...targets, ...visits];
+};
+
+const playZero = (player, sound, source, automaticTarget) => {
+    const {game} = win77;
+    const {event} = game;
+    const apply = target => {
+        if (!canPlaySound() || game.player !== player || !zeroTargets(player).includes(target) ||
+            !source.delete(sound)) return false;
         (event.playedZeros ??= new Set()).add(sound);
         sound.ownerId = player.id;
         if (target.entry) {
-            game.matchDJs.invited = visits.filter(visit => visit !== target);
+            game.matchDJs.invited = game.matchDJs.invited.filter(visit => visit !== target);
             for (const holder of [game.player, ...win77.lobby]) {
                 const stored = holder.soundUnderDJs?.get(target.entry.card);
                 for (const card of stored ?? []) moveSound(card, stored, holder, "discard");
@@ -69,13 +76,18 @@ const playZero = (player, sound, source) => {
             const before = soundPoints(target);
             const boost = target.ownerId === player.id;
             (event.zeroEffects ??= new Map()).set(target, {boost, sound});
-            if (owner) owner.score += soundPoints(target) - before;
+            if (owner && !win77.router.botMatch) owner.score += soundPoints(target) - before;
         }
-        updTable();
+        const focusOwner = target.entry ? target.player.id : target.ownerId;
+        updTable(focusOwner);
         updHand();
+        if (source === player.sound) initInventory();
         win77.pokeButton.dia.updScore(0, {lineupPlay: true});
         win77.refreshBotControls?.();
-    })) writePlayNotice("No target for DIMENSIONAL.");
+        return true;
+    };
+    if (player.bot) return apply(automaticTarget);
+    if (!chooseLineupTarget("DIMENSIONAL", zeroTargets(player), apply)) writePlayNotice("No target for DIMENSIONAL.");
 };
 
 const playSound = (sound, source, event, replaced) => {
@@ -92,8 +104,7 @@ const playSound = (sound, source, event, replaced) => {
     const table = isInvader ? invasion.table : game.table;
     const ownerId = isInvader ? invasion.invader : tableOwnerId(game);
     if (isZeroSound(sound)) {
-        if (!player.bot) playZero(player, sound, source);
-        return;
+        return playZero(player, sound, source, replaced);
     }
     const activeCards = [...table].filter(card => !game.event.defeatedLineup?.has(card) &&
         (!zeroEffect(card) || zeroEffect(card).boost));
@@ -111,7 +122,7 @@ const playSound = (sound, source, event, replaced) => {
         writePlayNotice(extraSlots ? "Not enough cards to pay for this slot. Click your soul balance to stake a soul."
             : "Not enough cards in your deck to pay for this slot.");
         if (!remaining && ![...player.hand, ...player.sound]
-            .some(card => stakeDue(table, player, card, ownerId) <= extraSlots)) {
+            .some(card => !isZeroSound(card) && stakeDue(table, player, card, ownerId) <= extraSlots)) {
             finishIfOutOfSound(player, true, 0);
         }
         return;
@@ -124,14 +135,14 @@ const playSound = (sound, source, event, replaced) => {
         const removed = soundPoints(replaced);
         moveSound(replaced, table, owner, "discard");
         game.event.zeroEffects?.delete(replaced);
-        owner.score -= removed;
+        if (!router.botMatch) owner.score -= removed;
     }
     source.delete(sound);
     sound.ownerId = player.id;
     table.add(sound);
     const bonus = sound.bonus === "d6" ? getRandomInt(6) : Number(sound.bonus);
     if (sound.bonus === "d6") recordSoundRoll(sound, bonus);
-    updTable();
+    updTable(player.id);
     win77.pokeButton.dia.updScore(bonus, {lineupPlay: true});
     updHand();
     if (source === player.sound) initInventory();
@@ -447,11 +458,18 @@ const drawLineupCombination = (parent, {type, cards, halfSlots}) => {
     positionLineupFaces(combination);
 };
 
-const drawStakedLineup = (node, table, ownerId, partnerId) => {
+const stopObservingLineup = node => {
     for (const element of node.querySelectorAll(".table-lineup-combination .card--sound, .table-lineup-combination .card__sound-info")) {
         lineupResize.unobserve(element);
     }
-    node.replaceChildren();
+};
+
+const lineupViews = new WeakMap();
+const sameItems = (left, right = []) => left.length === right.length &&
+    left.every((item, index) => item === right[index]);
+
+const drawStakedLineup = (node, table, ownerId, partnerId, waitingIds = []) => {
+    const existing = new Map([...node.querySelectorAll(":scope > .table-staked-lineup")].map(group => [group.dataset.owner, group]));
     const groups = new Map([[ownerId, []]]);
     if (partnerId != null) groups.set(partnerId, []);
     for (const card of table) {
@@ -459,57 +477,107 @@ const drawStakedLineup = (node, table, ownerId, partnerId) => {
         if (!groups.has(id)) groups.set(id, []);
         groups.get(id).push(card);
     }
+    for (const id of waitingIds) {
+        if (!groups.has(id)) groups.set(id, []);
+    }
+    const scored = [...table].filter(card => !win77.game.event.defeatedLineup?.has(card));
+    const result = matchPlayerLineup(scored, win77.findPlayerObj(ownerId));
+    const rows = [];
     for (const [id, cards] of groups) {
         const player = win77.findPlayerObj(id);
         const soundSlots = player?.stakes?.size ?? 0;
         const soulSlots = player ? soulStakeSlots(player) : 0;
         const guests = win77.game.matchDJs?.invited.filter(visit => visit.player === player) ?? [];
         if (!cards.length && !soundSlots && !soulSlots && !guests.length) continue;
-        const group = document.createElement("div");
-        group.className = "table-staked-lineup";
-        group.dataset.owner = id;
-        if (win77.router.botMatch) {
-            const label = document.createElement("span");
-            label.className = "mm-lineup-name";
-            label.textContent = id;
-            group.append(label);
+        let group = existing.get(id);
+        if (!group) {
+            group = document.createElement("div");
+            group.className = "table-staked-lineup";
+            group.dataset.owner = id;
+            if (win77.router.botMatch) {
+                const label = document.createElement("span");
+                label.className = "mm-lineup-name";
+                label.textContent = id;
+                group.append(label);
+            }
+            const backs = document.createElement("div");
+            backs.className = "table-stakes";
+            const faces = document.createElement("div");
+            faces.className = "table-lineup-faces";
+            group.append(backs, faces);
         }
-        const backs = document.createElement("div");
-        backs.className = "table-stakes";
-        backs.setAttribute("aria-label", "Paid slots: " + (soundSlots + soulSlots));
-        for (let index = 0; index < soundSlots + soulSlots; index++) {
-            const back = getSoundBack();
-            back.classList.add("table-stake-back");
-            if (index >= soundSlots) back.classList.add("table-stake-back--soul");
-            back.setAttribute("aria-hidden", "true");
-            backs.append(back);
+        existing.delete(id);
+        const faces = group.lastElementChild;
+        const backs = faces.previousElementSibling;
+        const previous = lineupViews.get(group) ?? {};
+        if (soundSlots !== previous.soundSlots || soulSlots !== previous.soulSlots) {
+            backs.replaceChildren();
+            backs.setAttribute("aria-label", "Paid slots: " + (soundSlots + soulSlots));
+            for (let index = 0; index < soundSlots + soulSlots; index++) {
+                const back = getSoundBack();
+                back.classList.add("table-stake-back");
+                if (index >= soundSlots) back.classList.add("table-stake-back--soul");
+                back.setAttribute("aria-hidden", "true");
+                backs.append(back);
+            }
         }
-        const faces = document.createElement("div");
-        faces.className = "table-lineup-faces";
-        if (guests.length) {
-            group.classList.add("table-lineup-with-djs");
-            drawTableGuests(faces, player, guests);
+        const effects = cards.map(zeroEffect);
+        if (!sameItems(cards, previous.cards) || !sameItems(effects, previous.effects) || !sameItems(guests, previous.guests)) {
+            stopObservingLineup(faces);
+            faces.replaceChildren();
+            group.classList.toggle("table-lineup-with-djs", guests.length > 0);
+            if (guests.length) drawTableGuests(faces, player, guests);
+            for (const combination of layoutLineup(cards).combinations) drawLineupCombination(faces, combination);
         }
-        group.append(backs, faces);
-        node.append(group);
-        for (const combination of layoutLineup(cards).combinations) {
-            drawLineupCombination(faces, combination);
+        lineupViews.set(group, {cards, effects, guests, soundSlots, soulSlots});
+        if (!group.isConnected || !win77.router.botMatch) node.append(group);
+        for (const combination of faces.querySelectorAll(".table-lineup-combination")) {
+            positionLineupFaces(combination);
         }
+        const strength = cards.reduce((total, card) => total + (result.cards.get(card.id)?.effectiveBonus ?? 0), 0);
+        rows.push({group, strength: strength + (cards.some(card => result.cards.has(card.id)) ? player?.lineupExtra ?? 0 : 0)});
     }
-    const scored = win77.game.event.defeatedLineup
-        ? [...table].filter(card => !win77.game.event.defeatedLineup.has(card)) : table;
-    updateGenreHighlights(node, matchPlayerLineup(scored, win77.findPlayerObj(ownerId)));
+    for (const group of existing.values()) {
+        stopObservingLineup(group);
+        group.remove();
+    }
+    updateGenreHighlights(node, result);
+    return rows;
 };
 
-const updTable = () => {
-    const {game} = win77;
-    drawStakedLineup(document.querySelector("#table"), game.table, tableOwnerId(game), game.alliance?.savior ?? helpDeal(tableOwnerId(game))?.helper);
+const showLineupRow = group => {
+    const viewport = group.closest(".table");
+    const view = viewport.getBoundingClientRect();
+    const row = group.getBoundingClientRect();
+    const bottom = Math.min(view.bottom, window.innerHeight - 64);
+    const offset = row.top < view.top || row.height > bottom - view.top
+        ? row.top - view.top : Math.max(0, row.bottom - bottom);
+    const scale = view.height / viewport.offsetHeight;
+    if (offset && scale) viewport.scrollBy({top: offset / scale, behavior: "instant"});
+};
+
+const updTable = (focusOwner) => {
+    const {game, router} = win77;
+    renderTrends();
+    const owner = tableOwnerId(game);
+    const waiting = router.botMatch ? router.playersQueue.filter(id =>
+        id !== game.invasion?.invader && (!game.invasion || helpCaptain(id) !== game.invasion.invader)) : [];
+    const rows = drawStakedLineup(document.querySelector("#table"), game.table, owner,
+        game.alliance?.savior ?? helpDeal(owner)?.helper, waiting);
     const invaderTable = document.querySelector("#table-invader");
     if (game.invasion && invaderTable) {
-        drawStakedLineup(invaderTable, game.invasion.table, game.invasion.invader, helpDeal(game.invasion.invader)?.helper);
+        rows.push(...drawStakedLineup(invaderTable, game.invasion.table, game.invasion.invader,
+            helpDeal(game.invasion.invader)?.helper));
+    }
+    if (router.botMatch) {
+        rows.sort((a, b) => b.strength - a.strength).forEach(({group}, index) => {
+            group.style.order = index;
+        });
+        const focus = rows.find(({group}) => group.dataset.owner === focusOwner);
+        if (focus) showLineupRow(focus.group);
     }
 }
 win77.renderMatchTable = updTable;
 updTable();
 
-export {drawLootCards, drawCard, playSound, updHand, updTable};
+export {drawLootCards, drawCard, playSound, updHand, updTable, isZeroSound, zeroTargets};

@@ -1,4 +1,4 @@
-import { resetDJTurn, revealTrend } from "../cards/matchDJs.js";
+import { expireTrends, resetDJTurn, revealTrend } from "../cards/matchDJs.js";
 import { draftForTurn } from "../cards/playerDeck.js";
 import { win77 } from "../dne-cli.js";
 import { updHand, updTable } from "../cards/dom.cards.js";
@@ -21,6 +21,7 @@ const lightWalkingPlayer = () => {
 const startPlayerTurn = () => {
     const player = win77.findPlayerObj(win77.router.currentPlayerInQueue);
     if (!player || player.finished || win77.game.over) return;
+    expireTrends();
     resetDJTurn(player);
     draftForTurn(player, win77.game.turn);
     revealTrend(player);

@@ -22,7 +22,7 @@ const collectSoundReward = (winningLineupSize = win77.game.table.size) => {
     collect(table, openCards, "Lineup");
     collect(event.playedZeros, openCards, "DIMENSIONAL");
     delete event.zeroEffects;
-    collect(event.trends, openCards, "Trend");
+    if (!win77.router.botMatch) collect(event.trends, openCards, "Trend");
     collect(jackpot, openCards, "Jackpot");
     for (const participant of [player, ...win77.lobby]) {
         collect(participant.stakes, closedCards);
@@ -51,4 +51,16 @@ const settleOpenSound = (reward, selected, deferDiscard = false) => {
     }
 };
 
-export { collectSoundReward, bangerChoices, settleOpenSound };
+const settleFinalSoundReward = reward => {
+    const helper = reward.deal && win77.findPlayerObj(reward.deal.helper);
+    if (helper) {
+        for (const [source, count] of [[reward.openCards, reward.deal.open], [reward.closedCards, reward.deal.closed]]) {
+            for (const card of [...source].slice(0, count)) moveSound(card, source, helper, "discard");
+        }
+    }
+    for (const source of [reward.openCards, reward.closedCards, reward.monsterCards]) {
+        for (const card of source ?? []) moveSound(card, source, reward.owner, "discard");
+    }
+};
+
+export { collectSoundReward, bangerChoices, settleOpenSound, settleFinalSoundReward };
