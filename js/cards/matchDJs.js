@@ -383,6 +383,10 @@ const takeDJReward = (player, count) => {
     return available > 0;
 };
 
+const queuePresetGuests = (player, cards) => {
+    player.pendingDJs = cards.map(card => ({entry: makeGuest(card), player}));
+};
+
 const admitGuest = (visit, drawn, duringTurnIntro = false) => {
     const {game} = win77;
     game.matchDJs.invited.push(visit);
@@ -745,7 +749,7 @@ const settleMatchDJs = winner => {
     return reward;
 };
 
-export { initMatchDJs, resetDJTurn, canPrepare, releaseFriend, summonDJ, prepareBotDJ, settleMatchDJs,
+export { queuePresetGuests, initMatchDJs, resetDJTurn, canPrepare, releaseFriend, summonDJ, prepareBotDJ, settleMatchDJs,
     storeDJSound, canUseJimmy, useJimmy, discardMatchCrew, DJ_FINISH_SOULS, expectationFor, expireTrends, revealTrend,
     canVisit, summonCost, inviteAcquaintance, runTalent, runWant, talentActions, wantActions, exposedDJs, useBotDJTalent, knownDJs,
     rewardSummonTarget, summonFromReward, canBefriendDJ, befriendDJ };

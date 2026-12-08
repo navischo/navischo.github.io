@@ -1032,7 +1032,10 @@
 <script type="module">
     import { initApp } from "./js/init.app.js";
 
-    initApp();
+    const params = new URLSearchParams(location.search);
+    const preset = params.has("dj-lab") && (await import("./js/dev/djLab.js")).readDJPreset(params);
+    initApp({skipCityIntro: Boolean(preset)});
+    if (preset) preset.start();
 </script>
 </body>
 </html>

@@ -77,11 +77,15 @@ const toggleMatchPause = () => {
     notify();
 };
 
-const scheduleRaveReaction = run => scheduleMatchStep(run, reactionTimerEnabled ? 3000 : 0, reactionTimerEnabled);
+const scheduleRaveReaction = (run, isBot) => {
+    const duration = isBot ? 2000 : reactionTimerEnabled ? 3000 : 0;
+    scheduleMatchStep(run, duration, duration > 0);
+    pending.requiredReaction = Boolean(isBot);
+};
 
 const toggleReactionTimer = () => {
     reactionTimerEnabled = !reactionTimerEnabled;
-    if (!reactionTimerEnabled && pending?.bar) {
+    if (!reactionTimerEnabled && pending?.bar && !pending.requiredReaction) {
         stopClock(pending);
         pending.bar.remove();
         pending.progress.cancel();

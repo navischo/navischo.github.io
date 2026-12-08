@@ -342,6 +342,27 @@ const initMatchMaking = () => {
 const botNames = ["N", "E", "$", "S"];
 const selectedBots = new Set();
 
+const startBotMatch = (bots, prepare) => {
+    const {game, router} = win77;
+    router.botMatch = {humanId: game.player.id};
+    game.options.enableGuestPhase = false;
+    game.player.balance.skillPoints = 0;
+    const dollarMatch = bots.has("$");
+    if (dollarMatch) initPlayerDeck(game.player, game.catalog.sound, game.player.deckId, true);
+    for (const nick of bots) {
+        const player = initPlayer(nick, nick, dollarMatch);
+        player.bot = nick;
+        player.balance.skillPoints = 0;
+        win77.lobby.add(player);
+        router.playersQueue.push(nick);
+    }
+    initMatchDJs([game.player, ...win77.lobby]);
+    prepare?.(game.player, [...win77.lobby]);
+    initNextBtn();
+    updBalanceNode();
+    initInventory();
+};
+
 const showBotPhone = () => {
     if (win77.router.matchmaking) return;
     const phone = document.querySelector("#nokia-popup");
@@ -386,24 +407,9 @@ const showBotPhone = () => {
             status.textContent = "Fresh table only.";
             return;
         }
-        router.botMatch = {humanId: game.player.id};
-        game.options.enableGuestPhase = false;
-        game.player.balance.skillPoints = 0;
-        const dollarMatch = selectedBots.has("$");
-        if (dollarMatch) initPlayerDeck(game.player, game.catalog.sound, game.player.deckId, true);
-        for (const nick of selectedBots) {
-            const player = initPlayer(nick, nick, dollarMatch);
-            player.bot = nick;
-            player.balance.skillPoints = 0;
-            win77.lobby.add(player);
-            router.playersQueue.push(nick);
-        }
-        initMatchDJs([game.player, ...win77.lobby]);
         closePopup();
-        initNextBtn();
-        updBalanceNode();
-        initInventory();
+        startBotMatch(selectedBots);
     });
 };
 
-export { showBotPhone, initMatchMaking, getMatchMakingOptionsMarkup };
+export { startBotMatch, showBotPhone, initMatchMaking, getMatchMakingOptionsMarkup };

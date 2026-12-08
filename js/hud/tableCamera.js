@@ -80,7 +80,8 @@ const createCamera = viewport => {
     let drag;
     let suppressClick = false;
     viewport.addEventListener("pointerdown", event => {
-        if (event.button !== 0 || !event.isPrimary || controls.contains(event.target)) return;
+        if (event.button !== 0 || !event.isPrimary || controls.contains(event.target) ||
+            event.target.closest(".table-dj-carousel")) return;
         suppressClick = false;
         drag = {id: event.pointerId, x: event.clientX, y: event.clientY, left: camera.x, top: camera.y};
     });

@@ -127,7 +127,7 @@ const waitForRaveReactions = proceed => {
         if (router.raveCountdown !== token) return;
         delete router.raveCountdown;
         if (!game.over && game.player === token.player && game.turn === token.turn && !game.invasion) proceed();
-    });
+    }, token.player.bot);
     return true;
 };
 

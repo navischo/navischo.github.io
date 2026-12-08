@@ -874,131 +874,40 @@
 
 .buy-where {
     width: 100%;
-    padding-top: 120px;
-    margin-left: calc(50vw - 50%);
-    margin-right: calc(50vw - 50%);
+    padding: clamp(40px, 8vw, 120px) 0 40px;
     margin-bottom: 100px;
-    background: white;
-}
-
-.buy-where__container {
-    display: flex;
-    flex-direction: column;
-    padding-left: 15px;
-    padding-right: 15px;
-}
-
-@media (min-width: 992px) {
-    .buy-where__container {
-        flex-direction: row;
-    }
-}
-
-.buy-where__map {
-    /*width: 40%;*/
-    /*margin-right: 4%;*/
-}
-
-@media (min-width: 992px) {
-    .buy-where__map {
-        width: 40%;
-        margin-right: 4%;
-    }
-}
-
-.buy-where__map-iframe {
-    width: 100%;
-}
-
-.buy-where__map-iframe iframe {
-    width: 100%;
-    min-height: 650px;
-    height: auto;
-}
-
-.buy-where__title {
-    color: black;
-    text-align: center;
-}
-
-/*.buy-where__title::after {*/
-/*    content: attr(data-alternative);*/
-
-/*    padding: 12px;*/
-/*    margin-left: 10px;*/
-
-/*    color: white;*/
-
-/*    background: black;*/
-/*}*/
-
-.buy-where__content {
-    padding-top: 120px;
-    padding-bottom: 40px;
     background: black;
 }
 
-.buy-where__tabs {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    padding: 15px;
-    margin-bottom: 40px;
+.buy-where__container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: 15px;
 }
 
-@media (min-width: 768px) {
-    .buy-where__tabs {
-        flex-wrap: nowrap;
-        padding: 0;
-    }
+.buy-where__screenshot {
+    display: block;
+    width: 100%;
+    height: auto;
 }
 
-.buy-where__tabs-item {
-    margin: 10px;
-}
-
-.buy-where__right {
-    padding: 20px;
-    margin-top: 40px;
-
+.buy-where__textfield {
+    padding: clamp(20px, 4vw, 50px);
     font-family: "JetBrains Mono", monospace;
     font-size: 17px;
     line-height: 24px;
     color: black;
-
     background: white;
-}
-
-@media (min-width: 992px) {
-    .buy-where__right {
-        width: 56%;
-        padding: 50px;
-        margin-left: auto;
-        margin-top: 0;
-    }
-}
-
-.buy-where__list {
-    margin-bottom: 30px;
-}
-
-.buy-where__textfield p + p {
-    margin-top: 15px;
 }
 
 .buy-where__textfield h2 {
     margin-bottom: 1em;
 }
 
-.buy-where__textfield ul {
-    padding-left: 0;
-    list-style: none;
+.buy-where__textfield p + p {
+    margin-top: 15px;
 }
 
-.buy-where__textfield b {
-    font-weight: 700;
-}
-
-.buy-where__right a {
+.buy-where__textfield a {
     text-decoration: underline;
 }

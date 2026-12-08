@@ -427,18 +427,23 @@ const renderDJs = () => {
 
 };
 
-const tableGuestIndex = new WeakMap();
+const activeTableGuest = new WeakMap();
 const drawTableGuests = (parent, player, visits) => {
     if (!visits.length) return;
     const carousel = el("section", "", parent, "table-dj-carousel");
     carousel.setAttribute("aria-label", `${player.id} · rave`);
-    const stack = el("div", "", carousel, "table-dj-stack");
+    const viewport = el("div", "", carousel, "swiper table-dj-stack");
+    const wrapper = el("div", "", viewport, "swiper-wrapper");
     const nav = el("div", "", carousel, "table-dj-nav");
     const human = win77.findPlayerObj(win77.router.botMatch.humanId);
     const arriving = visits.findIndex(visit => visit.presenting);
-    let index = arriving < 0 ? Math.min(tableGuestIndex.get(player) ?? 0, visits.length - 1) : arriving;
+    const selected = visits.indexOf(activeTableGuest.get(player));
+    let index = arriving >= 0 ? arriving : Math.max(0, selected);
     const faces = visits.map(({entry, presenting}, position) => {
-        const face = button("", stack, () => openCards(visits, position, "rave", human));
+        const slide = el("div", "", wrapper, "swiper-slide");
+        const face = button("", slide, () => {
+            if (position === index) openCards(visits, position, "rave", human);
+        });
         face.classList.add("table-dj-face");
         face.setAttribute("aria-label", entry.card.name);
         if (presenting) face.dataset.arriving = entry.card.name;
@@ -449,25 +454,43 @@ const drawTableGuests = (parent, player, visits) => {
         showArt(image, entry.card, false, fallback);
         return face;
     });
+
+    let swiper;
     const show = next => {
-        index = (next + visits.length) % visits.length;
-        tableGuestIndex.set(player, index);
-        faces.forEach((face, position) => { face.hidden = position !== index; });
+        index = next;
+        activeTableGuest.set(player, visits[index]);
         positionLabel.textContent = `${index + 1}/${visits.length}`;
+        faces.forEach((face, position) => {
+            face.tabIndex = position === index ? 0 : -1;
+            face.parentElement.toggleAttribute("inert", position !== index);
+            face.parentElement.classList.toggle("table-dj-current", position === index);
+        });
     };
-    const previous = button("‹", nav, () => show(index - 1));
-    previous.setAttribute("aria-label", "Previous DJ");
+    const move = direction => {
+        if (swiper) {
+            if (direction < 0) swiper.slidePrev();
+            else swiper.slideNext();
+        } else show((index + direction + visits.length) % visits.length);
+    };
+    button("‹", nav, () => move(-1)).setAttribute("aria-label", "Previous DJ");
     const positionLabel = el("span", "", nav);
-    const next = button("›", nav, () => show(index + 1));
-    next.setAttribute("aria-label", "Next DJ");
-    if (visits.length === 1) nav.hidden = true;
-    let touchStart;
-    carousel.addEventListener("touchstart", event => { touchStart = event.changedTouches[0].clientX; }, {passive: true});
-    carousel.addEventListener("touchend", event => {
-        const motion = event.changedTouches[0].clientX - touchStart;
-        if (visits.length > 1 && Math.abs(motion) > 36) show(index + (motion < 0 ? 1 : -1));
-    }, {passive: true});
+    positionLabel.setAttribute("aria-live", "polite");
+    button("›", nav, () => move(1)).setAttribute("aria-label", "Next DJ");
+    nav.hidden = visits.length === 1;
     show(index);
+
+    if (visits.length > 1 && globalThis.Swiper) queueMicrotask(() => {
+        if (!carousel.isConnected) return;
+        swiper = new globalThis.Swiper(viewport, {
+            effect: "cards", rewind: true, initialSlide: index, grabCursor: true,
+            cardsEffect: {slideShadows: false}, resizeObserver: false, updateOnWindowResize: false,
+            on: {activeIndexChange: instance => show(instance.activeIndex)},
+        });
+    });
+};
+
+const destroyTableGuests = parent => {
+    parent.querySelectorAll(".table-dj-stack").forEach(viewport => viewport.swiper?.destroy());
 };
 
 const renderRaveGuests = (row, visits) => {
@@ -488,4 +511,4 @@ const renderRaveGuests = (row, visits) => {
     el("div", "}", group);
 };
 
-export { renderDJs, renderRaveGuests, drawTableGuests, renderTrends };
+export { renderDJs, renderRaveGuests, drawTableGuests, destroyTableGuests, renderTrends };

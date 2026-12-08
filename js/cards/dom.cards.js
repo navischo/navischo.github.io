@@ -2,7 +2,7 @@ import { helpCaptain, helpDeal, helpPartner } from "../router/helpDeal.js";
 import { updateTableCamera } from "../hud/tableCamera.js";
 import { contestSides } from "../router/contest.js";
 import { chooseLineupTarget } from "../hud/lineupTargets.hud.js";
-import { drawTableGuests, renderTrends } from "../hud/matchDJs.hud.js";
+import { drawTableGuests, destroyTableGuests, renderTrends } from "../hud/matchDJs.hud.js";
 import { win77 } from "../dne-cli.js";
 import { getCardElement, getSoundBack } from "./template.cards.js";
 import { COMMANDS } from "./const.cards.js";
@@ -535,6 +535,7 @@ const drawStakedLineup = (node, table, ownerId, partnerId, waitingIds = []) => {
         if (!sameItems(cards, previous.cards) || !sameItems(effects, previous.effects) ||
             !sameItems(guests, previous.guests) || !sameItems(arrivals, previous.arrivals)) {
             stopObservingLineup(faces);
+            destroyTableGuests(faces);
             faces.replaceChildren();
             group.classList.toggle("table-lineup-with-djs", guests.length > 0);
             if (guests.length) drawTableGuests(faces, player, guests);
@@ -552,6 +553,7 @@ const drawStakedLineup = (node, table, ownerId, partnerId, waitingIds = []) => {
     }
     for (const group of existing.values()) {
         stopObservingLineup(group);
+        destroyTableGuests(group);
         group.remove();
     }
     updateGenreHighlights(node, result);
@@ -583,7 +585,10 @@ const updTable = (focusOwner) => {
                 if (!node.isConnected) invaderTable.append(node);
                 rows.push(...drawStakedLineup(node, cards, id, helpDeal(id)?.helper));
             }
-            for (const node of containers.values()) node.remove();
+            for (const node of containers.values()) {
+                destroyTableGuests(node);
+                node.remove();
+            }
         } else rows.push(...drawStakedLineup(invaderTable, game.invasion.table, game.invasion.invader,
             helpDeal(game.invasion.invader)?.helper));
     }

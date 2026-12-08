@@ -62,7 +62,7 @@ import { startSequence } from "./utils/initTalk.js";
 import { initPlaylist } from "./utils/playlist.js";
 import {win77} from "./dne-cli.js";
 
-const initApp = () => {
+const initApp = ({skipCityIntro = false} = {}) => {
     saveVisit();
     displayLastVisit();
     initInventoryPopupJquery();
@@ -150,7 +150,7 @@ const initApp = () => {
     initBtnZeroInbox();
     makeWallSprayable();
     initTerminal();
-    enterCity();
+    if (!skipCityIntro) enterCity();
     // startSequence("intro");
     // win77.startCutscene("cyberdoomer");
     // document.querySelector(".game-menu").classList.toggle("--open");

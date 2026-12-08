@@ -1101,4 +1101,10 @@ button.next-btn.--visible {
     place-items: center;
 }
 .table-dj-face:enabled:hover { background: transparent; color: inherit; }
-.table-dj-face img { display: block; width: 100%; height: 100%; object-fit: cont
+.table-dj-face img { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+.table-dj-stack.swiper { width: 100%; height: auto; aspect-ratio: 56 / 86; overflow: visible; touch-action: pan-y; }
+.table-dj-stack:not(.swiper-initialized) .swiper-slide:not(.table-dj-current) { display: none; }
+.table-dj-face img[hidden], .table-dj-nav[hidden] { display: none; }
+.table-dj-nav { display: flex; justify-content: center; align-items: center; gap: .5em; }
+.table-dj-nav button { min-width: 2em; min-height: 2em; }
