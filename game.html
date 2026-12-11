@@ -1032,10 +1032,12 @@
 
 <script type="module">
     import { initApp } from "./js/init.app.js";
+    import { initGamepad } from "./js/utils/initGamepad.js";
 
     const params = new URLSearchParams(location.search);
     const preset = params.has("dj-lab") && (await import("./js/dev/djLab.js")).readDJPreset(params);
     initApp({skipCityIntro: Boolean(preset)});
+    initGamepad();
     if (preset) preset.start();
 </script>
 </body>
