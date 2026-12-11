@@ -337,10 +337,26 @@ const initMatchMaking = () => {
     initHandlers();
     const openMatchmakingBtn = document.querySelector(".js-open-matchmaking");
     openMatchmakingBtn.addEventListener("click", openMatchmakingPage);
+    document.querySelector(".js-quick-match")?.addEventListener("click", () => {
+        const bots = new Set(["E", "N", "$"]);
+        if (!canStartBotMatch(bots)) {
+            window.alert("Fresh table only.");
+            return;
+        }
+        startBotMatch(bots);
+    });
 }
 
 const botNames = ["N", "E", "$", "S"];
 const selectedBots = new Set();
+
+const canStartBotMatch = (bots) => {
+    const {game, router} = win77;
+    return bots.size > 0 && ![...bots].some(nick => win77.findPlayerObj(nick)) &&
+        !router.matchmaking && !router.botMatch && !game.over && !win77.lobby.size &&
+        !game.table.size && !game.player.finished && !game.player.buyOffer &&
+        (!game.event.rave || game.event.rave.status === "complete");
+};
 
 const startBotMatch = (bots, prepare) => {
     const {game, router} = win77;
@@ -400,10 +416,7 @@ const showBotPhone = () => {
         input.focus();
     });
     start.addEventListener("click", () => {
-        const {game, router} = win77;
-        if (router.matchmaking || game.over || win77.lobby.size ||
-            game.table.size || game.player.finished || game.player.buyOffer ||
-            (game.event.rave && game.event.rave.status !== "complete")) {
+        if (!canStartBotMatch(selectedBots)) {
             status.textContent = "Fresh table only.";
             return;
         }
